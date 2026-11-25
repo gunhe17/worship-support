@@ -8,6 +8,7 @@ import { useShell } from "@/features/shell/ShellContext";
 import { api, type Device, type Me as MeData } from "@/lib/api";
 import { say } from "@/lib/messages";
 import { ago } from "@/lib/time";
+import Avatar from "@/ui/Avatar";
 import Button from "@/ui/Button";
 import Dialog from "@/ui/Dialog";
 import Icon from "@/ui/Icon";
@@ -30,6 +31,7 @@ export default function Me() {
   const { data, error, loading, reload } = useLoad<MeData>(() => api.me());
   const devices = useLoad<Device[]>(() => api.devices());
   const [renaming, setRenaming] = useState(false);
+  const [allDevices, setAllDevices] = useState(false);
   const [name, setName] = useState("");
   const [nameError, setNameError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
@@ -94,12 +96,15 @@ export default function Me() {
             }
             className="mb-3"
           />
-          <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 rounded-md border border-line bg-surface shadow-soft p-6 text-body">
+          <div className="flex items-center gap-5 rounded-md border border-line bg-surface p-6 shadow-soft">
+          {data ? <Avatar name={data.name} seed={data.id} size={56} /> : <Skeleton className="size-14 rounded-full" />}
+          <dl className="grid min-w-0 flex-1 grid-cols-[auto_1fr] gap-x-6 gap-y-3 text-body">
             <dt className="text-secondary">이름</dt>
             <dd className="min-w-0 break-words text-ink">{loading && !data ? <Skeleton className="h-5 w-24" /> : data?.name}</dd>
             <dt className="text-secondary">이메일</dt>
             <dd className="min-w-0 break-all text-ink">{loading && !data ? <Skeleton className="h-5 w-40" /> : data?.email ?? "없음"}</dd>
           </dl>
+          </div>
         </section>
 
         <section aria-labelledby="accounts">
@@ -128,7 +133,7 @@ export default function Me() {
           {devices.error && !devices.data ? <Failed message={devices.error} onRetry={devices.reload} /> : null}
           {devices.data ? (
             <Surface list>
-              {devices.data.map((device) => (
+              {(allDevices ? devices.data : devices.data.slice(0, 5)).map((device) => (
                 <div key={device.id} className="flex items-center gap-4 px-4 py-3">
                   <Icon name="phone" size={20} className="shrink-0 text-secondary" />
                   <div className="min-w-0 flex-1">
@@ -143,6 +148,12 @@ export default function Me() {
                 </div>
               ))}
             </Surface>
+          ) : null}
+          {devices.data && devices.data.length > 5 ? (
+            <Button variant="quiet" size="compact" className="mt-2 -ml-2" onClick={() => setAllDevices((open) => !open)}>
+              <Icon name="chevronDown" size={18} className={allDevices ? "rotate-180" : undefined} />
+              {allDevices ? "접기" : `전체 ${devices.data.length}대 보기`}
+            </Button>
           ) : null}
         </section>
 

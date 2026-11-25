@@ -3,6 +3,7 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 
+import { cover } from "@/features/workspaces/WorkspaceCard";
 import { api, type Preview } from "@/lib/api";
 import { emit } from "@/lib/events";
 import { say } from "@/lib/messages";
@@ -60,9 +61,7 @@ export default function JoinLink() {
       ) : null}
       {data ? (
         <div className="enter-fade overflow-hidden rounded-lg border border-line bg-surface shadow-soft">
-          <div aria-hidden="true" className="relative h-16 bg-banner">
-            <div className="absolute inset-y-0 right-0 w-1/3 bg-banner-deep" />
-          </div>
+          <div aria-hidden="true" className="h-20" style={cover(data.id)} />
           <div className="flex flex-col gap-6 p-8">
             <div>
               <p className="text-label text-secondary">워크스페이스 초대</p>

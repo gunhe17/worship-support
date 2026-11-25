@@ -11,6 +11,7 @@ import { api, type SpaceDetail } from "@/lib/api";
 import { cx } from "@/lib/cx";
 import { on } from "@/lib/events";
 import { workspaceRoute } from "@/lib/route";
+import Avatar from "@/ui/Avatar";
 import Icon from "@/ui/Icon";
 import IconButton from "@/ui/IconButton";
 
@@ -85,9 +86,13 @@ export default function Sidebar({
             path.startsWith("/me") && "bg-selected",
           )}
         >
-          <span className="grid size-9 shrink-0 place-items-center rounded-full bg-canvas text-secondary">
-            <Icon name="person" size={20} />
-          </span>
+          {me ? (
+            <Avatar name={me.name} seed={me.id} size={36} />
+          ) : (
+            <span className="grid size-9 shrink-0 place-items-center rounded-full bg-canvas text-secondary">
+              <Icon name="person" size={20} />
+            </span>
+          )}
           <span className={cx("min-w-0 flex-1", collapsed && "sr-only")}>
             <span className="block truncate text-body-strong text-ink">{me?.name ?? "내 계정"}</span>
             <span className="block truncate text-caption text-muted">{me?.email ?? "내 계정"}</span>

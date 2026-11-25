@@ -6,6 +6,7 @@ import { useState } from "react";
 import { api } from "@/lib/api";
 import { emit } from "@/lib/events";
 import { say } from "@/lib/messages";
+import Avatar from "@/ui/Avatar";
 import Button from "@/ui/Button";
 import Icon from "@/ui/Icon";
 import Page from "@/ui/Page";
@@ -69,6 +70,7 @@ export default function FriendLink() {
       {data ? (
         <div className="enter-fade flex flex-col gap-6 rounded-lg border border-line bg-surface shadow-soft p-8">
           <div>
+            <Avatar name={data.owner.name} seed={data.owner.id} size={56} className="mb-4" />
             <p className="text-label text-secondary">친구 링크</p>
             <h1 className="mt-2 text-page-title break-words text-ink">{data.me ? "내 친구 링크예요" : `${data.owner.name}님`}</h1>
             <p className="mt-2 text-body text-secondary">{data.me ? "이 링크를 친구에게 보내 주세요" : states[relation] ?? "요청을 보내고 상대가 수락하면 서로 친구가 돼요"}</p>
