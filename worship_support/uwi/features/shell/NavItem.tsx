@@ -1,0 +1,68 @@
+"use client";
+
+import Link from "next/link";
+
+import { cx } from "@/lib/cx";
+import Icon from "@/ui/Icon";
+
+export default function NavItem({
+  href,
+  icon,
+  label,
+  active,
+  collapsed,
+  disabled,
+  count,
+  quiet,
+}: {
+  href?: string;
+  icon: string;
+  label: string;
+  active?: boolean;
+  collapsed?: boolean;
+  disabled?: boolean;
+  count?: number;
+  quiet?: boolean;
+}) {
+  const classes = cx(
+    "relative flex min-h-control w-full items-center gap-3 rounded-sm text-body transition-colors duration-(--w-motion-micro)",
+    collapsed ? "justify-center px-0" : "px-3",
+    disabled
+      ? "cursor-default text-muted"
+      : active
+        ? "bg-accent-tint font-semibold text-accent-text"
+        : "font-medium text-secondary hover:bg-selected hover:text-ink",
+  );
+  if (disabled || !href) {
+    return (
+      <li>
+        <span aria-disabled="true" title={collapsed ? `${label} · 준비 중` : undefined} className={classes}>
+          <Icon name={icon} size={20} className="shrink-0" />
+          <span className={cx("min-w-0 flex-1 truncate", collapsed && "sr-only")}>{label}</span>
+          <span className={cx("rounded-full border border-line px-2 text-caption text-muted", collapsed && "sr-only")}>준비 중</span>
+        </span>
+      </li>
+    );
+  }
+  const badge = count && count > 0 ? (count > 99 ? "99+" : String(count)) : null;
+  return (
+    <li>
+      <Link href={href} aria-current={active ? "page" : undefined} title={collapsed ? label : undefined} className={cx("press", classes)}>
+        <Icon name={icon} size={20} className="shrink-0" />
+        <span className={cx("min-w-0 flex-1 truncate", collapsed && "sr-only")}>{label}</span>
+        {badge ? (
+          <span
+            aria-label={quiet ? `${count}명` : `새 요청 ${count}건`}
+            className={cx(
+              "grid min-w-6 place-items-center rounded-full px-1.5 text-caption font-semibold tabular-nums",
+              quiet ? "bg-canvas text-secondary" : "bg-accent text-on-accent",
+              collapsed && "absolute top-1 right-1 min-w-4 px-1 text-[10px] leading-4",
+            )}
+          >
+            {badge}
+          </span>
+        ) : null}
+      </Link>
+    </li>
+  );
+}

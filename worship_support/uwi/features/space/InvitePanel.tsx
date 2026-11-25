@@ -1,0 +1,283 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useMemo, useState } from "react";
+
+import { api, type Friends, type InviteRow, type Member } from "@/lib/api";
+import { copy } from "@/lib/clipboard";
+import { cx } from "@/lib/cx";
+import { emit } from "@/lib/events";
+import { say } from "@/lib/messages";
+import { duplicated } from "@/lib/names";
+import Button from "@/ui/Button";
+import Check from "@/ui/Check";
+import Icon from "@/ui/Icon";
+import IconButton from "@/ui/IconButton";
+import { Name } from "@/ui/ListRow";
+import { RowSkeleton } from "@/ui/Skeleton";
+import Tabs from "@/ui/Tabs";
+import TextInput from "@/ui/TextInput";
+import { toast } from "@/ui/Toaster";
+
+type Tab = "friend" | "email" | "link";
+type Pending = { title: string; detail?: string; action: string; danger?: boolean; run: () => Promise<void> };
+
+export default function InvitePanel({
+  workspace,
+  members,
+  sent,
+  linkEnabled,
+  onChanged,
+}: {
+  workspace: { id: string; name: string };
+  members: Member[];
+  sent: InviteRow[];
+  linkEnabled: boolean;
+  onChanged: () => void;
+}) {
+  const [tab, setTab] = useState<Tab>("friend");
+  const [friends, setFriends] = useState<Friends | null>(null);
+  const [failed, setFailed] = useState<string | null>(null);
+  const [query, setQuery] = useState("");
+  const [picked, setPicked] = useState<Set<string>>(new Set());
+  const [email, setEmail] = useState("");
+  const [emailError, setEmailError] = useState<string | null>(null);
+  const [pending, setPending] = useState<Pending | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [actionError, setActionError] = useState<string | null>(null);
+
+  useEffect(() => {
+    api
+      .friends()
+      .then(setFriends)
+      .catch((failure) => setFailed(say(failure)));
+  }, []);
+
+  const memberIds = useMemo(() => new Set(members.map((member) => member.user_id)), [members]);
+  const invitedIds = useMemo(() => new Set(sent.filter((row) => row.kind === "friend" && row.recipient_user_id).map((row) => row.recipient_user_id as string)), [sent]);
+  const candidates = (friends?.friends ?? []).filter((friend) => friend.person && !memberIds.has(friend.user_id));
+  const dup = duplicated(candidates.map((friend) => friend.person));
+  const text = query.trim().toLocaleLowerCase("ko");
+  const shown = candidates.filter((friend) => !text || friend.person!.name.toLocaleLowerCase("ko").includes(text) || (friend.person!.email ?? "").toLowerCase().includes(text));
+
+  const toggle = (id: string) =>
+    setPicked((current) => {
+      const next = new Set(current);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+
+  const ask = (next: Pending) => {
+    setActionError(null);
+    setPending(next);
+  };
+
+  const confirmPending = async () => {
+    if (!pending || busy) return;
+    setBusy(true);
+    setActionError(null);
+    try {
+      await pending.run();
+      setPending(null);
+      onChanged();
+    } catch (failure) {
+      setActionError(say(failure));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const inviteFriends = () => {
+    const names = candidates.filter((friend) => picked.has(friend.user_id)).map((friend) => friend.person!.name);
+    ask({
+      title: `${picked.size}명에게 초대를 보낼까요?`,
+      detail: names.join(", "),
+      action: "초대 보내기",
+      run: async () => {
+        await api.inviteFriends(workspace.id, [...picked]);
+        toast(`${picked.size}명에게 초대를 보냈어요`);
+        setPicked(new Set());
+        emit("workspaces");
+      },
+    });
+  };
+
+  const inviteEmail = () => {
+    const value = email.trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(value)) {
+      setEmailError("이메일 주소를 확인해 주세요");
+      return;
+    }
+    ask({
+      title: `${value}에 초대 메일을 보낼까요?`,
+      detail: `‘${workspace.name}’ 워크스페이스 초대 코드가 함께 가요`,
+      action: "메일 보내기",
+      run: async () => {
+        await api.inviteEmails(workspace.id, [value]);
+        toast("초대 메일을 보냈어요");
+        setEmail("");
+        emit("workspaces");
+      },
+    });
+  };
+
+  const copyLink = async () => {
+    try {
+      const link = await api.link(workspace.id);
+      const copied = await copy(`${window.location.origin}/join?token=${link.token}`);
+      if (copied) toast(link.created ? "링크를 만들고 복사했어요" : "링크를 복사했어요");
+      else toast("복사하지 못했어요", "error");
+      onChanged();
+    } catch (failure) {
+      toast(say(failure), "error");
+    }
+  };
+
+  const replaceLink = (mode: "replace" | "disable") =>
+    ask({
+      title: mode === "replace" ? "새 링크로 바꿀까요?" : "초대 링크를 끌까요?",
+      detail: "지금 링크로는 더 이상 들어올 수 없어요",
+      action: mode === "replace" ? "새 링크 만들기" : "링크 끄기",
+      danger: mode === "disable",
+      run: async () => {
+        await api.replaceLink(workspace.id, mode);
+        toast(mode === "replace" ? "새 링크로 바꿨어요. 다시 복사해 주세요" : "초대 링크를 껐어요");
+      },
+    });
+
+  if (pending) {
+    return (
+      <div className="enter-fade flex flex-col gap-4" role="group" aria-label="보내기 전 확인">
+        <div>
+          <p className="text-section text-ink">{pending.title}</p>
+          {pending.detail ? <p className="mt-2 text-body break-words text-secondary">{pending.detail}</p> : null}
+        </div>
+        {actionError ? (
+          <p role="alert" className="flex items-start gap-2 text-body text-danger">
+            <Icon name="alert" size={20} className="shrink-0" />
+            {actionError}
+          </p>
+        ) : null}
+        <div className="flex flex-col-reverse gap-2 md:flex-row md:justify-end">
+          <Button variant="secondary" onClick={() => setPending(null)} disabled={busy} className="w-full md:w-auto">
+            돌아가기
+          </Button>
+          <Button variant={pending.danger ? "danger" : "primary"} onClick={confirmPending} busy={busy} busyLabel="보내는 중" className="w-full md:w-auto" autoFocus>
+            {pending.action}
+          </Button>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex flex-col gap-5">
+      <Tabs
+        label="초대 방법"
+        idPrefix="invite"
+        value={tab}
+        onChange={setTab}
+        tabs={[
+          { value: "friend", label: "친구" },
+          { value: "email", label: "이메일" },
+          { value: "link", label: "링크" },
+        ]}
+      />
+
+      {tab === "friend" ? (
+        <div role="tabpanel" id="invite-panel-friend" aria-labelledby="invite-tab-friend" className="flex flex-col gap-3">
+          <TextInput label="친구 찾기" labelHidden value={query} onChange={setQuery} search placeholder="이름이나 이메일로 찾기" name="friend-search" />
+          {failed ? <p className="text-body text-secondary">{failed}</p> : null}
+          {!friends && !failed ? <RowSkeleton rows={3} /> : null}
+          {friends && candidates.length === 0 ? <p className="py-2 text-body text-secondary">초대할 수 있는 친구가 없어요</p> : null}
+          {friends && candidates.length > 0 && shown.length === 0 ? <p className="py-2 text-body text-secondary">찾는 친구가 없어요</p> : null}
+          {shown.length > 0 ? (
+            <ul className="overflow-hidden rounded-md border border-line divide-y divide-line">
+              {shown.map((friend) => {
+                const person = friend.person!;
+                const invited = invitedIds.has(friend.user_id);
+                return (
+                  <li key={friend.user_id}>
+                    <button
+                      type="button"
+                      role="checkbox"
+                      aria-checked={invited ? undefined : picked.has(friend.user_id)}
+                      aria-disabled={invited || undefined}
+                      onClick={() => (invited ? undefined : toggle(friend.user_id))}
+                      className={cx(
+                        "flex min-h-control w-full items-center gap-3 px-4 py-2 text-left transition-colors duration-(--w-motion-micro)",
+                        invited ? "cursor-default" : "hover:bg-selected",
+                      )}
+                    >
+                      <span className="flex min-w-0 flex-1 items-center gap-2 text-body text-ink">
+                        <Name name={person.name} email={person.email} duplicate={dup.has(person.name)} />
+                      </span>
+                      {invited ? <span className="text-label font-normal text-secondary">초대를 보냈어요</span> : <Check checked={picked.has(friend.user_id)} />}
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          ) : null}
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <Link href="/friends?add=1" className="press inline-flex min-h-touch items-center gap-1 rounded-full px-1 text-label text-accent-text hover:underline">
+              <Icon name="userPlus" size={16} />
+              친구 추가
+            </Link>
+            <Button variant="primary" disabled={picked.size === 0} onClick={inviteFriends}>
+              {picked.size === 0 ? "초대할 친구를 골라 주세요" : `${picked.size}명 초대하기`}
+            </Button>
+          </div>
+        </div>
+      ) : null}
+
+      {tab === "email" ? (
+        <div role="tabpanel" id="invite-panel-email" aria-labelledby="invite-tab-email" className="flex flex-col gap-3">
+          <TextInput
+            label="이메일 주소"
+            value={email}
+            onChange={(value) => {
+              setEmail(value);
+              setEmailError(null);
+            }}
+            placeholder="name@example.com"
+            type="email"
+            error={emailError}
+            hint="초대 메일에 6자리 코드가 함께 가요"
+            onEnter={inviteEmail}
+            name="invite-email"
+            autoComplete="email"
+          />
+          <div className="flex justify-end">
+            <Button variant="primary" onClick={inviteEmail} disabled={!email.trim()}>
+              초대 메일 보내기
+            </Button>
+          </div>
+        </div>
+      ) : null}
+
+      {tab === "link" ? (
+        <div role="tabpanel" id="invite-panel-link" aria-labelledby="invite-tab-link" className="flex flex-col gap-3">
+          <p className="text-body text-ink">{linkEnabled ? "초대 링크가 켜져 있어요. 링크를 받은 사람은 바로 참여해요" : "링크를 처음 복사할 때 초대 링크가 만들어져요"}</p>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            {linkEnabled ? (
+              <div className="flex flex-wrap gap-1">
+                <IconButton icon="refresh" label="새 링크 만들기 (이전 링크는 더 쓸 수 없어요)" onClick={() => replaceLink("replace")} />
+                <Button variant="dangerQuiet" size="compact" onClick={() => replaceLink("disable")}>
+                  링크 끄기
+                </Button>
+              </div>
+            ) : (
+              <span />
+            )}
+            <Button variant="primary" onClick={copyLink}>
+              <Icon name="copy" size={20} />
+              링크 복사
+            </Button>
+          </div>
+        </div>
+      ) : null}
+    </div>
+  );
+}
