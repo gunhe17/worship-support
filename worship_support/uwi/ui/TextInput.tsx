@@ -1,6 +1,6 @@
 "use client";
 
-import { forwardRef } from "react";
+import { forwardRef, useId } from "react";
 
 import { cx } from "@/lib/cx";
 import Icon from "@/ui/Icon";
@@ -8,64 +8,131 @@ import Icon from "@/ui/Icon";
 type Props = {
   value: string;
   onChange: (value: string) => void;
+  label?: string;
+  labelHidden?: boolean;
   placeholder?: string;
   maxLength?: number;
   error?: string | null;
   hint?: string;
-  label?: string;
   code?: boolean;
   search?: boolean;
+  multiline?: boolean;
   type?: string;
   autoFocus?: boolean;
+  disabled?: boolean;
   onEnter?: () => void;
+  onKeyDown?: (event: React.KeyboardEvent<HTMLInputElement>) => void;
   name?: string;
+  autoComplete?: string;
+  role?: string;
+  ariaExpanded?: boolean;
+  ariaControls?: string;
+  ariaActiveDescendant?: string;
+  ariaAutoComplete?: "list";
 };
 
 const TextInput = forwardRef<HTMLInputElement, Props>(function TextInput(
-  { value, onChange, placeholder, maxLength, error, hint, label, code, search, type = "text", autoFocus, onEnter, name },
+  {
+    value,
+    onChange,
+    label,
+    labelHidden,
+    placeholder,
+    maxLength,
+    error,
+    hint,
+    code,
+    search,
+    multiline,
+    type = "text",
+    autoFocus,
+    disabled,
+    onEnter,
+    onKeyDown,
+    name,
+    autoComplete,
+    role,
+    ariaExpanded,
+    ariaControls,
+    ariaActiveDescendant,
+    ariaAutoComplete,
+  },
   ref,
 ) {
+  const id = useId();
+  const messageId = `${id}-message`;
+  const field = cx(
+    "w-full rounded-sm border bg-surface px-3.5 text-body text-ink transition-[border-color,box-shadow] duration-(--w-motion-micro) placeholder:text-muted focus-visible:outline-none focus:ring-4",
+    error ? "border-danger focus:ring-danger-tint" : "border-line-strong hover:border-secondary focus:border-accent focus:ring-accent-tint",
+    disabled && "cursor-not-allowed bg-canvas text-muted",
+  );
   return (
-    <label className="block">
-      {label ? <span className="mb-2 block px-2 text-head font-semibold text-sub">{label}</span> : null}
-      <span
-        className={cx(
-          "flex h-field items-center gap-2 rounded-full px-5 transition-colors duration-150",
-          search ? "bg-surface" : "border bg-page",
-          !search && (error ? "border-danger" : "border-line focus-within:border-primary"),
-          code && "h-14",
-        )}
-      >
-        {search ? <Icon name="search" size={20} className="text-faint" /> : null}
-        <input
-          ref={ref}
+    <div>
+      {label ? (
+        <label htmlFor={id} className={cx("mb-2 block text-label text-ink", labelHidden && "sr-only")}>
+          {label}
+        </label>
+      ) : null}
+      {multiline ? (
+        <textarea
+          id={id}
           name={name}
           value={value}
-          type={type}
-          autoFocus={autoFocus}
+          disabled={disabled}
           maxLength={maxLength}
           placeholder={placeholder}
-          inputMode={code ? "numeric" : undefined}
-          autoComplete={code ? "one-time-code" : "off"}
-          onChange={(event) => onChange(code ? event.target.value.replace(/\D/g, "").slice(0, 6) : event.target.value)}
-          onKeyDown={(event) => {
-            if (event.key === "Enter" && onEnter) onEnter();
-          }}
+          rows={4}
           aria-invalid={error ? true : undefined}
-          className={cx(
-            "min-w-0 flex-1 bg-transparent outline-none placeholder:text-faint",
-            code ? "text-center text-code font-bold tracking-[0.35em]" : "text-body",
-          )}
+          aria-describedby={error || hint ? messageId : undefined}
+          onChange={(event) => onChange(event.target.value)}
+          className={cx(field, "min-h-control resize-y py-3")}
         />
-      </span>
-      {error ? (
-        <span className="mt-2 block px-2 text-body text-danger" role="alert">
-          {error}
+      ) : (
+        <span className="relative block">
+          {search ? <Icon name="search" size={20} className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-muted" /> : null}
+          <input
+            ref={ref}
+            id={id}
+            name={name}
+            value={value}
+            type={type}
+            role={role}
+            autoFocus={autoFocus}
+            disabled={disabled}
+            maxLength={maxLength}
+            placeholder={placeholder}
+            inputMode={code ? "numeric" : undefined}
+            autoComplete={autoComplete ?? (code ? "one-time-code" : "off")}
+            aria-invalid={error ? true : undefined}
+            aria-describedby={error || hint ? messageId : undefined}
+            aria-expanded={ariaExpanded}
+            aria-controls={ariaControls}
+            aria-activedescendant={ariaActiveDescendant}
+            aria-autocomplete={ariaAutoComplete}
+            onChange={(event) => onChange(code ? event.target.value.replace(/\D/g, "").slice(0, 6) : event.target.value)}
+            onKeyDown={(event) => {
+              onKeyDown?.(event);
+              if (event.defaultPrevented) return;
+              if (event.key === "Enter" && onEnter && !event.nativeEvent.isComposing) {
+                event.preventDefault();
+                onEnter();
+              }
+            }}
+            className={cx(field, "min-h-control", search && "pl-10", code && "text-center text-number tracking-widest")}
+          />
         </span>
+      )}
+      {error ? (
+        <p id={messageId} role="alert" className="mt-2 flex items-start gap-1 text-label font-normal text-danger">
+          <Icon name="alert" size={16} className="mt-0.5 shrink-0" />
+          {error}
+        </p>
       ) : hint ? (
-        <span className="mt-2 block px-2 text-body text-sub">{hint}</span>
+        <p id={messageId} className="mt-2 text-caption text-secondary">
+          {hint}
+        </p>
       ) : null}
-    </label>
+    </div>
   );
 });
 

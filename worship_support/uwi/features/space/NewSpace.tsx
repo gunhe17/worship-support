@@ -1,92 +1,174 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 
-import { api } from "@/lib/api";
+import InvitePanel from "@/features/space/InvitePanel";
+import Unavailable from "@/features/space/Unavailable";
+import { api, type Invites, type Member, type SpaceDetail } from "@/lib/api";
+import { cx } from "@/lib/cx";
 import { emit } from "@/lib/events";
 import { say } from "@/lib/messages";
-import AdminBadge from "@/ui/AdminBadge";
+import { day } from "@/lib/time";
 import Button from "@/ui/Button";
 import Icon from "@/ui/Icon";
-import SpaceIcon from "@/ui/SpaceIcon";
+import Page from "@/ui/Page";
+import PageHeader from "@/ui/PageHeader";
+import { RowSkeleton } from "@/ui/Skeleton";
+import Surface from "@/ui/Surface";
 import TextInput from "@/ui/TextInput";
+import useLoad from "@/ui/useLoad";
 
 export default function NewSpace() {
+  const created = useSearchParams().get("created");
+  return (
+    <Page form>
+      <PageHeader title="새 워크스페이스" />
+      <Stepper step={created ? 2 : 1} />
+      {created ? <InviteStep key={created} id={created} /> : <NameStep />}
+    </Page>
+  );
+}
+
+function Stepper({ step }: { step: 1 | 2 }) {
+  const steps = ["이름 정하기", "함께할 사람 초대"];
+  return (
+    <div className="mb-8">
+      <p className="mb-3 text-label text-secondary">
+        {step}/2 · {steps[step - 1]}
+      </p>
+      <ol aria-label="만들기 단계" className="grid grid-cols-2 gap-2">
+        {steps.map((label, index) => {
+          const number = index + 1;
+          const state = number < step ? "done" : number === step ? "current" : "next";
+          return (
+            <li key={label} aria-current={state === "current" ? "step" : undefined} className="flex flex-col gap-2">
+              <span className={cx("h-1 rounded-full transition-colors duration-(--w-motion-panel)", state === "next" ? "bg-line" : "bg-accent")} />
+              <span className={cx("flex items-center gap-1 text-label", state === "next" ? "font-normal text-secondary" : "text-ink")}>
+                {state === "done" ? <Icon name="check" size={16} className="text-accent-text" /> : null}
+                {label}
+                <span className="sr-only">{state === "done" ? " (완료)" : state === "current" ? " (지금 단계)" : ""}</span>
+              </span>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+  );
+}
+
+function NameStep() {
   const router = useRouter();
   const [name, setName] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const [created, setCreated] = useState<{ id: string; name: string } | null>(null);
 
   const submit = async () => {
+    if (busy) return;
     if (!name.trim()) {
-      setError("공간 이름을 입력해 주세요");
+      setError("워크스페이스 이름을 입력해 주세요");
       return;
     }
     setBusy(true);
     setError(null);
     try {
-      setCreated(await api.createWorkspace(name.trim()));
+      const made = await api.createWorkspace(name.trim());
       emit("workspaces");
+      router.replace(`/new-space?created=${made.id}`);
     } catch (failure) {
       setError(say(failure));
-    } finally {
       setBusy(false);
     }
   };
 
-  if (created) {
-    return (
-      <main className="flex min-h-dvh flex-col items-center px-gutter pt-28 text-center">
-        <div className="enter-pop">
-          <SpaceIcon name={created.name} size={72} />
-        </div>
-        <h1 className="enter-fade mt-6 text-title font-bold">‘{created.name}’ 공간을 만들었어요</h1>
-        <div className="enter-pop mt-3 flex items-center justify-center gap-2 text-detail text-sub [animation-delay:200ms]">
-          <AdminBadge />이 공간의 관리자가 되었어요
-        </div>
-        <div className="mt-10 flex w-full max-w-[320px] flex-col items-center gap-2">
-          <Button tone="fill" full onClick={() => router.replace(`/space/manage?id=${created.id}&invite=1`)}>
-            함께할 사람 초대하기
-          </Button>
-          <Button tone="quiet" onClick={() => router.replace(`/?created=${created.id}`)}>
-            나중에 할게요
-          </Button>
-        </div>
-      </main>
-    );
-  }
-
   return (
-    <main className="px-gutter pt-3">
-      <button type="button" aria-label="닫기" onClick={() => router.back()} className="press -ml-3 inline-flex size-11 items-center justify-center">
-        <Icon name="close" size={26} />
-      </button>
-      <h1 className="mt-6 text-title font-bold">새 공간</h1>
-      <p className="mt-1 text-detail text-sub">함께 콘티를 만들 팀 공간이에요</p>
-      <div className="mt-6">
-        <TextInput
-          label="공간 이름"
-          value={name}
-          onChange={(value) => {
-            setName(value);
-            setError(null);
-          }}
-          placeholder="예: 청년부 찬양팀"
-          maxLength={20}
-          hint="20자까지 쓸 수 있어요"
-          error={error}
-          autoFocus
-          onEnter={submit}
-          name="space-name"
-        />
-      </div>
-      <div className="mt-3 flex justify-end">
-        <Button tone="fill" onClick={submit} busy={busy}>
-          만들기
+    <div className="flex flex-col gap-6 rounded-md border border-line bg-surface shadow-soft p-6">
+      <TextInput
+        label="워크스페이스 이름"
+        value={name}
+        onChange={(value) => {
+          setName(value);
+          setError(null);
+        }}
+        placeholder="예: 청년부 찬양팀"
+        maxLength={20}
+        hint="20자까지 쓸 수 있어요. 만든 사람이 관리자가 돼요"
+        error={error}
+        autoFocus
+        onEnter={submit}
+        name="space-name"
+      />
+      <div className="flex flex-col-reverse gap-2 border-t border-line pt-6 md:flex-row md:justify-end">
+        <Button variant="secondary" href="/" className="w-full md:w-auto">
+          취소
+        </Button>
+        <Button variant="primary" onClick={submit} busy={busy} busyLabel="잠시만요" className="w-full md:w-auto">
+          다음
         </Button>
       </div>
-    </main>
+    </div>
+  );
+}
+
+type Data = { space: SpaceDetail; members: Member[]; invites: Invites };
+
+function InviteStep({ id }: { id: string }) {
+  const router = useRouter();
+  const { data, error, loading, reload } = useLoad<Data>(async () => {
+    const [space, members, invites] = await Promise.all([api.workspace(id), api.members(id), api.invites(id)]);
+    return { space, members, invites };
+  }, [id]);
+
+  if (error && !data) return <Unavailable message={error} onRetry={reload} />;
+  if (loading && !data) return <RowSkeleton rows={3} />;
+  if (!data) return null;
+
+  const finish = () => router.replace(`/space?id=${id}&created=1`);
+  return (
+    <div className="flex flex-col gap-6">
+      <div>
+        <h2 className="text-section text-ink">‘{data.space.name}’에 함께할 사람을 초대해요</h2>
+        <p className="mt-1 text-body text-secondary">지금 하지 않아도 돼요. 나중에 구성원 화면에서 언제든 초대할 수 있어요</p>
+      </div>
+
+      <div className="rounded-md border border-line bg-surface shadow-soft p-6">
+        <InvitePanel
+          workspace={{ id, name: data.space.name }}
+          members={data.members}
+          sent={data.invites.sent}
+          linkEnabled={data.invites.link_enabled}
+          onChanged={() => void reload()}
+        />
+      </div>
+
+      {data.invites.sent.length > 0 ? (
+        <section aria-labelledby="sent-now">
+          <h2 id="sent-now" className="mb-3 text-section text-ink">
+            보낸 초대 <span className="ml-2 text-label font-semibold text-secondary">{data.invites.sent.length}</span>
+          </h2>
+          <Surface list>
+            {data.invites.sent.map((row) => (
+              <div key={row.id} className="enter-rise flex items-center gap-3 px-4 py-3">
+                <Icon name={row.kind === "email" ? "mail" : "people"} size={20} className="shrink-0 text-secondary" />
+                <span className="min-w-0 flex-1 truncate text-body text-ink">{row.email ?? row.person?.name ?? ""}</span>
+                <span className="text-label font-normal text-secondary">{day(row.expires_at)}까지</span>
+              </div>
+            ))}
+          </Surface>
+        </section>
+      ) : null}
+
+      <div className="flex flex-col gap-2 border-t border-line pt-6 md:flex-row md:justify-end">
+        {data.invites.sent.length > 0 ? (
+          <Button variant="primary" onClick={finish} className="w-full md:w-auto">
+            완료
+          </Button>
+        ) : (
+          <Button variant="secondary" onClick={finish} className="w-full md:w-auto">
+            나중에 초대할게요
+          </Button>
+        )}
+      </div>
+    </div>
   );
 }

@@ -3,21 +3,21 @@ import { cx } from "@/lib/cx";
 export default function SectionHead({
   title,
   count,
-  large,
   trailing,
+  id,
   className,
 }: {
   title: string;
   count?: number;
-  large?: boolean;
   trailing?: React.ReactNode;
+  id?: string;
   className?: string;
 }) {
   return (
-    <div className={cx("flex items-center justify-between gap-3", className)}>
-      <h2 className={large ? "text-group font-bold" : "text-head font-semibold text-sub"}>
+    <div className={cx("flex min-h-touch items-center justify-between gap-4", className)}>
+      <h2 id={id} className="text-section text-ink">
         {title}
-        {count !== undefined ? <span className={cx("ml-1.5", large ? "font-medium text-sub" : "")}>{count}</span> : null}
+        {count !== undefined ? <span className="ml-2 text-label font-semibold text-secondary">{count}</span> : null}
       </h2>
       {trailing}
     </div>

@@ -6,11 +6,11 @@ export default function Check({ checked }: { checked: boolean }) {
     <span
       aria-hidden="true"
       className={cx(
-        "inline-flex size-7 shrink-0 items-center justify-center rounded-full border-[1.5px] transition-colors duration-150",
-        checked ? "border-ink bg-ink text-white" : "border-faint bg-page text-transparent",
+        "inline-flex size-6 shrink-0 items-center justify-center rounded-xs border transition-colors duration-(--w-motion-micro)",
+        checked ? "border-accent bg-accent text-on-accent" : "border-line-strong bg-surface text-transparent",
       )}
     >
-      <Icon name="check" size={18} />
+      <Icon name="check" size={16} />
     </span>
   );
 }

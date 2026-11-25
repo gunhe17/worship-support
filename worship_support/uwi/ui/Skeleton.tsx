@@ -1,19 +1,16 @@
 import { cx } from "@/lib/cx";
 
 export default function Skeleton({ className }: { className?: string }) {
-  return <span aria-hidden="true" className={cx("skeleton block rounded-full", className)} />;
+  return <span aria-hidden="true" className={cx("skeleton block rounded-xs", className)} />;
 }
 
-export function RowSkeleton({ rows = 3, square }: { rows?: number; square?: boolean }) {
+export function RowSkeleton({ rows = 3 }: { rows?: number }) {
   return (
-    <div aria-busy="true" aria-label="불러오는 중">
+    <div aria-busy="true" aria-label="불러오는 중" className="overflow-hidden rounded-md border border-line bg-surface divide-y divide-line">
       {Array.from({ length: rows }, (_, index) => (
-        <div key={index} className="flex min-h-row items-center gap-4 py-2">
-          <span className={cx("skeleton block size-icon shrink-0", square ? "rounded-space" : "rounded-full")} />
-          <span className="flex-1">
-            <Skeleton className="h-4 w-32" />
-            <Skeleton className="mt-2 h-3.5 w-44" />
-          </span>
+        <div key={index} className="flex min-h-row flex-col justify-center gap-2 px-4 py-3">
+          <Skeleton className="h-4 w-32" />
+          <Skeleton className="h-3 w-48" />
         </div>
       ))}
     </div>

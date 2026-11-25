@@ -1,7 +1,8 @@
+import os
 import sys
 from playwright.sync_api import sync_playwright
 
-URL = "http://localhost:28301"
+URL = os.environ.get("UWI_URL", "http://localhost:28301")
 OUT = sys.argv[1]
 
 with sync_playwright() as p:
@@ -23,8 +24,8 @@ with sync_playwright() as p:
     page.goto(f"{URL}/")
     page.wait_for_selector("text=청년부 찬양팀")
     page.click("text=청년부 찬양팀 >> nth=-1")
-    page.click("text=공간 관리")
-    page.wait_for_selector("text=사람 초대")
+    page.click("nav[aria-label='바로가기'] >> text=구성원")
+    page.wait_for_selector("text=초대하기")
     page.wait_for_timeout(600)
     page.screenshot(path=f"{OUT}/06-manage.png", full_page=True)
     page.click("text=초대하기")

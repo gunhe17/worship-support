@@ -2,9 +2,8 @@ import Crown from "@/ui/Crown";
 
 export default function AdminBadge() {
   return (
-    <span className="inline-flex h-6 shrink-0 items-center gap-1 rounded-full bg-tint px-2.5 text-badge font-bold text-primary-text">
-      <Crown size={14} />
-      관리자
+    <span role="img" aria-label="관리자" title="관리자" className="inline-flex shrink-0 items-center text-accent-text">
+      <Crown size={16} />
     </span>
   );
 }

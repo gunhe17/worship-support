@@ -1,30 +1,35 @@
 "use client";
 
-import { useState } from "react";
-import { createPortal } from "react-dom";
+import { useEffect, useRef, useState } from "react";
 
 import { say } from "@/lib/messages";
-import { cx } from "@/lib/cx";
 import Button from "@/ui/Button";
-import useEscape from "@/ui/useEscape";
-import usePresence from "@/ui/usePresence";
+import Dialog from "@/ui/Dialog";
+import Icon from "@/ui/Icon";
 
 export type Confirm = {
   title: string;
   detail?: string;
   action: string;
+  busyAction?: string;
+  cancel?: string;
   danger?: boolean;
   run: () => Promise<void>;
 };
 
 export default function Popup({ confirm, onClose }: { confirm: Confirm | null; onClose: () => void }) {
-  const { mounted, leaving, content } = usePresence(confirm !== null, confirm);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  useEscape(confirm !== null && !busy, onClose);
-  if (!mounted || !content || typeof document === "undefined") return null;
+  const last = useRef<Confirm | null>(confirm);
+  if (confirm) last.current = confirm;
+  const content = confirm ?? last.current;
+
+  useEffect(() => {
+    if (confirm) setError(null);
+  }, [confirm]);
 
   const run = async () => {
+    if (!content || busy) return;
     setBusy(true);
     setError(null);
     try {
@@ -37,23 +42,38 @@ export default function Popup({ confirm, onClose }: { confirm: Confirm | null; o
     }
   };
 
-  return createPortal(
-    <div className="fixed inset-0 z-50 flex items-center justify-center px-gutter" role="alertdialog" aria-modal="true" aria-label={content.title}>
-      <div className={cx("absolute inset-0 bg-scrim", leaving ? "exit-fade" : "enter-fade")} onClick={busy ? undefined : onClose} />
-      <div className={cx("relative w-full max-w-[360px] rounded-popup bg-page p-6", leaving ? "exit-pop" : "enter-pop")}>
-        <h2 className="text-group font-bold">{content.title}</h2>
-        {content.detail ? <p className="mt-2 text-detail text-sub">{content.detail}</p> : null}
-        {error ? <p className="mt-3 text-body text-danger">{error}</p> : null}
-        <div className="mt-6 grid grid-cols-2 gap-3">
-          <Button tone="line" size="sheet" full onClick={onClose} disabled={busy}>
-            취소
+  return (
+    <Dialog
+      open={confirm !== null}
+      onClose={onClose}
+      title={content?.title ?? ""}
+      description={content?.detail}
+      busy={busy}
+      alert
+      footer={
+        <>
+          <Button variant="secondary" onClick={onClose} disabled={busy} className="w-full md:w-auto" autoFocus={content?.danger}>
+            {content?.cancel ?? "취소"}
           </Button>
-          <Button tone={content.danger ? "danger" : "fill"} size="sheet" full onClick={run} busy={busy}>
-            {content.action}
+          <Button
+            variant={content?.danger ? "danger" : "primary"}
+            onClick={run}
+            busy={busy}
+            busyLabel={content?.busyAction ?? "처리하는 중"}
+            className="w-full md:w-auto"
+            autoFocus={!content?.danger}
+          >
+            {content?.action}
           </Button>
-        </div>
-      </div>
-    </div>,
-    document.body,
+        </>
+      }
+    >
+      {error ? (
+        <p role="alert" className="flex items-start gap-2 text-body text-danger">
+          <Icon name="alert" size={20} className="shrink-0" />
+          {error}
+        </p>
+      ) : null}
+    </Dialog>
   );
 }

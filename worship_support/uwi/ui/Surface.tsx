@@ -1,5 +1,22 @@
 import { cx } from "@/lib/cx";
 
-export default function Surface({ children, className }: { children: React.ReactNode; className?: string }) {
-  return <div className={cx("rounded-surface bg-surface p-5", className)}>{children}</div>;
+export default function Surface({
+  children,
+  list,
+  labelledBy,
+  className,
+}: {
+  children: React.ReactNode;
+  list?: boolean;
+  labelledBy?: string;
+  className?: string;
+}) {
+  return (
+    <div
+      aria-labelledby={labelledBy}
+      className={cx("overflow-hidden rounded-md border border-line bg-surface shadow-soft", list ? "divide-y divide-line" : "p-6", className)}
+    >
+      {children}
+    </div>
+  );
 }

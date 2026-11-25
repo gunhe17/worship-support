@@ -179,6 +179,14 @@ export const api = {
     call<{ owner: { id: string; name: string }; me?: boolean; relation?: Relation; result?: string }>("POST", "/friends/by-link", { token, action }),
 
   devMail: () => call<Array<{ to: string; subject: string; body: string; sent_at: string }>>("GET", "/develop/mail"),
+  developAvailable: async () => {
+    try {
+      const response = await fetch("/api/develop/mail", { method: "GET", credentials: "same-origin" });
+      return response.ok;
+    } catch {
+      return false;
+    }
+  },
   notifications: () => call<Notices>("GET", "/notifications"),
   readNotifications: () => call<object>("POST", "/notifications/read"),
 };

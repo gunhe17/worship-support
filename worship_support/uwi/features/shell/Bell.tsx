@@ -1,14 +1,26 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 
+import { useShell } from "@/features/shell/ShellContext";
 import { api } from "@/lib/api";
+import { cx } from "@/lib/cx";
 import { on } from "@/lib/events";
 import Icon from "@/ui/Icon";
 
+export function badge(unread: number): string | null {
+  if (unread <= 0) return null;
+  return unread > 99 ? "99+" : String(unread);
+}
+
 export default function Bell() {
+  const path = usePathname() ?? "/";
+  const { panel, setPanel } = useShell();
   const [unread, setUnread] = useState(0);
+  const button = useRef<HTMLButtonElement>(null);
+  const wasOpen = useRef(false);
 
   useEffect(() => {
     const load = () =>
@@ -17,17 +29,50 @@ export default function Bell() {
         .then((data) => setUnread(data.unread))
         .catch(() => undefined);
     void load();
-    return on("notifications", load);
-  }, []);
+    const off = on("notifications", load);
+    window.addEventListener("focus", load);
+    return () => {
+      off();
+      window.removeEventListener("focus", load);
+    };
+  }, [path]);
+
+  useEffect(() => {
+    if (panel === "notifications") wasOpen.current = true;
+    else if (wasOpen.current) {
+      wasOpen.current = false;
+      button.current?.focus();
+    }
+  }, [panel]);
+
+  const shown = badge(unread);
+  const label = shown ? `알림, 안 읽은 알림 ${unread > 99 ? "99개 넘게" : `${unread}개`}` : "알림";
+  const dot = shown ? (
+    <span className="absolute top-1 right-1 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-accent px-1 text-caption font-bold text-on-accent">
+      {shown}
+    </span>
+  ) : null;
+  const classes = "press relative size-icon-button items-center justify-center rounded-full text-secondary transition-colors duration-(--w-motion-micro) hover:bg-selected hover:text-ink";
 
   return (
-    <Link href="/notifications" aria-label={unread ? `알림 ${unread}개 안 읽음` : "알림"} className="press relative -mr-2 inline-flex size-11 items-center justify-center">
-      <Icon name="bell" size={26} />
-      {unread ? (
-        <span className="absolute top-0 right-0 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-badge font-bold text-white">
-          {unread > 99 ? "99+" : unread}
-        </span>
-      ) : null}
-    </Link>
+    <>
+      <Link href="/notifications" aria-label={label} title="알림" className={cx(classes, "inline-flex lg:hidden")}>
+        <Icon name="bell" />
+        {dot}
+      </Link>
+      <button
+        ref={button}
+        type="button"
+        aria-label={label}
+        title="알림"
+        aria-expanded={panel === "notifications"}
+        aria-controls="notification-panel"
+        onClick={() => setPanel(panel === "notifications" ? null : "notifications")}
+        className={cx(classes, "hidden lg:inline-flex", panel === "notifications" && "bg-selected text-ink")}
+      >
+        <Icon name="bell" />
+        {dot}
+      </button>
+    </>
   );
 }

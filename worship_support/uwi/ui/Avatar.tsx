@@ -1,28 +1,27 @@
 import { cx } from "@/lib/cx";
 
-const palette = [
-  "bg-person-0-bg text-person-0-fg",
-  "bg-person-1-bg text-person-1-fg",
-  "bg-person-2-bg text-person-2-fg",
-];
+const shifts = [-36, -18, 0, 18, 36];
 
-export function tone(id: string): number {
-  let sum = 0;
-  for (const char of id.replace(/-/g, "")) sum = (sum + parseInt(char, 16)) % 3;
-  return sum;
+function shift(seed: string): number {
+  let value = 0;
+  for (const char of seed) value = (value * 31 + char.charCodeAt(0)) >>> 0;
+  return shifts[value % shifts.length];
 }
 
-export default function Avatar({ id, size = 48 }: { id: string; size?: number }) {
+export default function Avatar({ name, seed, size = 40, className }: { name: string; seed: string; size?: number; className?: string }) {
+  const hue = `calc(var(--w-brand-h) + ${shift(seed)})`;
   return (
     <span
-      className={cx("inline-flex shrink-0 items-end justify-center overflow-hidden rounded-full", palette[tone(id)])}
-      style={{ width: size, height: size }}
       aria-hidden="true"
+      className={cx("grid shrink-0 place-items-center rounded-full font-semibold text-on-accent", className)}
+      style={{
+        width: size,
+        height: size,
+        fontSize: Math.round(size * 0.4),
+        backgroundImage: `linear-gradient(135deg, hsl(calc(${hue} + 20) 70% 66%), hsl(calc(${hue} - 16) 72% 52%))`,
+      }}
     >
-      <svg viewBox="0 0 48 48" width={size} height={size} fill="currentColor">
-        <circle cx="24" cy="19" r="8" />
-        <path d="M8 48c1.5-9.5 8-14 16-14s14.5 4.5 16 14z" />
-      </svg>
+      {name.trim().slice(0, 1)}
     </span>
   );
 }

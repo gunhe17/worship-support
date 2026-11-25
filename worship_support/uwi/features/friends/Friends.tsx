@@ -1,45 +1,59 @@
 "use client";
 
-import { useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 
-import AddFriendSheet from "@/features/friends/AddFriendSheet";
-import TopBar from "@/features/shell/TopBar";
+import AddFriendDialog from "@/features/friends/AddFriendDialog";
+import FriendDetail from "@/features/friends/FriendDetail";
+import { useShell } from "@/features/shell/ShellContext";
 import { api, type Friends as FriendsData, type Friendship } from "@/lib/api";
+import { cx } from "@/lib/cx";
 import { emit, on } from "@/lib/events";
 import { say } from "@/lib/messages";
-import { duplicated } from "@/lib/names";
-import Avatar from "@/ui/Avatar";
 import Button from "@/ui/Button";
 import Icon from "@/ui/Icon";
-import ListRow, { Name } from "@/ui/ListRow";
+import Avatar from "@/ui/Avatar";
+import PeopleRows, { Chip, PersonRow } from "@/ui/PeopleRows";
+import Page from "@/ui/Page";
+import PageHeader from "@/ui/PageHeader";
+import Panel from "@/ui/Panel";
 import Popup, { type Confirm } from "@/ui/Popup";
 import SectionHead from "@/ui/SectionHead";
-import Sheet from "@/ui/Sheet";
 import { RowSkeleton } from "@/ui/Skeleton";
 import { Empty, Failed } from "@/ui/State";
 import { toast } from "@/ui/Toaster";
 import useLoad from "@/ui/useLoad";
 
 export default function Friends() {
+  const router = useRouter();
   const params = useSearchParams();
+  const selectedId = params.get("friend");
+  const { panel } = useShell();
   const { data, error, loading, reload } = useLoad<FriendsData>(() => api.friends());
   const [adding, setAdding] = useState(false);
-  const [target, setTarget] = useState<Friendship | null>(null);
   const [blockedOpen, setBlockedOpen] = useState(false);
   const [confirm, setConfirm] = useState<Confirm | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
+  const lastSelected = useRef<string | null>(null);
 
   useEffect(() => {
     if (params.get("link") === "1" || params.get("add") === "1") setAdding(true);
   }, [params]);
-
   useEffect(() => on("friends", reload), [reload]);
+  useEffect(() => {
+    if (selectedId) {
+      lastSelected.current = selectedId;
+      return;
+    }
+    const target = lastSelected.current;
+    lastSelected.current = null;
+    if (target) window.requestAnimationFrame(() => document.querySelector<HTMLElement>(`[data-row="${target}"]`)?.focus());
+  }, [selectedId]);
 
-  const changed = () => {
+  const changed = async () => {
     emit("friends");
     emit("notifications");
-    void reload();
+    await reload();
   };
 
   const respond = async (row: Friendship, action: "accept" | "end") => {
@@ -47,216 +61,233 @@ export default function Friends() {
     try {
       await api.respondFriend(row.pair_id, action);
       toast(action === "accept" ? `${row.person?.name ?? ""}님과 친구가 되었어요` : "친구 요청을 삭제했어요");
-      changed();
+      await changed();
     } catch (failure) {
-      toast(say(failure));
+      toast(say(failure), "error");
       void reload();
     } finally {
       setBusy(null);
     }
   };
 
-  const everyone = [...(data?.friends ?? []), ...(data?.received ?? []), ...(data?.sent ?? [])].map((row) => row.person);
-  const dup = duplicated(everyone);
-  const shared = (row: Friendship) => {
-    const spaces = row.shared_spaces ?? [];
-    if (spaces.length === 0) return "함께 있는 공간 없음";
-    return spaces.length > 1 ? `${spaces[0].name} 외 ${spaces.length - 1}곳` : spaces[0].name;
+  const selected = data?.friends.find((row) => row.pair_id === selectedId) ?? null;
+  const select = (row: Friendship) => {
+    const href = `/friends?friend=${row.pair_id}`;
+    if (window.matchMedia("(min-width: 1280px)").matches) router.replace(href, { scroll: false });
+    else router.push(href);
   };
+  const closeDetail = () => router.replace("/friends", { scroll: false });
+
+  const end = (row: Friendship) =>
+    setConfirm({
+      title: `${row.person?.name ?? ""}님과 친구를 끊을까요?`,
+      detail: "상대에게 알리지 않아요. 다시 친구가 되려면 새로 요청해야 해요",
+      action: "친구 끊기",
+      busyAction: "끊는 중",
+      danger: true,
+      run: async () => {
+        await api.respondFriend(row.pair_id, "end");
+        toast("친구를 끊었어요");
+        router.replace("/friends", { scroll: false });
+        await changed();
+      },
+    });
+
+  const block = (row: Friendship) =>
+    setConfirm({
+      title: `${row.person?.name ?? ""}님을 차단할까요?`,
+      detail: "친구가 끊기고, 서로 친구 요청과 워크스페이스 초대를 보낼 수 없어요. 상대에게 알리지 않아요",
+      action: "차단",
+      busyAction: "차단하는 중",
+      danger: true,
+      run: async () => {
+        await api.block(row.user_id, "block");
+        toast("차단했어요");
+        router.replace("/friends", { scroll: false });
+        await changed();
+      },
+    });
+
+  const unblock = (row: FriendsData["blocked"][number]) =>
+    setConfirm({
+      title: `${row.person?.name ?? ""}님 차단을 풀까요?`,
+      detail: "친구 관계는 되살아나지 않아요",
+      action: "차단 풀기",
+      busyAction: "푸는 중",
+      run: async () => {
+        await api.block(row.user_id, "unblock");
+        toast("차단을 풀었어요");
+        await changed();
+      },
+    });
+
+
+  const detail = selected ? <FriendDetail friend={selected} onEnd={end} onBlock={block} /> : null;
 
   return (
-    <main className="pb-10">
-      <TopBar
-        title="친구"
-        extra={
-          <button type="button" aria-label="친구 추가" onClick={() => setAdding(true)} className="press inline-flex size-11 items-center justify-center">
-            <Icon name="plus" size={26} />
-          </button>
-        }
-      />
-      <div className="px-gutter">
-        {loading && !data ? <RowSkeleton rows={5} /> : null}
-        {error && !data ? <Failed message={error} onRetry={reload} /> : null}
-        {data ? (
-          <div className="enter-fade">
-            {data.received.length ? (
-              <>
-                <SectionHead title="받은 요청" count={data.received.length} className="mt-6 mb-1" />
-                {data.received.map((row) => (
-                  <ListRow
-                    key={row.pair_id}
-                    leading={<Avatar id={row.user_id} />}
-                    title={<Name name={row.person?.name ?? ""} email={row.person?.email} duplicate={dup.has(row.person?.name ?? "")} />}
-                    trailing={
-                      <span className="flex gap-2">
-                        <Button tone="fill" size="row" busy={busy === row.pair_id} onClick={() => respond(row, "accept")}>
-                          수락
-                        </Button>
-                        <Button tone="line" size="row" disabled={busy === row.pair_id} onClick={() => respond(row, "end")}>
-                          삭제
-                        </Button>
-                      </span>
-                    }
-                  />
-                ))}
-              </>
-            ) : null}
+    <Page>
+      {selected ? (
+        <div className="xl:hidden">
+          <PageHeader title={selected.person?.name ?? ""} description="친구" back={{ href: "/friends", label: "친구" }} />
+          {detail}
+        </div>
+      ) : null}
 
-            <SectionHead title="친구" count={data.friends.length} className="mt-8 mb-1" />
-            {data.friends.length === 0 ? <Empty text="아직 친구가 없어요" /> : null}
-            {data.friends.map((row) => (
-              <ListRow
-                key={row.pair_id}
-                leading={<Avatar id={row.user_id} />}
-                title={<Name name={row.person?.name ?? ""} email={row.person?.email} duplicate={dup.has(row.person?.name ?? "")} />}
-                subtitle={shared(row)}
-                trailing={
-                  <button type="button" aria-label={`${row.person?.name ?? ""} 더 보기`} onClick={() => setTarget(row)} className="press -mr-2 inline-flex size-11 items-center justify-center text-faint">
-                    <Icon name="more" />
-                  </button>
-                }
-              />
-            ))}
+      <div className={cx(selected && "hidden xl:block")}>
+        <PageHeader
+          title="친구"
+          count={data ? `${data.friends.length}명` : undefined}
+          actions={
+            <Button variant="primary" onClick={() => setAdding(true)}>
+              <Icon name="userPlus" size={20} />
+              친구 추가
+            </Button>
+          }
+        />
+        <div className="xl:flex xl:items-start xl:gap-6">
+          <div className="flex min-w-0 flex-1 flex-col gap-10">
+            {loading && !data ? <RowSkeleton rows={5} /> : null}
+            {error && !data ? <Failed message={error} onRetry={reload} /> : null}
 
-            {data.sent.length ? (
-              <>
-                <SectionHead title="보낸 요청" count={data.sent.length} className="mt-8 mb-1" />
-                {data.sent.map((row) => (
-                  <ListRow
-                    key={row.pair_id}
-                    leading={<Avatar id={row.user_id} />}
-                    title={<Name name={row.person?.name ?? ""} email={row.person?.email} duplicate={dup.has(row.person?.name ?? "")} />}
-                    subtitle="수락을 기다리는 중"
-                    trailing={
-                      <button type="button" disabled={busy === row.pair_id} onClick={() => respond(row, "end")} className="press min-h-11 px-1 text-body text-sub">
-                        취소
-                      </button>
-                    }
-                  />
-                ))}
-              </>
-            ) : null}
-
-            {data.blocked.length ? (
-              <>
-                <button type="button" onClick={() => setBlockedOpen((open) => !open)} aria-expanded={blockedOpen} className="press mt-8 flex min-h-11 w-full items-center justify-between">
-                  <SectionHead title="차단한 사람" count={data.blocked.length} />
-                  <Icon name="chevronDown" size={22} className={blockedOpen ? "rotate-180 text-faint transition-transform" : "text-faint transition-transform"} />
-                </button>
-                {blockedOpen
-                  ? data.blocked.map((row) => (
-                      <ListRow
-                        key={row.id}
-                        leading={<Avatar id={row.user_id} />}
-                        title={<span className="truncate">{row.person?.name ?? ""}</span>}
-                        trailing={
-                          <Button
-                            tone="line"
-                            size="row"
-                            onClick={() =>
-                              setConfirm({
-                                title: `${row.person?.name ?? ""}님 차단을 풀까요?`,
-                                detail: "친구 관계는 되살아나지 않아요",
-                                action: "차단 풀기",
-                                run: async () => {
-                                  await api.block(row.user_id, "unblock");
-                                  toast("차단을 풀었어요");
-                                  changed();
-                                },
-                              })
-                            }
-                          >
-                            차단 풀기
+            {data && data.received.length > 0 ? (
+              <section aria-labelledby="received-requests">
+                <SectionHead id="received-requests" title="받은 친구 요청" count={data.received.length} className="mb-3" />
+                <PeopleRows>
+                  {data.received.map((row) => (
+                    <PersonRow
+                      key={row.pair_id}
+                      avatar={<Avatar name={row.person?.name ?? ""} seed={row.user_id} />}
+                      name={<span className="truncate">{row.person?.name ?? ""}</span>}
+                      sub={row.person?.email}
+                      detail={<Spaces row={row} />}
+                      status={<Chip tone="accent">요청 받음</Chip>}
+                      buttons
+                      actions={
+                        <>
+                          <Button variant="secondary" size="compact" disabled={busy === row.pair_id} onClick={() => respond(row, "end")}>
+                            삭제
                           </Button>
-                        }
+                          <Button variant="primary" size="compact" busy={busy === row.pair_id} busyLabel="수락하는 중" onClick={() => respond(row, "accept")}>
+                            수락
+                          </Button>
+                        </>
+                      }
+                    />
+                  ))}
+                </PeopleRows>
+              </section>
+            ) : null}
+
+            {data ? (
+              <section aria-labelledby="friend-list">
+                <SectionHead id="friend-list" title="내 친구" count={data.friends.length} className="mb-3" />
+                {data.friends.length === 0 ? (
+                  <Empty text="아직 친구가 없어요" />
+                ) : (
+                  <PeopleRows columns={["이름", "함께하는 워크스페이스", "관계", ""]} className="enter-fade">
+                    {data.friends.map((row) => (
+                      <PersonRow
+                        key={row.pair_id}
+                        rowKey={row.pair_id}
+                        onOpen={() => select(row)}
+                        selected={row.pair_id === selectedId}
+                        label={`${row.person?.name ?? ""} 상세 보기`}
+                        avatar={<Avatar name={row.person?.name ?? ""} seed={row.user_id} />}
+                        name={<span className="truncate">{row.person?.name ?? ""}</span>}
+                        sub={row.person?.email}
+                        detail={<Spaces row={row} />}
+                        status={<Chip tone="success">친구</Chip>}
+                        actions={<Icon name="chevronRight" size={20} className="text-muted" />}
                       />
-                    ))
-                  : null}
-              </>
+                    ))}
+                  </PeopleRows>
+                )}
+              </section>
+            ) : null}
+
+            {data && data.sent.length > 0 ? (
+              <section aria-labelledby="sent-requests">
+                <SectionHead id="sent-requests" title="보낸 요청" count={data.sent.length} className="mb-3" />
+                <PeopleRows>
+                  {data.sent.map((row) => (
+                    <PersonRow
+                      key={row.pair_id}
+                      avatar={<Avatar name={row.person?.name ?? ""} seed={row.user_id} />}
+                      name={<span className="truncate">{row.person?.name ?? ""}</span>}
+                      sub={row.person?.email}
+                      detail={<Spaces row={row} />}
+                      status={<Chip tone="warning">수락 대기</Chip>}
+                      actions={
+                        <Button variant="quiet" size="compact" disabled={busy === row.pair_id} onClick={() => respond(row, "end")}>
+                          요청 취소
+                        </Button>
+                      }
+                    />
+                  ))}
+                </PeopleRows>
+              </section>
+            ) : null}
+
+            {data && data.blocked.length > 0 ? (
+              <section aria-labelledby="blocked-people">
+                <button
+                  type="button"
+                  aria-expanded={blockedOpen}
+                  aria-controls="blocked-list"
+                  onClick={() => setBlockedOpen((open) => !open)}
+                  className="press flex min-h-touch w-full items-center justify-between gap-4 rounded-sm text-left hover:bg-selected"
+                >
+                  <span id="blocked-people" className="text-section text-ink">
+                    차단한 사람 <span className="ml-2 text-label font-semibold text-secondary">{data.blocked.length}</span>
+                  </span>
+                  <Icon name="chevronDown" size={20} className={cx("text-secondary transition-transform duration-(--w-motion-micro)", blockedOpen && "rotate-180")} />
+                </button>
+                {blockedOpen ? (
+                  <div id="blocked-list" className="enter-fade mt-3">
+                    <PeopleRows>
+                      {data.blocked.map((row) => (
+                        <PersonRow
+                          key={row.id}
+                          avatar={<Avatar name={row.person?.name ?? ""} seed={row.user_id} />}
+                          name={row.person?.name ?? ""}
+                          status={<Chip>차단함</Chip>}
+                          actions={
+                            <Button variant="quiet" size="compact" onClick={() => unblock(row)}>
+                              차단 풀기
+                            </Button>
+                          }
+                        />
+                      ))}
+                    </PeopleRows>
+                  </div>
+                ) : null}
+              </section>
             ) : null}
           </div>
-        ) : null}
+
+          {selected && panel !== "notifications" ? (
+            <div className="sticky top-[calc(var(--spacing-header)+var(--w-space-s6))] hidden max-h-[calc(100dvh-var(--spacing-header)-var(--w-space-s12))] w-panel shrink-0 overflow-hidden rounded-lg border border-line bg-surface shadow-soft xl:flex">
+              <Panel title={selected.person?.name ?? ""} subtitle="친구" onClose={closeDetail} closeLabel="친구 상세 닫기" focusKey={selected.pair_id}>
+                {detail}
+              </Panel>
+            </div>
+          ) : null}
+        </div>
       </div>
 
-      <FriendSheet
-        friend={target}
-        onClose={() => setTarget(null)}
-        onEnd={(row) =>
-          setConfirm({
-            title: `${row.person?.name ?? ""}님과 친구를 끊을까요?`,
-            detail: "상대에게 알리지 않아요. 다시 친구가 되려면 새로 요청해야 해요",
-            action: "친구 끊기",
-            danger: true,
-            run: async () => {
-              await api.respondFriend(row.pair_id, "end");
-              toast("친구를 끊었어요");
-              changed();
-            },
-          })
-        }
-        onBlock={(row) =>
-          setConfirm({
-            title: `${row.person?.name ?? ""}님을 차단할까요?`,
-            detail: "친구가 끊기고, 서로 친구 요청과 공간 초대를 보낼 수 없어요. 상대에게 알리지 않아요",
-            action: "차단",
-            danger: true,
-            run: async () => {
-              await api.block(row.user_id, "block");
-              toast("차단했어요");
-              changed();
-            },
-          })
-        }
-      />
-      <AddFriendSheet open={adding} onClose={() => setAdding(false)} onChanged={reload} />
+      <AddFriendDialog open={adding} onClose={() => setAdding(false)} onChanged={() => void reload()} />
       <Popup confirm={confirm} onClose={() => setConfirm(null)} />
-    </main>
+    </Page>
   );
 }
 
-function FriendSheet({
-  friend,
-  onClose,
-  onEnd,
-  onBlock,
-}: {
-  friend: Friendship | null;
-  onClose: () => void;
-  onEnd: (row: Friendship) => void;
-  onBlock: (row: Friendship) => void;
-}) {
-  const [last, setLast] = useState<Friendship | null>(friend);
-  useEffect(() => {
-    if (friend) setLast(friend);
-  }, [friend]);
-  const shown = friend ?? last;
+function Spaces({ row }: { row: Friendship }) {
+  const spaces = row.shared_spaces ?? [];
+  if (spaces.length === 0) return <span className="text-label font-normal text-muted">함께하는 워크스페이스 없음</span>;
   return (
-    <Sheet open={friend !== null} onClose={onClose} title={shown?.person?.name ?? ""} description={shown?.person?.email ?? undefined}>
-      <SectionHead title="함께 있는 공간" className="mt-4 mb-1" />
-      {(shown?.shared_spaces ?? []).length === 0 ? <p className="py-3 text-body text-sub">함께 있는 공간이 없어요</p> : null}
-      {(shown?.shared_spaces ?? []).map((space) => (
-        <ListRow key={space.id} href={`/space?id=${space.id}`} title={<span className="font-normal">{space.name}</span>} />
-      ))}
-      <div className="mt-8 flex gap-6 pb-2">
-        <Button
-          tone="quiet"
-          onClick={() => {
-            onClose();
-            if (shown) onEnd(shown);
-          }}
-        >
-          친구 끊기
-        </Button>
-        <Button
-          tone="quiet"
-          onClick={() => {
-            onClose();
-            if (shown) onBlock(shown);
-          }}
-        >
-          차단하기
-        </Button>
-      </div>
-    </Sheet>
+    <span className="flex min-w-0 items-center gap-2">
+      <span className="truncate">{spaces[0].name}</span>
+      {spaces.length > 1 ? <span className="shrink-0 rounded-full bg-canvas px-2 text-label font-semibold text-secondary tabular-nums">+{spaces.length - 1}</span> : null}
+    </span>
   );
 }

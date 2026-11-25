@@ -1,4 +1,19 @@
 const paths: Record<string, React.ReactNode> = {
+  sun: (
+    <>
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4" />
+    </>
+  ),
+  refresh: (
+    <>
+      <path d="M20 11a8 8 0 0 0-14.3-4.9L4 8" />
+      <path d="M4 4v4h4" />
+      <path d="M4 13a8 8 0 0 0 14.3 4.9L20 16" />
+      <path d="M20 20v-4h-4" />
+    </>
+  ),
+  moon: <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" />,
   bell: (
     <>
       <path d="M6 10a6 6 0 1 1 12 0v4l1.5 3h-15L6 14z" />
@@ -90,6 +105,97 @@ const paths: Record<string, React.ReactNode> = {
       <circle cx="10" cy="8" r="3.4" />
       <path d="M4 19.5c.7-3.6 3.1-5.5 6-5.5 1.5 0 2.9.5 4 1.4" />
       <path d="M18 14v6M15 17h6" />
+    </>
+  ),
+  userCheck: (
+    <>
+      <circle cx="10" cy="8" r="3.4" />
+      <path d="M4 19.5c.7-3.6 3.1-5.5 6-5.5 1.5 0 2.9.5 4 1.4" />
+      <path d="m15 17.5 2 2 4-4.5" />
+    </>
+  ),
+  members: (
+    <>
+      <circle cx="12" cy="7.5" r="2.8" />
+      <circle cx="5.5" cy="10" r="2.2" />
+      <circle cx="18.5" cy="10" r="2.2" />
+      <path d="M7.5 19c.5-3.2 2.3-5 4.5-5s4 1.8 4.5 5" />
+      <path d="M2.5 18c.3-2.2 1.5-3.5 3.2-3.6M21.5 18c-.3-2.2-1.5-3.5-3.2-3.6" />
+    </>
+  ),
+  menu: <path d="M4 7h16M4 12h16M4 17h16" />,
+  sidebar: (
+    <>
+      <rect x="3.5" y="4.5" width="17" height="15" rx="2.5" />
+      <path d="M9.5 4.5v15" />
+    </>
+  ),
+  sparkle: (
+    <>
+      <path d="M11 4.5 12.6 9 17 10.5 12.6 12 11 16.5 9.4 12 5 10.5 9.4 9z" />
+      <path d="m18 15 .7 1.8 1.8.7-1.8.7L18 20l-.7-1.8-1.8-.7 1.8-.7z" />
+    </>
+  ),
+  blocks: (
+    <>
+      <rect x="4" y="4" width="16" height="6.5" rx="1.5" />
+      <rect x="4" y="13.5" width="7" height="6.5" rx="1.5" />
+      <rect x="13" y="13.5" width="7" height="6.5" rx="1.5" />
+    </>
+  ),
+  banner: (
+    <>
+      <rect x="3.5" y="5" width="17" height="14" rx="2" />
+      <path d="M3.5 11h17" />
+    </>
+  ),
+  lock: (
+    <>
+      <rect x="5" y="10.5" width="14" height="9.5" rx="2" />
+      <path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" />
+    </>
+  ),
+  mail: (
+    <>
+      <rect x="3.5" y="5.5" width="17" height="13" rx="2" />
+      <path d="m4 7.5 8 6 8-6" />
+    </>
+  ),
+  copy: (
+    <>
+      <rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2" />
+      <path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5" />
+    </>
+  ),
+  inbox: (
+    <>
+      <path d="M4 13.5 6.5 5h11l2.5 8.5V19H4z" />
+      <path d="M4 13.5h4.5a3.5 3.5 0 0 0 7 0H20" />
+    </>
+  ),
+  arrowRight: <path d="M5 12h14M13 6l6 6-6 6" />,
+  alert: (
+    <>
+      <path d="M12 4.5 3.5 19h17z" />
+      <path d="M12 10v4.5M12 17v.01" />
+    </>
+  ),
+  checkCircle: (
+    <>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="m8.5 12.5 2.5 2.5 4.5-5" />
+    </>
+  ),
+  info: (
+    <>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M12 11v5M12 8v.01" />
+    </>
+  ),
+  ban: (
+    <>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="m6 6 12 12" />
     </>
   ),
 };

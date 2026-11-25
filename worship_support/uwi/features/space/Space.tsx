@@ -4,260 +4,189 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 
-import Back from "@/features/shell/Back";
-import Bell from "@/features/shell/Bell";
-import { api, type Doc, type Space as SpaceRow, type SpaceDetail } from "@/lib/api";
-import { say } from "@/lib/messages";
-import { day } from "@/lib/time";
-import SectionHead from "@/ui/SectionHead";
-import { SheetActions } from "@/ui/Sheet";
-import TextInput from "@/ui/TextInput";
-import { emit } from "@/lib/events";
-import AdminBadge from "@/ui/AdminBadge";
+import DocumentRow from "@/features/space/DocumentRow";
+import NewDocumentDialog from "@/features/space/NewDocumentDialog";
+import Unavailable from "@/features/space/Unavailable";
+import { api, type Doc, type SpaceDetail } from "@/lib/api";
+import { on } from "@/lib/events";
 import Button from "@/ui/Button";
 import Icon from "@/ui/Icon";
-import ListRow from "@/ui/ListRow";
-import Popup, { type Confirm } from "@/ui/Popup";
-import Sheet from "@/ui/Sheet";
-import Skeleton from "@/ui/Skeleton";
-import SpaceIcon from "@/ui/SpaceIcon";
-import { Empty, Failed } from "@/ui/State";
-import { toast } from "@/ui/Toaster";
+import IconButton from "@/ui/IconButton";
+import Page from "@/ui/Page";
+import SectionHead from "@/ui/SectionHead";
+import Skeleton, { RowSkeleton } from "@/ui/Skeleton";
+import { Empty } from "@/ui/State";
+import Surface from "@/ui/Surface";
 import useLoad from "@/ui/useLoad";
 
-const LAST_KEY = "worship:last-space";
+type Data = { space: SpaceDetail; docs: Doc[] };
 
 export default function Space() {
   const router = useRouter();
-  const params = useSearchParams();
-  const [id, setId] = useState<string | null>(params.get("id"));
-  const [switching, setSwitching] = useState(false);
-  const [confirm, setConfirm] = useState<Confirm | null>(null);
-  const spaces = useLoad<SpaceRow[]>(async () => (await api.workspaces()).spaces);
+  const id = useSearchParams().get("id");
 
   useEffect(() => {
-    const fromQuery = params.get("id");
-    if (fromQuery) {
-      setId(fromQuery);
-      return;
-    }
-    if (!spaces.data) return;
-    const last = window.localStorage.getItem(LAST_KEY);
-    const pick = spaces.data.find((space) => space.id === last) ?? spaces.data[0];
-    setId(pick ? pick.id : null);
-  }, [params, spaces.data]);
+    if (!id) router.replace("/workspaces");
+  }, [id, router]);
 
-  const detail = useLoad<SpaceDetail | null>(async () => (id ? api.workspace(id) : null), [id]);
-  const docs = useLoad<Doc[]>(async () => (id ? api.documents(id) : []), [id]);
-  const [creating, setCreating] = useState(false);
-  const [docName, setDocName] = useState("");
-  const [docError, setDocError] = useState<string | null>(null);
-  const [docBusy, setDocBusy] = useState(false);
-  const createDoc = async () => {
-    if (!id) return;
-    if (!docName.trim()) {
-      setDocError("문서 이름을 입력해 주세요");
-      return;
-    }
-    setDocBusy(true);
-    try {
-      const made = await api.createDocument(id, docName.trim());
-      setCreating(false);
-      toast(`‘${made.name}’ 문서를 만들었어요`);
-      void docs.reload();
-    } catch (failure) {
-      setDocError(say(failure));
-    } finally {
-      setDocBusy(false);
-    }
-  };
+  if (!id) return null;
+  return <WorkspaceHome key={id} id={id} />;
+}
 
-  useEffect(() => {
-    if (detail.data) window.localStorage.setItem(LAST_KEY, detail.data.id);
-  }, [detail.data]);
-
-  if (spaces.data && spaces.data.length === 0 && !params.get("id")) {
-    return (
-      <main>
-        <Header />
-        <div className="px-gutter">
-          <Empty text="아직 참여한 공간이 없어요" action="새 공간 만들기" onAction={() => router.push("/new-space")} />
+function Welcome({ id, name, onClose }: { id: string; name: string; onClose: () => void }) {
+  return (
+    <section aria-labelledby="welcome-title" className="celebrate relative mb-6 overflow-hidden rounded-lg border border-selected-border bg-wash p-6 shadow-soft md:p-7">
+      <div aria-hidden="true" className="absolute -top-10 -right-10 size-48 rounded-full bg-vivid opacity-30 [mask-image:radial-gradient(closest-side,black,transparent)]" />
+      <div className="relative flex items-start gap-4">
+        <span className="grid size-11 shrink-0 place-items-center rounded-full bg-vivid text-on-accent shadow-soft">
+          <Icon name="sparkle" size={22} />
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="text-label text-accent-text">새 워크스페이스</p>
+          <h2 id="welcome-title" className="mt-0.5 text-section break-words text-ink">
+            ‘{name}’ 워크스페이스가 준비됐어요
+          </h2>
+          <p className="mt-1 text-body text-secondary">내가 관리자예요. 함께할 사람을 초대하고 첫 문서를 만들어 보세요</p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <Button variant="primary" size="compact" href={`/space/manage?id=${id}&invite=1`}>
+              <Icon name="userPlus" size={18} />
+              초대하기
+            </Button>
+            <Button variant="secondary" size="compact" onClick={onClose}>
+              확인
+            </Button>
+          </div>
         </div>
-      </main>
+        <IconButton icon="close" label="안내 닫기" onClick={onClose} className="-mt-2 -mr-2" />
+      </div>
+    </section>
+  );
+}
+
+function WorkspaceHome({ id }: { id: string }) {
+  const router = useRouter();
+  const created = useSearchParams().get("created") === "1";
+  const [welcome, setWelcome] = useState(created);
+  const [creating, setCreating] = useState(false);
+  const { data, error, loading, reload } = useLoad<Data>(async () => {
+    const [space, docs] = await Promise.all([api.workspace(id), api.documents(id)]);
+    return { space, docs };
+  }, [id]);
+
+  useEffect(() => on("workspaces", reload), [reload]);
+
+  if (error && !data) {
+    return (
+      <Page>
+        <Unavailable message={error} onRetry={reload} />
+      </Page>
     );
   }
 
-  const space = detail.data;
-  const leave = () =>
-    space &&
-    setConfirm({
-      title: `‘${space.name}’에서 나갈까요?`,
-      detail: "다시 들어오려면 초대를 받아야 해요",
-      action: "나가기",
-      danger: true,
-      run: async () => {
-        await api.leave(space.id);
-        window.localStorage.removeItem(LAST_KEY);
-        emit("workspaces");
-        router.replace("/");
-        toast(`‘${space.name}’에서 나갔어요`);
-      },
-    });
-
+  const space = data?.space;
+  const docs = data?.docs ?? [];
   return (
-    <main>
-      <Header>
-        {space ? (
-          <button type="button" onClick={() => setSwitching(true)} className="press flex min-w-0 items-center gap-3 text-left" aria-label="공간 바꾸기">
-            <SpaceIcon name={space.name} />
-            <span className="min-w-0">
-              <span className="flex items-center gap-2">
-                <span className="truncate text-title font-bold">{space.name}</span>
-                <Icon name="chevronDown" size={20} className="shrink-0 text-faint" />
-              </span>
-              <span className="block text-detail text-sub">공간 바꾸기</span>
-            </span>
-          </button>
-        ) : (
-          <span className="flex items-center gap-3">
-            <Skeleton className="size-icon rounded-space" />
-            <Skeleton className="h-5 w-36" />
-          </span>
-        )}
-      </Header>
-      <div className="px-gutter">
-        {detail.error ? <Failed message={detail.error} onRetry={detail.reload} /> : null}
-        {space ? (
-          <div className="enter-fade mt-4">
-            {space.role === "MANAGER" ? (
-              <>
-                <ListRow
-                  href={`/space/manage?id=${space.id}`}
-                  leading={<Round name="people" />}
-                  title={
-                    <>
-                      <span>구성원 관리</span>
-                      <AdminBadge />
-                    </>
-                  }
-                  subtitle={`사람 초대 · 보낸 초대 · 구성원 ${space.member_count}명`}
-                />
-                <ListRow href={`/space/settings?id=${space.id}`} leading={<Round name="settings" />} title="공간 설정" subtitle="공간 이름 · 그룹 · 관리자 넘기기 · 공간 삭제" />
-              </>
-            ) : (
-              <ListRow
-                href={`/space/manage?id=${space.id}`}
-                leading={<Round name="people" />}
-                title="구성원"
-                subtitle={`관리자 ${space.manager?.name ?? ""} · 구성원 ${space.member_count}명`}
-              />
-            )}
-            <SectionHead
-              title="문서"
-              count={docs.data?.length ?? 0}
-              className="mt-8 mb-1"
-              trailing={
-                <Button
-                  tone="line"
-                  size="row"
-                  onClick={() => {
-                    setDocName("");
-                    setDocError(null);
-                    setCreating(true);
-                  }}
-                >
-                  <Icon name="plus" size={18} />새 문서
+    <Page>
+      {welcome && space ? (
+        <Welcome
+          id={id}
+          name={space.name}
+          onClose={() => {
+            setWelcome(false);
+            router.replace(`/space?id=${id}`, { scroll: false });
+          }}
+        />
+      ) : null}
+      <section aria-labelledby="workspace-name" className="relative flex h-banner-mobile items-end overflow-hidden rounded-lg border border-line bg-wash px-6 pb-6 shadow-soft md:h-banner md:px-8">
+        <div aria-hidden="true" className="absolute inset-y-0 right-0 w-1/2 bg-vivid opacity-80 [mask-image:linear-gradient(to_left,black,transparent)]" />
+        <div className="relative min-w-0">
+          {space ? (
+            <h1 id="workspace-name" className="text-page-title tracking-tight break-words text-banner-ink">
+              {space.name}
+            </h1>
+          ) : (
+            <Skeleton className="h-9 w-56 bg-banner-deep" />
+          )}
+        </div>
+      </section>
+      {space ? (
+        <p className="mt-3 text-label font-normal text-secondary">
+          {space.role === "MANAGER" ? "내가 관리하는 워크스페이스" : `관리자 ${space.manager?.name ?? ""}`} · 구성원 {space.member_count}명
+        </p>
+      ) : (
+        <Skeleton className="mt-3 h-4 w-48" />
+      )}
+
+      <nav aria-label="바로가기" className="mt-8 grid grid-cols-1 overflow-hidden rounded-lg border border-line bg-surface shadow-soft md:grid-cols-3 md:divide-x md:divide-line">
+        <Shortcut href={`/space/documents?id=${id}`} icon="doc" label="문서" value={data ? `${docs.length}개` : null} />
+        <Shortcut href={`/space/manage?id=${id}`} icon="members" label="구성원" value={space ? `${space.member_count}명` : null} />
+        <Shortcut icon="blocks" label="블록" value={null} disabled />
+      </nav>
+
+      <section aria-labelledby="recent-docs" className="mt-10">
+        <SectionHead
+          id="recent-docs"
+          title="최근 수정된 문서"
+          trailing={
+            <div className="flex items-center gap-2">
+              <Button variant="quiet" size="compact" onClick={() => setCreating(true)} disabled={!space}>
+                <Icon name="plus" size={20} />새 문서
+              </Button>
+              {docs.length > 0 ? (
+                <Button variant="inlineLink" href={`/space/documents?id=${id}`}>
+                  전체 보기
                 </Button>
-              }
-            />
-            {docs.data && docs.data.length === 0 ? <p className="py-3 text-body text-sub">아직 문서가 없어요</p> : null}
-            {(docs.data ?? []).map((doc) => (
-              <ListRow
-                key={doc.id}
-                leading={<Round name="doc" />}
-                title={<span className="truncate">{doc.name}</span>}
-                subtitle={doc.locked ? "권한 없음" : `${doc.my_role === "OWNER" ? "내가 만듦" : doc.owner_name ?? ""} · ${day(doc.updated_at)}`}
-              />
+              ) : null}
+            </div>
+          }
+          className="mb-3"
+        />
+        {loading && !data ? <RowSkeleton rows={3} /> : null}
+        {data && docs.length === 0 ? <Empty text="아직 문서가 없어요" /> : null}
+        {data && docs.length > 0 ? (
+          <Surface list className="enter-fade">
+            {docs.slice(0, 3).map((doc) => (
+              <DocumentRow key={doc.id} doc={doc} />
             ))}
-            {space.role === "MEMBER" ? (
-              <div className="mt-10">
-                <Button tone="quiet" onClick={leave}>
-                  공간 나가기
-                </Button>
-              </div>
-            ) : null}
-          </div>
+          </Surface>
         ) : null}
-      </div>
+      </section>
 
-      <Sheet open={switching} onClose={() => setSwitching(false)} title="공간 바꾸기">
-        {spaces.error ? <p className="py-4 text-body text-sub">{spaces.error}</p> : null}
-        {(spaces.data ?? []).map((row) => (
-          <ListRow
-            key={row.id}
-            onClick={() => {
-              setSwitching(false);
-              router.replace(`/space?id=${row.id}`);
-            }}
-            leading={<SpaceIcon name={row.name} />}
-            title={
-              <>
-                <span className="truncate">{row.name}</span>
-                {row.role === "MANAGER" ? <AdminBadge /> : null}
-              </>
-            }
-            subtitle={row.id === id ? "지금 보고 있는 공간" : `구성원 ${row.member_count}명`}
-          />
-        ))}
-        <div className="mt-2 flex items-center gap-4 pb-2">
-          <Button tone="line" onClick={() => router.push("/new-space")}>
-            <Icon name="plus" size={20} />새 공간
-          </Button>
-          <Link href="/?code=1" className="press text-body text-sub underline underline-offset-4">
-            초대 코드로 참여
-          </Link>
-        </div>
-      </Sheet>
-      <Sheet
-        open={creating}
-        onClose={() => setCreating(false)}
-        title="새 문서"
-        description={space?.name}
-        footer={
-          <SheetActions>
-            <Button tone="line" size="sheet" full onClick={() => setCreating(false)}>
-              취소
-            </Button>
-            <Button tone="fill" size="sheet" full busy={docBusy} onClick={createDoc}>
-              만들기
-            </Button>
-          </SheetActions>
-        }
-      >
-        <div className="pt-4">
-          <TextInput value={docName} onChange={(value) => { setDocName(value); setDocError(null); }} placeholder="예: 11월 16일 주일 콘티" maxLength={50} error={docError} autoFocus onEnter={createDoc} name="doc-name" />
-          <p className="mt-3 px-2 text-detail text-sub">문서 안의 내용(콘티 구성)은 설계가 정해지면 붙어요</p>
-        </div>
-      </Sheet>
-      <Popup confirm={confirm} onClose={() => setConfirm(null)} />
-    </main>
+      {space ? (
+        <NewDocumentDialog open={creating} onClose={() => setCreating(false)} workspace={{ id, name: space.name }} onCreated={() => void reload()} />
+      ) : null}
+    </Page>
   );
 }
 
-function Header({ children }: { children?: React.ReactNode }) {
-  return (
-    <header className="flex min-h-20 items-center justify-between gap-3 px-gutter pt-4">
-      <Back />
-      <div className="min-w-0 flex-1">{children ?? <h1 className="text-home-title font-extrabold">공간</h1>}</div>
-      <Bell />
-    </header>
+function Shortcut({ href, icon, label, value, disabled }: { href?: string; icon: string; label: string; value: string | null; disabled?: boolean }) {
+  const body = (
+    <>
+      <Icon name={icon} className={disabled ? "text-muted" : "text-secondary"} />
+      <span className="min-w-0 flex-1">
+        <span className={disabled ? "block text-body-strong text-muted" : "block text-body-strong text-ink"}>{label}</span>
+        {disabled ? (
+          <span className="text-caption text-secondary">준비 중</span>
+        ) : value ? (
+          <span className="block text-number text-ink">{value}</span>
+        ) : (
+          <Skeleton className="mt-1 h-6 w-12" />
+        )}
+      </span>
+      {disabled ? null : <Icon name="arrowRight" size={20} className="text-muted transition-transform duration-(--w-motion-micro) group-hover:translate-x-1 group-hover:text-ink" />}
+    </>
   );
-}
-
-function Round({ name }: { name: string }) {
+  const classes = "flex min-h-row items-center gap-4 px-5 py-4 border-b border-line last:border-b-0 md:border-b-0";
+  if (disabled || !href) {
+    return (
+      <span aria-disabled="true" className={classes}>
+        {body}
+      </span>
+    );
+  }
   return (
-    <span className="inline-flex size-icon shrink-0 items-center justify-center rounded-full bg-surface text-ink">
-      <Icon name={name} />
-    </span>
+    <Link href={href} className={`press group ${classes} transition-colors duration-(--w-motion-micro) hover:bg-selected`}>
+      {body}
+    </Link>
   );
 }

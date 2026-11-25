@@ -1,64 +1,90 @@
 "use client";
 
+import Link from "next/link";
+
 import { cx } from "@/lib/cx";
 
-type Tone = "fill" | "line" | "text" | "quiet" | "danger";
-type Size = "row" | "screen" | "sheet";
+export type Variant = "primary" | "secondary" | "quiet" | "danger" | "dangerQuiet" | "inlineLink";
+type Size = "default" | "compact";
 
-const sizes: Record<Size, string> = {
-  row: "h-button-row px-4 text-body",
-  screen: "h-button px-5 text-body",
-  sheet: "h-button-sheet px-6 text-name",
+const variants: Record<Variant, string> = {
+  primary: "bg-accent font-semibold text-on-accent shadow-soft hover:bg-accent-hover active:bg-accent-pressed",
+  secondary: "border border-line bg-surface font-semibold text-ink shadow-soft hover:border-line-strong hover:bg-selected",
+  quiet: "bg-transparent font-medium text-secondary hover:bg-selected hover:text-ink",
+  danger: "bg-danger font-semibold text-on-accent hover:opacity-90",
+  dangerQuiet: "bg-transparent font-semibold text-danger hover:bg-danger-tint",
+  inlineLink: "bg-transparent font-semibold text-accent-text underline decoration-1 underline-offset-4 hover:text-accent-text-hover",
 };
 
-const tones: Record<Tone, string> = {
-  fill: "bg-primary text-white font-semibold",
-  line: "bg-page text-ink border border-line font-semibold",
-  text: "bg-transparent text-primary-text font-semibold px-1",
-  quiet: "bg-transparent text-sub underline underline-offset-4 px-0",
-  danger: "bg-danger text-white font-semibold",
+const sizes: Record<Size, string> = {
+  default: "min-h-control",
+  compact: "min-h-control-compact",
+};
+
+const off: Record<Variant, string> = {
+  primary: "border border-line bg-canvas font-semibold text-muted",
+  secondary: "border border-line bg-canvas font-semibold text-muted",
+  quiet: "bg-transparent font-medium text-muted",
+  danger: "border border-line bg-canvas font-semibold text-muted",
+  dangerQuiet: "bg-transparent font-semibold text-muted",
+  inlineLink: "bg-transparent font-semibold text-muted",
 };
 
 export default function Button({
-  tone = "line",
-  size = "screen",
+  variant = "secondary",
+  size = "default",
   full,
   disabled,
   busy,
+  busyLabel,
   onClick,
+  href,
   children,
   type = "button",
   label,
   className,
+  autoFocus,
 }: {
-  tone?: Tone;
+  variant?: Variant;
   size?: Size;
   full?: boolean;
   disabled?: boolean;
   busy?: boolean;
+  busyLabel?: string;
   onClick?: () => void;
+  href?: string;
   children: React.ReactNode;
   type?: "button" | "submit";
   label?: string;
   className?: string;
+  autoFocus?: boolean;
 }) {
-  const off = disabled || busy;
+  const locked = Boolean(disabled || busy);
+  const classes = cx(
+    "press inline-flex shrink-0 items-center justify-center gap-2 rounded-full text-body whitespace-nowrap transition-[color,background-color,border-color,box-shadow] duration-(--w-motion-micro)",
+    variant === "inlineLink" ? "min-h-touch px-1" : cx(sizes[size], "px-5"),
+    locked ? cx(off[variant], "cursor-not-allowed") : variants[variant],
+    full && "w-full",
+    className,
+  );
+  if (href && !locked) {
+    return (
+      <Link href={href} aria-label={label} className={classes}>
+        {children}
+      </Link>
+    );
+  }
   return (
     <button
       type={type}
       aria-label={label}
-      disabled={off}
+      aria-busy={busy || undefined}
+      disabled={locked}
       onClick={onClick}
-      className={cx(
-        "press inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full whitespace-nowrap transition-opacity duration-150",
-        tone === "text" || tone === "quiet" ? "min-h-11 text-body" : sizes[size],
-        off && (tone === "fill" || tone === "danger") ? "bg-disabled text-faint font-semibold" : tones[tone],
-        off && tone !== "fill" && tone !== "danger" && "opacity-60",
-        full && "w-full",
-        className,
-      )}
+      autoFocus={autoFocus}
+      className={classes}
     >
-      {children}
+      {busy && busyLabel ? busyLabel : children}
     </button>
   );
 }

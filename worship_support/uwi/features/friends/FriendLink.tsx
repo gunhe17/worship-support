@@ -1,39 +1,40 @@
 "use client";
 
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 
-import { api, type Relation } from "@/lib/api";
+import { api } from "@/lib/api";
 import { emit } from "@/lib/events";
 import { say } from "@/lib/messages";
-import Avatar from "@/ui/Avatar";
 import Button from "@/ui/Button";
+import Icon from "@/ui/Icon";
+import Page from "@/ui/Page";
 import Skeleton from "@/ui/Skeleton";
 import { toast } from "@/ui/Toaster";
 import useLoad from "@/ui/useLoad";
 
-const states: Partial<Record<Relation, string>> = {
+const states: Record<string, string> = {
   friend: "이미 친구예요",
-  sent: "친구 요청을 보냈어요. 수락을 기다리는 중이에요",
+  sent: "친구 요청을 보냈어요. 상대가 수락하면 친구가 돼요",
   received: "나에게 친구 요청을 보냈어요. 요청을 보내면 바로 친구가 돼요",
-  blocked: "친구 요청을 보낼 수 없는 사람이에요",
+  blocked: "친구 요청을 보낼 수 없어요",
 };
 
 export default function FriendLink() {
-  const router = useRouter();
   const token = useSearchParams().get("token") ?? "";
   const { data, error, reload } = useLoad(() => api.friendByLink(token, "check"), [token]);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState<string | null>(null);
 
   const request = async () => {
+    if (busy) return;
     setBusy(true);
     setFailed(null);
     try {
       const result = await api.friendByLink(token, "request");
       emit("friends");
       toast(result.result === "accepted" ? `${result.owner.name}님과 친구가 되었어요` : "친구 요청을 보냈어요");
-      void reload();
+      await reload();
     } catch (failure) {
       setFailed(say(failure));
     } finally {
@@ -45,33 +46,52 @@ export default function FriendLink() {
   const can = data && !data.me && (relation === "none" || relation === "received");
 
   return (
-    <main className="flex min-h-dvh flex-col px-gutter pt-20">
-      <p className="text-home-title font-extrabold tracking-tight">Worship</p>
-      {!data && !error ? <Skeleton className="mt-10 size-profile rounded-full" /> : null}
+    <Page form>
+      {!data && !error ? (
+        <div className="rounded-lg border border-line bg-surface shadow-soft p-8">
+          <Skeleton className="h-9 w-64" />
+          <Skeleton className="mt-3 h-4 w-48" />
+        </div>
+      ) : null}
       {error ? (
-        <div className="enter-fade mt-10">
-          <h1 className="text-title font-bold">쓸 수 없는 친구 링크예요</h1>
-          <p className="mt-2 text-detail text-sub">링크를 보낸 사람에게 새 링크를 받아 주세요</p>
+        <div role="alert" className="enter-fade flex flex-col items-start gap-4 rounded-lg border border-line bg-surface shadow-soft p-8">
+          <Icon name="link" className="text-secondary" />
+          <div>
+            <h1 className="text-panel-title text-ink">쓸 수 없는 친구 링크예요</h1>
+            <p className="mt-2 text-body text-secondary">링크를 보낸 사람에게 새 링크를 받아 주세요</p>
+          </div>
+          <Button variant="secondary" href="/friends">
+            친구 목록으로 가기
+            <Icon name="arrowRight" size={18} />
+          </Button>
         </div>
       ) : null}
       {data ? (
-        <div className="enter-fade mt-10">
-          <Avatar id={data.owner.id} size={64} />
-          <h1 className="mt-6 text-title font-bold">{data.me ? "내 친구 링크예요" : `${data.owner.name}님의 친구 링크예요`}</h1>
-          <p className="mt-1 text-detail text-sub">{data.me ? "이 링크를 친구에게 보내 주세요" : states[relation] ?? "요청을 보내고 상대가 수락하면 서로 친구가 돼요"}</p>
-          {failed ? <p className="mt-3 text-body text-danger">{failed}</p> : null}
-          <div className="mt-6 flex flex-col items-start gap-2">
+        <div className="enter-fade flex flex-col gap-6 rounded-lg border border-line bg-surface shadow-soft p-8">
+          <div>
+            <p className="text-label text-secondary">친구 링크</p>
+            <h1 className="mt-2 text-page-title break-words text-ink">{data.me ? "내 친구 링크예요" : `${data.owner.name}님`}</h1>
+            <p className="mt-2 text-body text-secondary">{data.me ? "이 링크를 친구에게 보내 주세요" : states[relation] ?? "요청을 보내고 상대가 수락하면 서로 친구가 돼요"}</p>
+          </div>
+          {failed ? (
+            <p role="alert" className="flex items-start gap-2 text-body text-danger">
+              <Icon name="alert" size={20} className="shrink-0" />
+              {failed}
+            </p>
+          ) : null}
+          <div className="flex flex-col-reverse gap-2 md:flex-row md:justify-end">
+            <Button variant="secondary" href="/friends" className="w-full md:w-auto">
+              친구 목록으로 가기
+              <Icon name="arrowRight" size={18} />
+            </Button>
             {can ? (
-              <Button tone="fill" size="sheet" full busy={busy} onClick={request}>
+              <Button variant="primary" onClick={request} busy={busy} busyLabel="보내는 중" className="w-full md:w-auto">
                 친구 요청 보내기
               </Button>
             ) : null}
-            <Button tone={can ? "quiet" : "line"} onClick={() => router.replace("/friends")}>
-              친구 목록으로
-            </Button>
           </div>
         </div>
       ) : null}
-    </main>
+    </Page>
   );
 }

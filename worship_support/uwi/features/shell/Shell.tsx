@@ -1,17 +1,23 @@
 "use client";
 
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 
-import Switcher from "@/features/shell/Switcher";
-import TabBar from "@/ui/TabBar";
+import CodeDialog from "@/features/join/CodeDialog";
+import Drawer from "@/features/shell/Drawer";
+import GlobalHeader from "@/features/shell/GlobalHeader";
+import NotificationPanel from "@/features/shell/NotificationPanel";
+import { ShellContext, type ShellState } from "@/features/shell/ShellContext";
+import Sidebar from "@/features/shell/Sidebar";
+import { api, type Me } from "@/lib/api";
+import { cx } from "@/lib/cx";
 
-const bare = ["/login", "/new-space", "/join", "/friend-link", "/design-check"];
+const bare = ["/login", "/design-review"];
+const COLLAPSED_KEY = "worship:sidebar-collapsed";
 
 export default function Shell({ children }: { children: React.ReactNode }) {
   const path = usePathname() ?? "/";
   const router = useRouter();
-  const tabbed = !bare.some((prefix) => path.startsWith(prefix));
 
   useEffect(() => {
     const handler = () => {
@@ -23,11 +29,80 @@ export default function Shell({ children }: { children: React.ReactNode }) {
     return () => window.removeEventListener("worship:auth", handler);
   }, [router]);
 
+  if (bare.some((prefix) => path.startsWith(prefix))) return <>{children}</>;
+  return <Frame>{children}</Frame>;
+}
+
+function Frame({ children }: { children: React.ReactNode }) {
+  const path = usePathname() ?? "/";
+  const [collapsed, setCollapsed] = useState(false);
+  const [drawer, setDrawer] = useState(false);
+  const [panel, setPanel] = useState<ShellState["panel"]>(null);
+  const [code, setCode] = useState<{ open: boolean; value: string | null }>({ open: false, value: null });
+  const [me, setMe] = useState<Me | null>(null);
+  const [develop, setDevelop] = useState(false);
+
+  useEffect(() => {
+    try {
+      setCollapsed(window.localStorage.getItem(COLLAPSED_KEY) === "1");
+    } catch {
+      setCollapsed(false);
+    }
+    api.developAvailable().then(setDevelop);
+  }, []);
+
+  useEffect(() => {
+    setDrawer(false);
+    api.me().then(setMe).catch(() => undefined);
+  }, [path]);
+
+  const toggle = useCallback(() => {
+    setCollapsed((current) => {
+      const next = !current;
+      try {
+        window.localStorage.setItem(COLLAPSED_KEY, next ? "1" : "0");
+      } catch {}
+      return next;
+    });
+  }, []);
+
+  const openMenu = useCallback(() => setDrawer(true), []);
+  const openCode = useCallback((value?: string | null) => setCode({ open: true, value: value ?? null }), []);
+  const state = useMemo<ShellState>(
+    () => ({ me, develop, drawer, panel, setPanel, openMenu, openCode }),
+    [me, develop, drawer, panel, openMenu, openCode],
+  );
+
   return (
-    <div className="mx-auto min-h-dvh max-w-[480px] bg-page">
-      <div className={tabbed ? "pb-[calc(var(--spacing-tab)+env(safe-area-inset-bottom))]" : ""}>{children}</div>
-      {tabbed ? <TabBar /> : null}
-      <Switcher />
-    </div>
+    <ShellContext.Provider value={state}>
+      <a
+        href="#main"
+        className="sr-only z-[70] rounded-md bg-surface px-4 py-3 text-body-strong text-ink shadow-overlay focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
+      >
+        본문으로 건너뛰기
+      </a>
+      <div className="flex min-h-dvh">
+        <aside
+          aria-label="사이드바"
+          className={cx(
+            "hidden shrink-0 py-3 pl-3 transition-[width] duration-(--w-motion-nav) lg:block",
+            collapsed ? "w-sidebar-collapsed" : "w-sidebar",
+          )}
+        >
+          <div className="sticky top-3 flex h-[calc(100dvh-var(--w-space-s6))] overflow-hidden rounded-lg shadow-overlay">
+            <Sidebar collapsed={collapsed} onToggle={toggle} />
+          </div>
+        </aside>
+        <div className="flex min-w-0 flex-1 flex-col">
+          <GlobalHeader />
+          <main id="main" tabIndex={-1} className="min-w-0 flex-1 outline-none">
+            {children}
+          </main>
+        </div>
+      </div>
+      <Drawer open={drawer} onClose={() => setDrawer(false)} />
+      <NotificationPanel open={panel === "notifications"} onClose={() => setPanel(null)} />
+      <CodeDialog open={code.open} initial={code.value} onClose={() => setCode({ open: false, value: null })} />
+    </ShellContext.Provider>
   );
 }

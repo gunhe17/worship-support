@@ -3,21 +3,26 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 
-import SubHeader from "@/features/shell/SubHeader";
+import Unavailable from "@/features/space/Unavailable";
 import { api, type Group, type Member, type SpaceDetail } from "@/lib/api";
+import { cx } from "@/lib/cx";
 import { emit } from "@/lib/events";
 import { say } from "@/lib/messages";
 import { duplicated } from "@/lib/names";
-import Avatar from "@/ui/Avatar";
 import Button from "@/ui/Button";
 import Check from "@/ui/Check";
+import Dialog from "@/ui/Dialog";
 import Icon from "@/ui/Icon";
+import LeaveGuard from "@/ui/LeaveGuard";
 import ListRow, { Name } from "@/ui/ListRow";
+import Page from "@/ui/Page";
+import PageHeader from "@/ui/PageHeader";
 import Popup, { type Confirm } from "@/ui/Popup";
 import SectionHead from "@/ui/SectionHead";
-import Sheet, { SheetActions } from "@/ui/Sheet";
 import { RowSkeleton } from "@/ui/Skeleton";
-import { Failed } from "@/ui/State";
+import { Blocked } from "@/ui/State";
+import { Empty } from "@/ui/State";
+import Surface from "@/ui/Surface";
 import TextInput from "@/ui/TextInput";
 import { toast } from "@/ui/Toaster";
 import useLoad from "@/ui/useLoad";
@@ -33,10 +38,10 @@ export default function Settings() {
   }, [id]);
   const [name, setName] = useState("");
   const [nameError, setNameError] = useState<string | null>(null);
-  const [saving, setSaving] = useState(false);
   const [groupOpen, setGroupOpen] = useState(false);
   const [groupName, setGroupName] = useState("");
   const [groupError, setGroupError] = useState<string | null>(null);
+  const [groupBusy, setGroupBusy] = useState(false);
   const [transferOpen, setTransferOpen] = useState(false);
   const [successor, setSuccessor] = useState<Member | null>(null);
   const [closeOpen, setCloseOpen] = useState(false);
@@ -44,6 +49,7 @@ export default function Settings() {
   const [closeError, setCloseError] = useState<string | null>(null);
   const [closing, setClosing] = useState(false);
   const [confirm, setConfirm] = useState<Confirm | null>(null);
+  const [saved, setSaved] = useState(false);
 
   useEffect(() => {
     if (data) setName(data.space.name);
@@ -51,62 +57,89 @@ export default function Settings() {
 
   if (error && !data) {
     return (
-      <main>
-        <SubHeader title="공간 설정" back={`/space?id=${id}`} />
-        <div className="px-gutter">
-          <Failed message={error} onRetry={reload} />
-        </div>
-      </main>
+      <Page>
+        <Unavailable message={error} onRetry={reload} />
+      </Page>
     );
   }
 
+  if (data && data.space.role !== "MANAGER") {
+    return (
+      <Page form>
+        <PageHeader title="워크스페이스 설정" />
+        <div role="alert" className="flex flex-col items-start gap-4 rounded-md border border-line bg-surface shadow-soft px-6 py-6">
+          <p className="text-body text-ink">워크스페이스 관리자만 설정을 바꿀 수 있어요</p>
+          <Button variant="secondary" href={`/space/participation?id=${id}`}>
+            내 참여 설정으로 가기
+            <Icon name="arrowRight" size={18} />
+          </Button>
+        </div>
+      </Page>
+    );
+  }
+
+  const original = data?.space.name ?? "";
+  const dirty = Boolean(data) && name.trim() !== original;
   const others = (data?.members ?? []).filter((member) => !member.me);
   const dup = duplicated(others.map((member) => member.person));
 
-  const saveName = async () => {
+  const save = () => {
+    if (!data) return;
     if (!name.trim()) {
-      setNameError("공간 이름을 입력해 주세요");
+      setNameError("워크스페이스 이름을 입력해 주세요");
       return;
     }
-    setSaving(true);
-    setNameError(null);
-    try {
-      await api.renameWorkspace(id, name.trim());
-      emit("workspaces");
-      toast("공간 이름을 바꿨어요");
-      reload();
-    } catch (failure) {
-      setNameError(say(failure));
-    } finally {
-      setSaving(false);
-    }
+    setConfirm({
+      title: "변경사항을 저장할까요?",
+      detail: `이름: ‘${original}’ → ‘${name.trim()}’`,
+      action: "저장",
+      busyAction: "저장하는 중",
+      run: async () => {
+        try {
+          await api.renameWorkspace(id, name.trim());
+        } catch (failure) {
+          setNameError(say(failure));
+          return;
+        }
+        setNameError(null);
+        setSaved(true);
+        emit("workspaces");
+        toast("변경사항을 저장했어요");
+        await reload();
+      },
+    });
   };
 
   const createGroup = async () => {
+    if (groupBusy) return;
     if (!groupName.trim()) {
       setGroupError("그룹 이름을 입력해 주세요");
       return;
     }
+    setGroupBusy(true);
     try {
       await api.createGroup(id, groupName.trim());
       setGroupOpen(false);
-      setGroupName("");
       toast("그룹을 만들었어요");
-      reload();
+      await reload();
     } catch (failure) {
       setGroupError(say(failure));
+    } finally {
+      setGroupBusy(false);
     }
   };
 
   const transfer = () => {
     if (!successor || !data) return;
+    setTransferOpen(false);
     setConfirm({
       title: `${successor.person?.name ?? ""}님에게 관리자를 넘길까요?`,
-      detail: `‘${data.space.name}’ · 넘기면 나는 일반 구성원이 돼요`,
-      action: "넘기기",
+      detail: `‘${data.space.name}’ · 넘기면 나는 일반 구성원이 되고 이 설정을 바꿀 수 없어요`,
+      action: "관리자 넘기기",
+      busyAction: "넘기는 중",
+      danger: true,
       run: async () => {
         await api.transfer(id, successor.id);
-        setTransferOpen(false);
         emit("workspaces");
         toast(`${successor.person?.name ?? ""}님이 관리자가 되었어요`);
         router.replace(`/space?id=${id}`);
@@ -115,9 +148,9 @@ export default function Settings() {
   };
 
   const close = async () => {
-    if (!data) return;
+    if (!data || closing) return;
     if (confirmName.trim() !== data.space.name) {
-      setCloseError("공간 이름이 맞지 않아요");
+      setCloseError("워크스페이스 이름이 맞지 않아요");
       return;
     }
     setClosing(true);
@@ -127,7 +160,7 @@ export default function Settings() {
       window.localStorage.removeItem("worship:last-space");
       emit("workspaces");
       router.replace("/");
-      toast(`‘${data.space.name}’ 공간을 삭제했어요`);
+      toast(`‘${data.space.name}’ 워크스페이스를 삭제했어요`);
     } catch (failure) {
       setCloseError(say(failure));
     } finally {
@@ -136,161 +169,211 @@ export default function Settings() {
   };
 
   return (
-    <main className="pb-12">
-      <SubHeader title="공간 설정" description={data?.space.name ?? " "} back={`/space?id=${id}`} />
-      <div className="px-gutter">
-        {loading && !data ? <RowSkeleton rows={4} /> : null}
-        {data ? (
-          <div className="enter-fade">
-            <div className="mt-8">
+    <Page form>
+      <PageHeader title="워크스페이스 설정" />
+      {loading && !data ? <RowSkeleton rows={4} /> : null}
+      {data ? (
+        <div className="enter-fade flex flex-col gap-10">
+          <section aria-labelledby="basic-info">
+            <SectionHead id="basic-info" title="기본 정보" className="mb-3" />
+            <div className={cx("flex flex-col gap-6 rounded-md border bg-surface p-6 transition-colors duration-(--w-motion-micro)", dirty ? "border-selected-border" : "border-line")}>
               <TextInput
-                label="공간 이름"
+                label="이름"
                 value={name}
                 onChange={(value) => {
                   setName(value);
                   setNameError(null);
+                  setSaved(false);
                 }}
                 maxLength={20}
                 hint="20자까지 쓸 수 있어요"
                 error={nameError}
-                onEnter={saveName}
-                name="space-name"
+                name="workspace-name"
               />
-              <div className="mt-3 flex justify-end">
-                <Button tone="fill" onClick={saveName} busy={saving} disabled={name.trim() === data.space.name}>
-                  이름 저장
+              <div>
+                <p className="mb-2 text-label text-ink">배너</p>
+                <div aria-hidden="true" className="relative h-banner-mobile overflow-hidden rounded-md border border-line bg-wash">
+                  <div className="absolute inset-y-0 right-0 w-1/2 bg-vivid opacity-80 [mask-image:linear-gradient(to_left,black,transparent)]" />
+                </div>
+                <div className="mt-2">
+                  <Blocked text="배너 이미지 변경" />
+                </div>
+              </div>
+              <div>
+                <TextInput label="소개글" value="" onChange={() => undefined} multiline disabled placeholder="워크스페이스 소개" name="workspace-description" />
+                <div className="mt-2">
+                  <Blocked text="소개글 저장" />
+                </div>
+              </div>
+              <div className="flex flex-col-reverse items-stretch gap-3 border-t border-line pt-6 md:flex-row md:items-center md:justify-end">
+                {dirty ? <p className="text-label font-normal text-secondary md:mr-auto">저장하지 않은 변경사항이 있어요</p> : saved ? <p className="text-label font-normal text-success md:mr-auto">저장했어요</p> : null}
+                {dirty ? (
+                  <Button variant="secondary" onClick={() => { setName(original); setNameError(null); }} className="w-full md:w-auto">
+                    되돌리기
+                  </Button>
+                ) : null}
+                <Button variant="primary" onClick={save} disabled={!dirty} className="w-full md:w-auto">
+                  변경사항 저장
                 </Button>
               </div>
             </div>
+          </section>
 
-            <SectionHead title="그룹" count={data.groups.length} className="mt-10" />
-            <p className="mt-1 mb-1 text-detail text-sub">문서 권한을 줄 때 여러 사람을 한 번에 고르는 묶음이에요</p>
-            {data.groups.map((group) => (
-              <ListRow key={group.id} title={group.name} subtitle={`${group.member_count}명`} />
-            ))}
-            <ListRow
-              onClick={() => {
-                setGroupError(null);
-                setGroupName("");
-                setGroupOpen(true);
-              }}
-              leading={<Icon name="plus" />}
-              title={<span className="font-normal">그룹 만들기</span>}
+          <section aria-labelledby="groups">
+            <SectionHead
+              id="groups"
+              title="그룹"
+              count={data.groups.length}
+              trailing={
+                <Button variant="quiet" size="compact" onClick={() => { setGroupName(""); setGroupError(null); setGroupOpen(true); }}>
+                  <Icon name="plus" size={20} />새 그룹
+                </Button>
+              }
+              className="mb-3"
             />
+            {data.groups.length === 0 ? (
+              <Empty text="아직 그룹이 없어요" />
+            ) : (
+              <Surface list>
+                {data.groups.map((group) => (
+                  <ListRow key={group.id} title={group.name} meta={`${group.member_count}명`} />
+                ))}
+              </Surface>
+            )}
+          </section>
 
-            <SectionHead title="관리자" className="mt-10" />
-            <ListRow
-              onClick={() => {
-                setSuccessor(null);
-                setTransferOpen(true);
-              }}
-              leading={<Icon name="swap" />}
-              title={<span className="font-normal">관리자 넘기기</span>}
-              subtitle="넘기면 나는 일반 구성원이 돼요"
-            />
-
-            <div className="mt-12">
-              <Button
-                tone="quiet"
+          <section aria-labelledby="management">
+            <SectionHead id="management" title="관리" className="mb-3" />
+            <Surface list>
+              <ListRow
                 onClick={() => {
-                  setConfirmName("");
-                  setCloseError(null);
-                  setCloseOpen(true);
+                  setSuccessor(null);
+                  setTransferOpen(true);
                 }}
-              >
-                공간 삭제
-              </Button>
-            </div>
-          </div>
-        ) : null}
-      </div>
+                leading={<Icon name="swap" size={20} />}
+                title="관리자 넘기기"
+                meta="넘기면 나는 일반 구성원이 돼요"
+                trailing={<Icon name="chevronRight" size={20} className="text-muted" />}
+              />
+              <ListRow href={`/space/participation?id=${id}`} leading={<Icon name="userCheck" size={20} />} title="내 참여 설정" meta="이 워크스페이스에서의 내 참여 상태" />
+            </Surface>
+          </section>
 
-      <Sheet
+          <section aria-labelledby="danger-zone" className="border-t border-line pt-8">
+            <h2 id="danger-zone" className="text-section text-ink">
+              워크스페이스 삭제
+            </h2>
+            <p className="mt-1 text-body text-secondary">구성원 모두가 더 이상 이 워크스페이스를 볼 수 없게 돼요</p>
+            <Button
+              variant="dangerQuiet"
+              onClick={() => {
+                setConfirmName("");
+                setCloseError(null);
+                setCloseOpen(true);
+              }}
+              className="mt-3 -ml-4"
+            >
+              워크스페이스 삭제
+            </Button>
+          </section>
+        </div>
+      ) : null}
+
+      <LeaveGuard dirty={dirty} fallback={`/space?id=${id}`} />
+
+      <Dialog
         open={groupOpen}
         onClose={() => setGroupOpen(false)}
-        title="그룹 만들기"
-        description={data?.space.name}
+        busy={groupBusy}
+        title="새 그룹"
+        description={data ? `‘${data.space.name}’ 워크스페이스` : undefined}
         footer={
-          <SheetActions>
-            <Button tone="line" size="sheet" full onClick={() => setGroupOpen(false)}>
+          <>
+            <Button variant="secondary" onClick={() => setGroupOpen(false)} disabled={groupBusy} className="w-full md:w-auto">
               취소
             </Button>
-            <Button tone="fill" size="sheet" full onClick={createGroup}>
+            <Button variant="primary" onClick={createGroup} busy={groupBusy} busyLabel="만드는 중" className="w-full md:w-auto">
               만들기
             </Button>
-          </SheetActions>
+          </>
         }
       >
-        <div className="pt-4">
-          <TextInput value={groupName} onChange={(value) => { setGroupName(value); setGroupError(null); }} placeholder="예: 보컬" maxLength={50} error={groupError} autoFocus onEnter={createGroup} name="group-name" />
-        </div>
-      </Sheet>
+        <TextInput label="그룹 이름" value={groupName} onChange={(value) => { setGroupName(value); setGroupError(null); }} placeholder="예: 보컬" maxLength={50} error={groupError} autoFocus onEnter={createGroup} name="group-name" />
+      </Dialog>
 
-      <Sheet
+      <Dialog
         open={transferOpen}
         onClose={() => setTransferOpen(false)}
         title="관리자 넘기기"
         description="새 관리자를 골라 주세요"
-        stickyFooter={others.length > 5}
         footer={
-          <SheetActions>
-            <Button tone="line" size="sheet" full onClick={() => setTransferOpen(false)}>
+          <>
+            <Button variant="secondary" onClick={() => setTransferOpen(false)} className="w-full md:w-auto">
               취소
             </Button>
-            <Button tone="fill" size="sheet" full disabled={!successor} onClick={transfer}>
-              넘기기
+            <Button variant="primary" disabled={!successor} onClick={transfer} className="w-full md:w-auto">
+              다음
             </Button>
-          </SheetActions>
+          </>
         }
       >
-        {others.length === 0 ? <p className="py-4 text-body text-sub">넘길 수 있는 구성원이 없어요</p> : null}
-        {others.map((member) => (
-          <ListRow
-            key={member.id}
-            onClick={() => setSuccessor(member)}
-            leading={<Avatar id={member.user_id} />}
-            title={<Name name={member.person?.name ?? ""} email={member.person?.email} duplicate={dup.has(member.person?.name ?? "")} />}
-            trailing={<Check checked={successor?.id === member.id} />}
-          />
-        ))}
-      </Sheet>
+        {others.length === 0 ? <p className="text-body text-secondary">넘길 수 있는 구성원이 없어요</p> : null}
+        {others.length > 0 ? (
+          <ul role="radiogroup" aria-label="새 관리자" className="overflow-hidden rounded-md border border-line divide-y divide-line">
+            {others.map((member) => (
+              <li key={member.id}>
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked={successor?.id === member.id}
+                  onClick={() => setSuccessor(member)}
+                  className="flex min-h-control w-full items-center gap-3 px-4 py-2 text-left transition-colors duration-(--w-motion-micro) hover:bg-selected"
+                >
+                  <span className="flex min-w-0 flex-1 items-center gap-2 text-body text-ink">
+                    <Name name={member.person?.name ?? ""} email={member.person?.email} duplicate={dup.has(member.person?.name ?? "")} />
+                  </span>
+                  <Check checked={successor?.id === member.id} />
+                </button>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+      </Dialog>
 
-      <Sheet
+      <Dialog
         open={closeOpen}
         onClose={() => setCloseOpen(false)}
-        title="공간 삭제"
-        description={data?.space.name}
+        busy={closing}
+        title={data ? `‘${data.space.name}’ 워크스페이스를 삭제할까요?` : "워크스페이스 삭제"}
         footer={
-          <SheetActions>
-            <Button tone="line" size="sheet" full onClick={() => setCloseOpen(false)}>
+          <>
+            <Button variant="secondary" onClick={() => setCloseOpen(false)} disabled={closing} className="w-full md:w-auto">
               취소
             </Button>
-            <Button tone="danger" size="sheet" full onClick={close} busy={closing}>
+            <Button variant="danger" onClick={close} busy={closing} busyLabel="삭제하는 중" disabled={!data || confirmName.trim() !== data.space.name} className="w-full md:w-auto">
               삭제
             </Button>
-          </SheetActions>
+          </>
         }
       >
-        <ul className="mt-4 space-y-2 text-body">
-          <li>· 구성원 {data?.space.member_count ?? 0}명이 더 이상 이 공간을 볼 수 없어요</li>
-          <li>· 보낸 초대와 초대 링크는 쓸 수 없게 돼요</li>
-          <li>· 구성원에게 삭제 알림이 가요</li>
+        <ul className="mb-4 flex list-disc flex-col gap-1 pl-5 text-body text-secondary">
+          <li>구성원 {data?.space.member_count ?? 0}명이 더 이상 이 워크스페이스를 볼 수 없어요</li>
+          <li>보낸 초대와 초대 링크는 쓸 수 없게 돼요</li>
+          <li>구성원에게 삭제 알림이 가요</li>
         </ul>
-        <div className="mt-6">
-          <TextInput
-            label="확인을 위해 공간 이름을 입력해 주세요"
-            value={confirmName}
-            onChange={(value) => {
-              setConfirmName(value);
-              setCloseError(null);
-            }}
-            placeholder={data?.space.name}
-            error={closeError}
-            name="confirm-name"
-          />
-        </div>
-      </Sheet>
+        <TextInput
+          label="확인을 위해 워크스페이스 이름을 입력해 주세요"
+          value={confirmName}
+          onChange={(value) => {
+            setConfirmName(value);
+            setCloseError(null);
+          }}
+          placeholder={data?.space.name}
+          error={closeError}
+          name="confirm-name"
+        />
+      </Dialog>
       <Popup confirm={confirm} onClose={() => setConfirm(null)} />
-    </main>
+    </Page>
   );
 }
