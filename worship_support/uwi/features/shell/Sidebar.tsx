@@ -97,7 +97,7 @@ export default function Sidebar({
             <span className="block truncate text-body-strong text-ink">{me?.name ?? "내 계정"}</span>
             <span className="block truncate text-caption text-muted">{me?.email ?? "내 계정"}</span>
           </span>
-          {collapsed ? null : <Icon name="chevronRight" size={16} className="shrink-0 text-muted" />}
+          {collapsed ? null : <Icon name="arrowRight" size={16} className="shrink-0 text-muted" />}
         </Link>
       </div>
     </div>

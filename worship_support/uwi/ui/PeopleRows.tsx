@@ -26,6 +26,7 @@ export function PersonRow({
   actions,
   buttons,
   onOpen,
+  onOpenPerson,
   selected,
   label,
   rowKey,
@@ -38,19 +39,34 @@ export function PersonRow({
   actions?: React.ReactNode;
   buttons?: boolean;
   onOpen?: () => void;
+  onOpenPerson?: () => void;
   selected?: boolean;
   label?: string;
   rowKey?: string;
 }) {
+  const person = (
+    <>
+      {avatar}
+      <span className="min-w-0">
+        <span className="flex min-w-0 items-center gap-2 text-body-strong text-ink">{name}</span>
+        {sub ? <span className="block truncate text-label font-normal text-secondary">{sub}</span> : null}
+      </span>
+    </>
+  );
   const body = (
     <>
-      <span className="flex min-w-0 flex-1 items-center gap-3">
-        {avatar}
-        <span className="min-w-0">
-          <span className="flex min-w-0 items-center gap-2 text-body-strong text-ink">{name}</span>
-          {sub ? <span className="block truncate text-label font-normal text-secondary">{sub}</span> : null}
-        </span>
-      </span>
+      {onOpenPerson ? (
+        <button
+          type="button"
+          onClick={onOpenPerson}
+          aria-label={label}
+          className="press -my-1 -ml-2 flex min-w-0 flex-1 items-center gap-3 rounded-sm py-1 pl-2 text-left transition-colors duration-(--w-motion-micro) hover:bg-selected"
+        >
+          {person}
+        </button>
+      ) : (
+        <span className="flex min-w-0 flex-1 items-center gap-3">{person}</span>
+      )}
       <span className="order-last block min-w-0 basis-full pl-[52px] text-body text-ink md:order-none md:basis-auto md:pl-0">{detail}</span>
       <span className="shrink-0">{status}</span>
       <span className={cx("flex items-center justify-end gap-2", buttons ? "order-last basis-full md:order-none md:basis-auto" : "shrink-0")}>{actions}</span>

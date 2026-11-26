@@ -317,7 +317,6 @@ function MemberRow({ member, selected, onSelect }: { member: Member; selected: b
       sub={member.person?.email}
       detail={relation ? <span className="text-body text-ink">{relation}</span> : <span className="text-label font-normal text-muted">—</span>}
       status={member.role === "MANAGER" ? <Chip tone="accent">관리자</Chip> : <Chip>구성원</Chip>}
-      actions={<Icon name="chevronRight" size={20} className="text-muted" />}
     />
   );
 }

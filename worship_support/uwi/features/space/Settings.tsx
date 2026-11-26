@@ -253,7 +253,6 @@ export default function Settings() {
                 leading={<Icon name="swap" size={20} />}
                 title="관리자 넘기기"
                 meta="넘기면 나는 일반 구성원이 돼요"
-                trailing={<Icon name="chevronRight" size={20} className="text-muted" />}
               />
               <ListRow href={`/space/participation?id=${id}`} leading={<Icon name="userCheck" size={20} />} title="내 참여 설정" meta="이 워크스페이스에서의 내 참여 상태" />
             </Surface>

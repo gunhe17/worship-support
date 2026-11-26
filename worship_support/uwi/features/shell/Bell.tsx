@@ -52,7 +52,7 @@ export default function Bell() {
       {shown}
     </span>
   ) : null;
-  const classes = "press relative size-icon-button items-center justify-center rounded-full text-secondary transition-colors duration-(--w-motion-micro) hover:bg-selected hover:text-ink";
+  const classes = "bell-ring press relative size-icon-button items-center justify-center rounded-full text-secondary transition-colors duration-(--w-motion-micro) hover:bg-selected hover:text-ink";
 
   return (
     <>

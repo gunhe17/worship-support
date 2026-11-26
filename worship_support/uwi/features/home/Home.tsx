@@ -59,9 +59,6 @@ export default function Home() {
               </p>
             ) : null}
             <div className="mt-5 flex flex-wrap gap-2">
-              <Button variant="primary" href="/new-space">
-                <Icon name="plus" size={18} />새 워크스페이스
-              </Button>
               <Button variant="secondary" onClick={() => openCode()}>
                 초대 코드로 참여
               </Button>

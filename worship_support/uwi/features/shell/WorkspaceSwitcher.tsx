@@ -101,9 +101,6 @@ export default function WorkspaceSwitcher({ id }: { id: string }) {
           )}
         </ul>
         <div className="flex flex-col border-t border-line py-2">
-          <Link href="/new-space" className="flex min-h-control items-center gap-3 px-4 text-body text-ink hover:bg-selected">
-            <Icon name="plus" size={20} className="text-secondary" />새 워크스페이스
-          </Link>
           <button
             type="button"
             onClick={() => {

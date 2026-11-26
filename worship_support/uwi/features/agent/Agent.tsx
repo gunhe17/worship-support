@@ -35,20 +35,43 @@ const starters = [
   },
 ];
 
+const lines = [
+  "안녕하세요! 오늘도 함께 준비해요",
+  "콘티 고민이 있으면 말해 주세요",
+  "찬양 키랑 BPM도 찾아 드릴게요",
+  "헤헤, 간지러워요",
+  "예배 순서, 같이 정리해 볼까요?",
+];
+
 const reply = "아직 답할 수 없어요. AI Agent는 준비 중이에요.";
+
+function calm(): boolean {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
 
 export default function Agent() {
   const { me } = useShell();
   const [text, setText] = useState("");
+  const [example, setExample] = useState<number | null>(null);
   const [messages, setMessages] = useState<Message[]>([]);
+  const [line, setLine] = useState<{ index: number; key: number } | null>(null);
   const input = useRef<HTMLTextAreaElement>(null);
   const end = useRef<HTMLLIElement>(null);
+  const orb = useRef<HTMLSpanElement>(null);
+  const ring = useRef<HTMLSpanElement>(null);
   const started = messages.length > 0;
   const ready = text.trim().length > 0;
+  const preview = example !== null && !text ? starters[example] : null;
 
   useEffect(() => {
     if (started) end.current?.scrollIntoView({ behavior: "smooth", block: "end" });
   }, [messages, started]);
+
+  useEffect(() => {
+    if (!line) return;
+    const timer = window.setTimeout(() => setLine(null), 2400);
+    return () => window.clearTimeout(timer);
+  }, [line]);
 
   function send() {
     const value = text.trim();
@@ -59,15 +82,50 @@ export default function Agent() {
       { id: list.length + 1, from: "agent", text: reply },
     ]);
     setText("");
+    setExample(null);
     input.current?.focus();
   }
 
-  function pick(prompt: string) {
+  function show(index: number) {
+    setExample((current) => (current === index ? null : index));
+    input.current?.focus();
+  }
+
+  function adopt() {
+    if (example === null) return;
+    const prompt = starters[example].prompt;
     setText(prompt);
+    setExample(null);
     const field = input.current;
     if (!field) return;
     field.focus();
     requestAnimationFrame(() => field.setSelectionRange(prompt.length, prompt.length));
+  }
+
+  function follow(event: React.PointerEvent) {
+    const element = orb.current;
+    if (!element) return;
+    const box = element.getBoundingClientRect();
+    const x = Math.max(-1, Math.min(1, (event.clientX - (box.left + box.width / 2)) / 400));
+    const y = Math.max(-1, Math.min(1, (event.clientY - (box.top + box.height / 2)) / 400));
+    element.style.setProperty("--orb-x", `${32 + x * 16}%`);
+    element.style.setProperty("--orb-y", `${26 + y * 16}%`);
+  }
+
+  function poke() {
+    setLine((current) => ({ index: current ? (current.index + 1) % lines.length : Math.floor(Math.random() * lines.length), key: Date.now() }));
+    if (calm()) return;
+    orb.current?.animate([{ scale: "1" }, { scale: "1.18 0.86" }, { scale: "0.92 1.08" }, { scale: "1.04 0.97" }, { scale: "1" }], {
+      duration: 620,
+      easing: "ease-out",
+    });
+    ring.current?.animate(
+      [
+        { transform: "scale(0.9)", opacity: 0.7 },
+        { transform: "scale(2)", opacity: 0 },
+      ],
+      { duration: 760, easing: "ease-out" },
+    );
   }
 
   const composer = (
@@ -84,8 +142,21 @@ export default function Agent() {
             ref={input}
             rows={2}
             value={text}
-            onChange={(event) => setText(event.target.value)}
+            aria-describedby={preview ? "agent-example" : undefined}
+            onChange={(event) => {
+              setText(event.target.value);
+              if (event.target.value) setExample(null);
+            }}
             onKeyDown={(event) => {
+              if (event.key === "Tab" && preview && !event.shiftKey) {
+                event.preventDefault();
+                adopt();
+                return;
+              }
+              if (event.key === "Escape" && preview) {
+                setExample(null);
+                return;
+              }
               if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) {
                 event.preventDefault();
                 send();
@@ -93,61 +164,101 @@ export default function Agent() {
             }}
             className="block max-h-52 min-h-16 w-full resize-none bg-transparent text-body text-ink outline-none [field-sizing:content]"
           />
-          {text ? null : (
-            <span aria-hidden="true" className="pointer-events-none absolute top-3 left-11 text-body">
-              <span className="text-ink">콘티부터 곡, 예배 순서까지</span>
-              <span className="text-muted"> 편하게 물어보세요</span>
+          {text ? null : preview ? (
+            <span id="agent-example" className="enter-fade pointer-events-none absolute top-3 right-3 left-11 text-body text-muted">
+              <span className="mr-2 inline-flex rounded-full border border-line px-2 text-caption text-secondary">예시</span>
+              {preview.prompt}
+            </span>
+          ) : (
+            <span aria-hidden="true" className="pointer-events-none absolute top-3 left-11 text-body text-muted/80">
+              콘티부터 곡, 예배 순서까지 <span className="text-muted/50">편하게 물어보세요</span>
             </span>
           )}
         </div>
-        <div className="mt-2 flex items-center justify-between rounded-lg bg-canvas/60 p-1.5">
-          <button
-            type="button"
-            disabled
-            title="준비 중"
-            className="inline-flex min-h-control-compact cursor-not-allowed items-center gap-1.5 rounded-full border border-line bg-surface px-3 text-label font-medium text-muted"
-          >
-            <Icon name="plus" size={16} />
-            파일 첨부
-          </button>
+        <div className="mt-2 flex items-center justify-between gap-2 rounded-lg bg-canvas/60 p-1.5">
+          {preview ? (
+            <span className="enter-fade flex min-w-0 items-center gap-1.5">
+              <button
+                type="button"
+                onClick={adopt}
+                className="press inline-flex min-h-control-compact items-center gap-1.5 rounded-full bg-accent-tint px-3 text-label font-semibold text-accent-text transition-colors duration-(--w-motion-micro) hover:bg-selected"
+              >
+                이 예시 쓰기
+                <kbd className="hidden rounded-xs border border-current/30 px-1 font-sans text-caption md:inline">Tab</kbd>
+              </button>
+              <button
+                type="button"
+                onClick={() => setExample(null)}
+                className="press inline-flex min-h-control-compact items-center rounded-full px-3 text-label font-medium text-secondary transition-colors duration-(--w-motion-micro) hover:bg-selected hover:text-ink"
+              >
+                예시 닫기
+              </button>
+            </span>
+          ) : (
+            <button
+              type="button"
+              disabled
+              title="준비 중"
+              className="inline-flex min-h-control-compact cursor-not-allowed items-center gap-1.5 rounded-full border border-line bg-surface px-3 text-label font-medium text-muted"
+            >
+              <Icon name="plus" size={16} />
+              파일 첨부
+            </button>
+          )}
           <button
             type="button"
             aria-label="보내기"
             disabled={!ready}
             onClick={send}
             className={cx(
-              "press grid size-icon-button place-items-center rounded-full transition-[background-color,box-shadow] duration-(--w-motion-micro)",
-              ready
-                ? "bg-vivid text-on-accent shadow-overlay"
-                : "cursor-not-allowed bg-surface text-muted",
+              "press grid size-icon-button shrink-0 place-items-center rounded-full transition-[background-color,box-shadow] duration-(--w-motion-micro)",
+              ready ? "bg-vivid text-on-accent shadow-overlay" : "cursor-not-allowed bg-surface text-muted",
             )}
           >
             <Icon name="arrowUp" size={20} />
           </button>
         </div>
       </div>
-      <p className="relative mt-3 text-center text-caption text-muted">AI Agent는 준비 중이에요. 지금은 화면만 볼 수 있어요.</p>
+      <p className="relative mt-3 text-center text-caption text-secondary">AI Agent는 준비 중이에요. 지금은 화면만 볼 수 있어요.</p>
     </div>
   );
 
   if (!started) {
     return (
-      <div className="agent-stage min-h-[calc(100dvh-var(--spacing-header))]">
-        <div aria-hidden="true" className="agent-aurora" />
+      <div className="stage min-h-[calc(100dvh-var(--spacing-header))]" onPointerMove={follow}>
+        <div aria-hidden="true" className="backdrop agent-aurora" />
         <div className="mx-auto flex min-h-[calc(100dvh-var(--spacing-header))] w-full max-w-form flex-col items-center justify-center px-4 py-10">
-          <span aria-hidden="true" className="orb mb-7 size-20" />
+          <div className="relative mb-7">
+            {line ? (
+              <span
+                key={line.key}
+                role="status"
+                className="enter-pop absolute bottom-full left-1/2 mb-3 -translate-x-1/2 rounded-lg bg-surface px-3.5 py-2 text-label font-medium whitespace-nowrap text-ink shadow-overlay"
+              >
+                {lines[line.index]}
+              </span>
+            ) : null}
+            <button type="button" aria-label="AI Agent에게 인사하기" onClick={poke} className="orb-button press relative grid size-20 place-items-center rounded-full">
+              <span ref={ring} aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-full border-2 border-accent opacity-0" />
+              <span ref={orb} aria-hidden="true" className="orb size-20" />
+            </button>
+          </div>
           <h1 className="mb-9 text-center text-page-title tracking-tight md:text-display">
-            <span className="text-muted">{me ? `${me.name}님, 오늘은 ` : "오늘은 "}</span>
+            <span className="text-secondary">{me ? `${me.name}님, 오늘은 ` : "오늘은 "}</span>
             <span className="text-ink">어떤 예배를 준비할까요?</span>
           </h1>
           {composer}
-          <ul aria-label="빠르게 시작하기" className="mt-8 flex flex-wrap justify-center gap-2">
-            {starters.map((item) => (
+          <ul aria-label="예시 질문" className="mt-8 flex flex-wrap justify-center gap-2">
+            {starters.map((item, index) => (
               <li key={item.title}>
                 <button
                   type="button"
-                  onClick={() => pick(item.prompt)}
-                  className="press inline-flex min-h-control items-center gap-2 rounded-full border border-line bg-surface/70 px-4 text-label font-medium text-ink shadow-soft backdrop-blur-[12px] transition-[border-color,translate] duration-(--w-motion-micro) hover:-translate-y-0.5 hover:border-selected-border"
+                  aria-pressed={example === index}
+                  onClick={() => show(index)}
+                  className={cx(
+                    "press inline-flex min-h-control items-center gap-2 rounded-full border px-4 text-label font-medium shadow-soft backdrop-blur-[12px] transition-[border-color,background-color,translate] duration-(--w-motion-micro) hover:-translate-y-0.5",
+                    example === index ? "border-selected-border bg-selected text-accent-text" : "border-line bg-surface/70 text-ink hover:border-selected-border",
+                  )}
                 >
                   <Icon name={item.icon} size={16} className="text-accent-text" />
                   {item.title}
@@ -161,8 +272,8 @@ export default function Agent() {
   }
 
   return (
-    <div className="agent-stage h-[calc(100dvh-var(--spacing-header))]">
-      <div aria-hidden="true" className="agent-aurora" />
+    <div className="stage h-[calc(100dvh-var(--spacing-header))]">
+      <div aria-hidden="true" className="backdrop agent-aurora" />
       <div className="mx-auto flex h-full w-full max-w-form flex-col px-4">
         <h1 className="sr-only">AI Agent</h1>
         <ol className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto pt-6 pb-8">

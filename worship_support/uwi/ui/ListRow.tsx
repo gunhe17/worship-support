@@ -33,7 +33,7 @@ const ListRow = forwardRef<HTMLElement, Props>(function ListRow(
         {meta ? <span className="block truncate text-label font-normal text-secondary">{meta}</span> : null}
       </span>
       {trailing ? <span className="flex shrink-0 items-center gap-2">{trailing}</span> : null}
-      {href ? <Icon name="chevronRight" size={20} className="shrink-0 text-muted" /> : null}
+      {href ? <Icon name="arrowRight" size={20} className="shrink-0 text-muted" /> : null}
     </>
   );
   const classes = cx(

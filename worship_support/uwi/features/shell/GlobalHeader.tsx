@@ -5,7 +5,6 @@ import { usePathname, useSearchParams } from "next/navigation";
 import { Suspense } from "react";
 
 import Bell from "@/features/shell/Bell";
-import CreateMenu from "@/features/shell/CreateMenu";
 import ThemeToggle from "@/features/shell/ThemeToggle";
 import { useShell } from "@/features/shell/ShellContext";
 import WorkspaceSwitcher from "@/features/shell/WorkspaceSwitcher";
@@ -42,7 +41,6 @@ function Context() {
         )}
       </div>
       <div className="flex shrink-0 items-center gap-1">
-        <CreateMenu workspaceId={inside} />
         <ThemeToggle />
         <Bell />
       </div>

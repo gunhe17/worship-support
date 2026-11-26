@@ -16,7 +16,7 @@ export default function WorkspaceTile({ space, highlight }: { space: Space; high
         highlight && "celebrate border-selected-border",
       )}
     >
-      <span aria-hidden="true" className="cover size-12 shrink-0 rounded-sm" style={cover(space.id)} />
+      <span aria-hidden="true" className="cover cover-sheen relative size-12 shrink-0 rounded-sm" style={cover(space.id)} />
       <span className="min-w-0 flex-1">
         <span className="flex min-w-0 items-center gap-1.5">
           <span className="truncate text-body-strong text-ink">{space.name}</span>
@@ -26,7 +26,7 @@ export default function WorkspaceTile({ space, highlight }: { space: Space; high
           {manager ? "내가 관리" : `관리자 ${space.manager?.name ?? ""}`} · 구성원 {space.member_count}명
         </span>
       </span>
-      <Icon name="chevronRight" size={18} className="shrink-0 text-muted transition-transform duration-(--w-motion-micro) group-hover:translate-x-0.5" />
+      <Icon name="arrowRight" size={18} className="shrink-0 text-muted transition-transform duration-(--w-motion-micro) group-hover:translate-x-1 group-hover:text-ink" />
     </Link>
   );
 }
