@@ -23,6 +23,7 @@ import Popup, { type Confirm } from "@/ui/Popup";
 import PeopleRows, { Chip, PersonRow } from "@/ui/PeopleRows";
 import SectionHead from "@/ui/SectionHead";
 import { RowSkeleton } from "@/ui/Skeleton";
+import { burst } from "@/ui/burst";
 import { toast } from "@/ui/Toaster";
 import useLoad from "@/ui/useLoad";
 
@@ -106,6 +107,7 @@ export default function Manage() {
       run: async () => {
         const result = await api.requestFriend(member.user_id);
         toast(result.result === "accepted" ? `${member.person?.name ?? ""}님과 친구가 되었어요` : "친구 요청을 보냈어요");
+        if (result.result === "accepted") burst();
         emit("friends");
         await reload();
       },

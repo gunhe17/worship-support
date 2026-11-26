@@ -18,7 +18,10 @@ export function Empty({
 }) {
   return (
     <div className="enter-fade flex flex-col items-start gap-4 rounded-md border border-dashed border-line-strong px-6 py-8">
-      <p className="text-body text-secondary">{text}</p>
+      <p className="flex items-center gap-3 text-body text-secondary">
+        <span aria-hidden="true" className="orb size-8 shrink-0" />
+        {text}
+      </p>
       {action && (onAction || href) ? (
         <Button variant="primary" onClick={onAction} href={href}>
           {icon ? <Icon name={icon} size={18} /> : null}

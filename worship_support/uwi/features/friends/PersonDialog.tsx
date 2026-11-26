@@ -14,6 +14,7 @@ import Icon from "@/ui/Icon";
 import { Chip } from "@/ui/PeopleRows";
 import Popup, { type Confirm } from "@/ui/Popup";
 import Skeleton from "@/ui/Skeleton";
+import { burst } from "@/ui/burst";
 import { toast } from "@/ui/Toaster";
 
 type Found =
@@ -96,6 +97,7 @@ export default function PersonDialog({ person, onClose }: { person: Person | nul
     run(async () => {
       await api.respondFriend(pairId, action);
       toast(message);
+      if (action === "accept") burst();
     });
 
   const end = (pairId: string) =>

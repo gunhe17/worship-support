@@ -13,6 +13,7 @@ import Icon from "@/ui/Icon";
 import IconButton from "@/ui/IconButton";
 import { Name } from "@/ui/ListRow";
 import { RowSkeleton } from "@/ui/Skeleton";
+import { burst } from "@/ui/burst";
 import { toast } from "@/ui/Toaster";
 
 type Candidate = { person: Person; spaces: string[] };
@@ -63,6 +64,7 @@ export default function AddFriendDialog({ open, onClose, onChanged }: { open: bo
     try {
       const result = await api.requestFriend(pending.person.id);
       toast(result.result === "accepted" ? `${pending.person.name}님과 친구가 되었어요` : "친구 요청을 보냈어요");
+      if (result.result === "accepted") burst();
       setCandidates((current) => current?.filter((item) => item.person.id !== pending.person.id) ?? null);
       setPending(null);
       emit("friends");

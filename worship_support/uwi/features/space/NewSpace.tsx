@@ -18,6 +18,7 @@ import { RowSkeleton } from "@/ui/Skeleton";
 import Surface from "@/ui/Surface";
 import TextInput from "@/ui/TextInput";
 import useLoad from "@/ui/useLoad";
+import { burst } from "@/ui/burst";
 
 export default function NewSpace() {
   const created = useSearchParams().get("created");
@@ -73,6 +74,7 @@ function NameStep() {
     setError(null);
     try {
       const made = await api.createWorkspace(name.trim());
+      burst();
       emit("workspaces");
       router.replace(`/new-space?created=${made.id}`);
     } catch (failure) {

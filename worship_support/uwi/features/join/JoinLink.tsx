@@ -11,6 +11,7 @@ import Button from "@/ui/Button";
 import Icon from "@/ui/Icon";
 import Page from "@/ui/Page";
 import Skeleton from "@/ui/Skeleton";
+import { burst } from "@/ui/burst";
 import { toast } from "@/ui/Toaster";
 import useLoad from "@/ui/useLoad";
 
@@ -31,6 +32,7 @@ export default function JoinLink() {
       emit("notifications");
       router.replace(`/space?id=${joined.workspace.id}`);
       toast(joined.already_member ? "이미 참여한 워크스페이스예요" : `‘${joined.workspace.name}’ 워크스페이스에 참여했어요`);
+      if (!joined.already_member) burst();
     } catch (failure) {
       setFailed(say(failure));
       setBusy(false);

@@ -13,6 +13,7 @@ import Popup, { type Confirm } from "@/ui/Popup";
 import { RowSkeleton } from "@/ui/Skeleton";
 import { Empty, Failed } from "@/ui/State";
 import PeopleRows, { Chip, PersonRow } from "@/ui/PeopleRows";
+import { burst } from "@/ui/burst";
 import { toast } from "@/ui/Toaster";
 import useLoad from "@/ui/useLoad";
 
@@ -31,6 +32,7 @@ export default function Invitations() {
         try {
           const answered = await api.answerInvite(invite.id, choice);
           toast(choice === "accept" ? `‘${answered.workspace.name}’ 워크스페이스에 참여했어요` : "초대를 거절했어요");
+          if (choice === "accept") burst();
         } finally {
           await reload();
           emit("workspaces");

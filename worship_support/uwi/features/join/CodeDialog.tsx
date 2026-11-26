@@ -9,6 +9,7 @@ import { say } from "@/lib/messages";
 import Button from "@/ui/Button";
 import Dialog from "@/ui/Dialog";
 import TextInput from "@/ui/TextInput";
+import { burst } from "@/ui/burst";
 import { toast } from "@/ui/Toaster";
 
 export default function CodeDialog({ open, onClose, initial }: { open: boolean; onClose: () => void; initial?: string | null }) {
@@ -57,6 +58,7 @@ export default function CodeDialog({ open, onClose, initial }: { open: boolean; 
     try {
       const joined = await api.joinCode(code);
       go(joined.workspace.id, joined.already_member ? "이미 참여한 워크스페이스예요" : `‘${joined.workspace.name}’ 워크스페이스에 참여했어요`);
+      if (!joined.already_member) burst();
     } catch (failure) {
       setError(say(failure));
     } finally {

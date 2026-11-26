@@ -12,6 +12,7 @@ import Avatar from "@/ui/Avatar";
 import Button from "@/ui/Button";
 import Icon from "@/ui/Icon";
 import Popup, { type Confirm } from "@/ui/Popup";
+import { burst } from "@/ui/burst";
 import { toast } from "@/ui/Toaster";
 
 const category: Record<string, string> = {
@@ -78,6 +79,7 @@ export default function NotificationList({
       onSettle(notice.id, action === "accept" ? "accepted" : "closed");
       emit("friends");
       toast(action === "accept" ? `${notice.actor?.name ?? ""}님과 친구가 되었어요` : "친구 요청을 삭제했어요");
+      if (action === "accept") burst();
     });
 
   const invite = (notice: Notice, answer: "accept" | "decline") => {
@@ -98,6 +100,7 @@ export default function NotificationList({
         emit("workspaces");
         emit("notifications");
         toast(answer === "accept" ? `‘${answered.workspace.name}’ 워크스페이스에 참여했어요` : "초대를 거절했어요");
+        if (answer === "accept") burst();
       },
     });
   };

@@ -11,6 +11,7 @@ import Button from "@/ui/Button";
 import Icon from "@/ui/Icon";
 import Page from "@/ui/Page";
 import Skeleton from "@/ui/Skeleton";
+import { burst } from "@/ui/burst";
 import { toast } from "@/ui/Toaster";
 import useLoad from "@/ui/useLoad";
 
@@ -35,6 +36,7 @@ export default function FriendLink() {
       const result = await api.friendByLink(token, "request");
       emit("friends");
       toast(result.result === "accepted" ? `${result.owner.name}님과 친구가 되었어요` : "친구 요청을 보냈어요");
+      if (result.result === "accepted") burst();
       await reload();
     } catch (failure) {
       setFailed(say(failure));

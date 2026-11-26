@@ -19,6 +19,7 @@ import Popup, { type Confirm } from "@/ui/Popup";
 import SectionHead from "@/ui/SectionHead";
 import { RowSkeleton } from "@/ui/Skeleton";
 import { Empty, Failed } from "@/ui/State";
+import { burst } from "@/ui/burst";
 import { toast } from "@/ui/Toaster";
 import useLoad from "@/ui/useLoad";
 
@@ -47,6 +48,7 @@ export default function Friends() {
     try {
       await api.respondFriend(row.pair_id, action);
       toast(action === "accept" ? `${row.person?.name ?? ""}님과 친구가 되었어요` : "친구 요청을 삭제했어요");
+      if (action === "accept") burst();
       await changed();
     } catch (failure) {
       toast(say(failure), "error");
