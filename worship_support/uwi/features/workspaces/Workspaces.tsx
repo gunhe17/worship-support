@@ -25,6 +25,26 @@ function matches(space: Space, query: string): boolean {
   return space.name.toLocaleLowerCase("ko").includes(query.toLocaleLowerCase("ko"));
 }
 
+type Order = "joined" | "name" | "members" | "managed";
+
+const ORDER_KEY = "worship:workspace-order";
+
+const orders: Record<Order, string> = {
+  joined: "참여한 순",
+  name: "이름순",
+  members: "구성원 많은 순",
+  managed: "내가 관리하는 것 먼저",
+};
+
+function sorted(list: Space[], order: Order): Space[] {
+  if (order === "joined") return list;
+  const copy = [...list];
+  if (order === "name") copy.sort((a, b) => a.name.localeCompare(b.name, "ko"));
+  if (order === "members") copy.sort((a, b) => b.member_count - a.member_count);
+  if (order === "managed") copy.sort((a, b) => Number(b.role === "MANAGER") - Number(a.role === "MANAGER"));
+  return copy;
+}
+
 export default function Workspaces() {
   const router = useRouter();
   const { openCode } = useShell();
@@ -34,6 +54,21 @@ export default function Workspaces() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
   const search = useRef<HTMLInputElement>(null);
+  const [order, setOrder] = useState<Order>("joined");
+
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem(ORDER_KEY);
+      if (saved && saved in orders) setOrder(saved as Order);
+    } catch {}
+  }, []);
+
+  const pickOrder = (value: Order) => {
+    setOrder(value);
+    try {
+      window.localStorage.setItem(ORDER_KEY, value);
+    } catch {}
+  };
 
   useEffect(() => on("workspaces", reload), [reload]);
 
@@ -45,7 +80,7 @@ export default function Workspaces() {
   const text = query.trim();
   const suggestions = text ? spaces.filter((space) => matches(space, text)).slice(0, 6) : [];
   const listOpen = open && text.length > 0;
-  const results = submitted !== null ? spaces.filter((space) => matches(space, submitted)) : spaces;
+  const results = sorted(submitted !== null ? spaces.filter((space) => matches(space, submitted)) : spaces, order);
 
   const keyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
     if (event.key === "ArrowDown" && suggestions.length > 0) {
@@ -122,10 +157,21 @@ export default function Workspaces() {
           ) : (
             <div className="flex items-center gap-3">
               <h2 className="text-section text-ink">모든 워크스페이스</h2>
-              <span aria-disabled="true" className="inline-flex items-center gap-2 text-label font-normal text-muted">
-                정렬
-                <span className="rounded-xs border border-line-strong px-2 text-caption text-secondary">준비 중</span>
-              </span>
+              <label className="relative inline-flex items-center">
+                <span className="sr-only">정렬</span>
+                <select
+                  value={order}
+                  onChange={(event) => pickOrder(event.target.value as Order)}
+                  className="press min-h-control-compact cursor-pointer appearance-none rounded-full border border-line bg-surface py-1 pr-8 pl-3 text-label font-medium text-ink transition-colors duration-(--w-motion-micro) hover:border-line-strong"
+                >
+                  {Object.entries(orders).map(([value, label]) => (
+                    <option key={value} value={value}>
+                      {label}
+                    </option>
+                  ))}
+                </select>
+                <Icon name="chevronDown" size={16} className="pointer-events-none absolute right-2.5 text-secondary" />
+              </label>
             </div>
           )}
           <div
