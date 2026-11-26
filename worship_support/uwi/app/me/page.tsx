@@ -1,5 +1,5 @@
-import Me from "@/features/me/Me";
+import { redirect } from "next/navigation";
 
 export default function Page() {
-  return <Me />;
+  redirect("/settings");
 }

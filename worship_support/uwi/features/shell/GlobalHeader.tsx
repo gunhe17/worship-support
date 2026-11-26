@@ -6,7 +6,6 @@ import { Suspense } from "react";
 
 import BackButton from "@/features/shell/BackButton";
 import Bell from "@/features/shell/Bell";
-import Settings from "@/features/shell/Settings";
 import { useShell } from "@/features/shell/ShellContext";
 import WorkspaceSwitcher from "@/features/shell/WorkspaceSwitcher";
 import { workspaceRoute } from "@/lib/route";
@@ -30,6 +29,7 @@ function Context() {
   const path = usePathname() ?? "/";
   const id = useSearchParams().get("id");
   const inside = workspaceRoute(path) && id ? id : null;
+  const settings = path.startsWith("/settings");
   return (
     <>
       <div className="flex min-w-0 flex-1 items-center gap-1">
@@ -46,7 +46,7 @@ function Context() {
       </div>
       <div className="flex shrink-0 items-center gap-1">
         <Bell />
-        <Settings />
+        <IconButton icon="settings" label="설정" href="/settings" pressed={settings} />
       </div>
     </>
   );

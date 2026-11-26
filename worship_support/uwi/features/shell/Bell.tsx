@@ -19,6 +19,7 @@ export default function Bell() {
   const path = usePathname() ?? "/";
   const { panel, setPanel } = useShell();
   const [unread, setUnread] = useState(0);
+  const [waiting, setWaiting] = useState(0);
   const button = useRef<HTMLButtonElement>(null);
   const wasOpen = useRef(false);
 
@@ -26,7 +27,10 @@ export default function Bell() {
     const load = () =>
       api
         .notifications()
-        .then((data) => setUnread(data.unread))
+        .then((data) => {
+          setUnread(data.unread);
+          setWaiting(data.needs_response);
+        })
         .catch(() => undefined);
     void load();
     const off = on("notifications", load);
@@ -45,8 +49,8 @@ export default function Bell() {
     }
   }, [panel]);
 
-  const shown = badge(unread);
-  const label = shown ? `알림, 안 읽은 알림 ${unread > 99 ? "99개 넘게" : `${unread}개`}` : "알림";
+  const shown = badge(unread || waiting);
+  const label = unread ? `알림, 안 읽은 알림 ${unread > 99 ? "99개 넘게" : `${unread}개`}` : waiting ? `알림, 답할 요청 ${waiting}개` : "알림";
   const dot = shown ? (
     <span className="absolute top-1 right-1 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-accent px-1 text-caption font-bold text-on-accent">
       {shown}

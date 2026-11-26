@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
-import DevTools from "@/features/me/DevTools";
+import DevTools from "@/features/settings/DevTools";
 import { useShell } from "@/features/shell/ShellContext";
 import { api, type Device, type Me as MeData } from "@/lib/api";
 import { say } from "@/lib/messages";
@@ -13,6 +13,7 @@ import Button from "@/ui/Button";
 import Dialog from "@/ui/Dialog";
 import Icon from "@/ui/Icon";
 import Page from "@/ui/Page";
+import ThemePicker from "@/features/settings/ThemePicker";
 import PageHeader from "@/ui/PageHeader";
 import Popup, { type Confirm } from "@/ui/Popup";
 import SectionHead from "@/ui/SectionHead";
@@ -25,7 +26,7 @@ import useLoad from "@/ui/useLoad";
 
 const providers: Record<string, string> = { GOOGLE: "Google", KAKAO: "카카오", APPLE: "Apple" };
 
-export default function Me() {
+export default function Settings() {
   const router = useRouter();
   const { develop } = useShell();
   const { data, error, loading, reload } = useLoad<MeData>(() => api.me());
@@ -72,7 +73,7 @@ export default function Me() {
 
   return (
     <Page form>
-      <PageHeader title="내 계정" />
+      <PageHeader title="설정" description="계정과 서비스 사용 방식을 여기서 바꿔요" />
       {error && !data ? <Failed message={error} onRetry={reload} /> : null}
       <div className="flex flex-col gap-10">
         <section aria-labelledby="profile">
@@ -155,6 +156,16 @@ export default function Me() {
               {allDevices ? "접기" : `전체 ${devices.data.length}대 보기`}
             </Button>
           ) : null}
+        </section>
+
+        <section aria-labelledby="theme">
+          <SectionHead id="theme" title="화면 테마" className="mb-3" />
+          <ThemePicker labelledBy="theme" />
+        </section>
+
+        <section aria-labelledby="notify">
+          <SectionHead id="notify" title="알림" className="mb-3" />
+          <Blocked text="알림 받을 종류 고르기" />
         </section>
 
         <section aria-labelledby="account-danger" className="border-t border-line pt-8">

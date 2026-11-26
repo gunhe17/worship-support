@@ -5,14 +5,11 @@ import { usePathname, useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useState } from "react";
 
 import NavItem from "@/features/shell/NavItem";
-import { useShell } from "@/features/shell/ShellContext";
 import WorkspaceSwitcher from "@/features/shell/WorkspaceSwitcher";
 import { api, type SpaceDetail } from "@/lib/api";
 import { cx } from "@/lib/cx";
 import { on } from "@/lib/events";
 import { workspaceRoute } from "@/lib/route";
-import Avatar from "@/ui/Avatar";
-import Icon from "@/ui/Icon";
 import IconButton from "@/ui/IconButton";
 
 export default function Sidebar({
@@ -25,7 +22,6 @@ export default function Sidebar({
   onClose?: () => void;
 }) {
   const path = usePathname() ?? "/";
-  const { me } = useShell();
   const [requests, setRequests] = useState(0);
   const workspaceList = ["/workspaces", "/invitations", "/new-space", "/join"].some((prefix) => path.startsWith(prefix));
 
@@ -75,31 +71,6 @@ export default function Sidebar({
         <WorkspaceNav collapsed={collapsed} />
       </Suspense>
 
-      <div className="mt-auto p-3">
-        <Link
-          href="/me"
-          aria-current={path.startsWith("/me") ? "page" : undefined}
-          title={collapsed ? "내 계정" : undefined}
-          className={cx(
-            "press flex min-h-control items-center gap-3 rounded-sm py-2 transition-colors duration-(--w-motion-micro) hover:bg-selected",
-            collapsed ? "justify-center" : "px-2",
-            path.startsWith("/me") && "bg-selected",
-          )}
-        >
-          {me ? (
-            <Avatar size={36} />
-          ) : (
-            <span className="grid size-9 shrink-0 place-items-center rounded-full bg-canvas text-secondary">
-              <Icon name="person" size={20} />
-            </span>
-          )}
-          <span className={cx("min-w-0 flex-1", collapsed && "sr-only")}>
-            <span className="block truncate text-body-strong text-ink">{me?.name ?? "내 계정"}</span>
-            <span className="block truncate text-caption text-muted">{me?.email ?? "내 계정"}</span>
-          </span>
-          {collapsed ? null : <Icon name="arrowRight" size={16} className="shrink-0 text-muted" />}
-        </Link>
-      </div>
     </div>
   );
 }
