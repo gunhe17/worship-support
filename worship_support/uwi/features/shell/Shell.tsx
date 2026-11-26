@@ -12,7 +12,7 @@ import Sidebar from "@/features/shell/Sidebar";
 import { api, type Me } from "@/lib/api";
 import { cx } from "@/lib/cx";
 
-const bare = ["/login", "/design-review"];
+const bare = ["/login"];
 const COLLAPSED_KEY = "worship:sidebar-collapsed";
 
 export default function Shell({ children }: { children: React.ReactNode }) {
