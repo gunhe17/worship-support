@@ -182,6 +182,7 @@ const paths: Record<string, React.ReactNode> = {
   ),
   list: <path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01" />,
   arrowUp: <path d="M12 19V5M6 11l6-6 6 6" />,
+  arrowLeft: <path d="M19 12H5M11 6l-6 6 6 6" />,
   arrowRight: <path d="M5 12h14M13 6l6 6-6 6" />,
   alert: (
     <>

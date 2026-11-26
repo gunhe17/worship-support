@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { Suspense } from "react";
 
+import BackButton from "@/features/shell/BackButton";
 import Bell from "@/features/shell/Bell";
 import ThemeToggle from "@/features/shell/ThemeToggle";
 import { useShell } from "@/features/shell/ShellContext";
@@ -29,7 +30,8 @@ function Context() {
   const inside = workspaceRoute(path) && id ? id : null;
   return (
     <>
-      <div className="flex min-w-0 flex-1 items-center">
+      <div className="flex min-w-0 flex-1 items-center gap-1">
+        <BackButton className="lg:-ml-2" />
         {inside ? (
           <span className="min-w-0 lg:hidden">
             <WorkspaceSwitcher id={inside} />
