@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 import { useShell } from "@/features/shell/ShellContext";
-import WorkspaceCard from "@/features/workspaces/WorkspaceCard";
+import WorkspaceCard, { WorkspaceCardSkeleton } from "@/features/workspaces/WorkspaceCard";
 import { api, type ReceivedInvite, type Space } from "@/lib/api";
 import { cx } from "@/lib/cx";
 import { on } from "@/lib/events";
@@ -14,7 +14,6 @@ import Icon from "@/ui/Icon";
 import Notice from "@/ui/Notice";
 import Page from "@/ui/Page";
 import PageHeader from "@/ui/PageHeader";
-import Skeleton from "@/ui/Skeleton";
 import { Empty, Failed } from "@/ui/State";
 import TextInput from "@/ui/TextInput";
 import useLoad from "@/ui/useLoad";
@@ -229,8 +228,8 @@ export default function Workspaces() {
 
         {loading && !data ? (
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {[0, 1, 2].map((index) => (
-              <Skeleton key={index} className="h-48 rounded-lg" />
+            {[0, 1, 2, 3, 4, 5].map((index) => (
+              <WorkspaceCardSkeleton key={index} />
             ))}
           </div>
         ) : null}

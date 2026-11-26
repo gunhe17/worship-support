@@ -9,6 +9,7 @@ export default function Panel({
   subtitle,
   onClose,
   closeLabel = "닫기",
+  closable = true,
   focusKey,
   children,
 }: {
@@ -16,6 +17,7 @@ export default function Panel({
   subtitle?: React.ReactNode;
   onClose: () => void;
   closeLabel?: string;
+  closable?: boolean;
   focusKey?: string;
   children: React.ReactNode;
 }) {
@@ -45,7 +47,7 @@ export default function Panel({
           </h2>
           {subtitle ? <div className="mt-1 text-label font-normal text-secondary">{subtitle}</div> : null}
         </div>
-        <IconButton icon="close" label={closeLabel} onClick={onClose} className="-mr-3" />
+        {closable ? <IconButton icon="close" label={closeLabel} onClick={onClose} className="-mr-3" /> : null}
       </div>
       <div className="min-h-0 flex-1 overflow-y-auto px-6 py-5">{children}</div>
     </aside>

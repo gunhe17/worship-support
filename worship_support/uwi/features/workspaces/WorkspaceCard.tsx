@@ -4,6 +4,7 @@ import type { Space } from "@/lib/api";
 import { cx } from "@/lib/cx";
 import AdminBadge from "@/ui/AdminBadge";
 import Icon from "@/ui/Icon";
+import Skeleton from "@/ui/Skeleton";
 
 const palettes = [
   [228, 268],
@@ -53,5 +54,20 @@ export default function WorkspaceCard({ space, highlight }: { space: Space; high
         </span>
       </span>
     </Link>
+  );
+}
+
+export function WorkspaceCardSkeleton() {
+  return (
+    <div aria-hidden="true" className="ws-skeleton night-scope flex min-h-44 flex-col justify-between gap-6 rounded-lg border border-line p-5 shadow-overlay">
+      <div className="flex flex-col gap-2.5">
+        <Skeleton className="h-5 w-40  rounded-full!" />
+        <Skeleton className="h-3.5 w-28  rounded-full!" />
+      </div>
+      <div className="flex items-center justify-between">
+        <Skeleton className="h-3.5 w-20  rounded-full!" />
+        <Skeleton className="size-8  rounded-full!" />
+      </div>
+    </div>
   );
 }

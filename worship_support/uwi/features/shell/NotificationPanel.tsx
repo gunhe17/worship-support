@@ -43,6 +43,16 @@ function Sheet({ onClose, leaving }: { onClose: () => void; leaving: boolean }) 
 
   useEffect(() => on("notifications", reload), [reload]);
   useEffect(() => {
+    const outside = (event: PointerEvent) => {
+      const target = event.target as Element | null;
+      if (!target?.closest) return;
+      if (target.closest('#notification-panel, [aria-controls="notification-panel"], [role="dialog"], [role="alertdialog"]')) return;
+      close();
+    };
+    document.addEventListener("pointerdown", outside);
+    return () => document.removeEventListener("pointerdown", outside);
+  }, [close]);
+  useEffect(() => {
     if (path.startsWith("/notifications")) close();
   }, [path, close]);
 
@@ -63,6 +73,7 @@ function Sheet({ onClose, leaving }: { onClose: () => void; leaving: boolean }) 
         }
         onClose={close}
         closeLabel="알림 닫기"
+        closable={false}
       >
         {loading && !data ? <RowSkeleton rows={4} /> : null}
         {error && !data ? <Failed message={error} onRetry={reload} /> : null}
