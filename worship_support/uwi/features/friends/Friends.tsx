@@ -11,7 +11,7 @@ import { emit, on } from "@/lib/events";
 import Avatar from "@/ui/Avatar";
 import Button from "@/ui/Button";
 import Icon from "@/ui/Icon";
-import PeopleRows, { Chip, PersonRow } from "@/ui/PeopleRows";
+import PeopleRows, { PersonRow } from "@/ui/PeopleRows";
 import Page from "@/ui/Page";
 import PageHeader from "@/ui/PageHeader";
 import Popup, { type Confirm } from "@/ui/Popup";
@@ -99,7 +99,6 @@ export default function Friends() {
                   name={<span className="truncate">{row.person?.name ?? ""}</span>}
                   sub={row.person?.email}
                   detail={<Spaces row={row} />}
-                  status={<Chip tone="accent">요청 받음</Chip>}
                   buttons
                   actions={
                     <>
@@ -123,7 +122,7 @@ export default function Friends() {
             {data.friends.length === 0 ? (
               <Empty text="아직 친구가 없어요" />
             ) : (
-              <PeopleRows columns={["이름", "함께하는 워크스페이스", "관계", ""]} className="enter-fade">
+              <PeopleRows columns={["이름", "함께하는 워크스페이스", "", ""]} className="enter-fade">
                 {data.friends.map((row) => (
                   <PersonRow
                     key={row.pair_id}
@@ -134,7 +133,6 @@ export default function Friends() {
                     name={<span className="truncate">{row.person?.name ?? ""}</span>}
                     sub={row.person?.email}
                     detail={<Spaces row={row} />}
-                    status={<Chip tone="success">친구</Chip>}
                   />
                 ))}
               </PeopleRows>
@@ -155,7 +153,6 @@ export default function Friends() {
                   name={<span className="truncate">{row.person?.name ?? ""}</span>}
                   sub={row.person?.email}
                   detail={<Spaces row={row} />}
-                  status={<Chip tone="warning">수락 대기</Chip>}
                   actions={
                     <Button variant="quiet" size="compact" onClick={() => respond(row, "cancel")}>
                       요청 취소
@@ -191,7 +188,6 @@ export default function Friends() {
                       label={`${row.person?.name ?? ""} 프로필 보기`}
                       avatar={<Avatar />}
                       name={row.person?.name ?? ""}
-                      status={<Chip>차단함</Chip>}
                       actions={
                         <Button variant="quiet" size="compact" onClick={() => unblock(row)}>
                           차단 풀기

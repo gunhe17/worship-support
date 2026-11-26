@@ -410,12 +410,6 @@ html.night-page body {
   }
 }
 
-.progress-bar {
-  background: linear-gradient(90deg, hsl(calc(var(--w-brand-h) - 30) 95% 62%), hsl(var(--w-brand-h) 95% 64%) 55%, hsl(calc(var(--w-brand-h) + 50) 92% 68%));
-  box-shadow: 0 0 10px hsl(var(--w-brand-h) 95% 64% / 0.7), 0 0 4px hsl(calc(var(--w-brand-h) + 50) 92% 68% / 0.8);
-  border-radius: 0 9999px 9999px 0;
-}
-
 .agent-glow {
   background: radial-gradient(closest-side, hsl(calc(var(--w-brand-h) + 40) 90% 62% / 0.55), hsl(var(--w-brand-h) 90% 60% / 0.25) 60%, transparent);
   filter: blur(24px);
@@ -518,8 +512,23 @@ html.night-page body {
 .celebrate { animation: celebrate var(--w-motion-panel) ease-out both; }
 
 .skeleton {
-  background: var(--color-canvas);
-  animation: enter-fade var(--w-motion-micro) ease-out var(--w-motion-micro) both;
+  background: linear-gradient(100deg, var(--color-canvas) 30%, hsl(var(--w-brand-h) 60% 92%) 50%, var(--color-canvas) 70%) 0 0 / 250% 100%;
+  animation:
+    enter-fade var(--w-motion-micro) ease-out var(--w-motion-micro) both,
+    skeleton-wave 1.4s ease-in-out var(--w-motion-micro) infinite;
+}
+
+:root[data-theme="dark"] .skeleton {
+  background-image: linear-gradient(100deg, var(--color-canvas) 30%, hsl(var(--w-brand-h) 30% 26%) 50%, var(--color-canvas) 70%);
+}
+
+@keyframes skeleton-wave {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

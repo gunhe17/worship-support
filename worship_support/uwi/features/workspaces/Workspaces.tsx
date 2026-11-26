@@ -30,10 +30,10 @@ type Order = "joined" | "name" | "members" | "managed";
 const ORDER_KEY = "worship:workspace-order";
 
 const orders: Record<Order, string> = {
-  joined: "참여한 순",
+  joined: "참여순",
   name: "이름순",
-  members: "구성원 많은 순",
-  managed: "내가 관리하는 것 먼저",
+  members: "구성원순",
+  managed: "관리 우선",
 };
 
 function sorted(list: Space[], order: Order): Space[] {
