@@ -31,16 +31,16 @@ type Data = { space: SpaceDetail; members: Member[]; invites: Invites | null };
 
 const pastText: Record<InviteRow["state"], string> = {
   pending: "대기 중",
-  accepted: "들어왔어요",
-  declined: "거절했어요",
-  expired: "취소했거나 기한이 지났어요",
+  accepted: "참여함",
+  declined: "거절함",
+  expired: "만료·취소됨",
 };
 
-const relationMeta: Partial<Record<Member["relation"], string>> = {
-  friend: "친구",
-  sent: "친구 요청 보냄",
-  received: "나에게 친구 요청",
-  blocked: "차단함",
+const relationMeta: Partial<Record<Member["relation"], { label: string; tone: "success" | "accent" | "warning" | "neutral" }>> = {
+  friend: { label: "친구", tone: "success" },
+  sent: { label: "수락 대기", tone: "warning" },
+  received: { label: "요청 받음", tone: "accent" },
+  blocked: { label: "차단함", tone: "neutral" },
 };
 
 export default function Manage() {
@@ -317,7 +317,7 @@ function MemberRow({ member, selected, onSelect }: { member: Member; selected: b
         </>
       }
       sub={member.person?.email}
-      detail={relation ? <span className="text-body text-ink">{relation}</span> : <span className="text-label font-normal text-muted">—</span>}
+      detail={relation ? <Chip tone={relation.tone}>{relation.label}</Chip> : <span className="text-label font-normal text-muted">—</span>}
       status={member.role === "MANAGER" ? <Chip tone="accent">관리자</Chip> : <Chip>구성원</Chip>}
     />
   );

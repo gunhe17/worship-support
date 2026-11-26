@@ -11,6 +11,7 @@ import { say } from "@/lib/messages";
 import { ago } from "@/lib/time";
 import Avatar from "@/ui/Avatar";
 import Button from "@/ui/Button";
+import { Chip } from "@/ui/PeopleRows";
 import Icon from "@/ui/Icon";
 import Popup, { type Confirm } from "@/ui/Popup";
 import { burst } from "@/ui/burst";
@@ -29,9 +30,13 @@ const category: Record<string, string> = {
   WORKSPACE_CLOSED: "워크스페이스",
 };
 
-const result: Record<string, Record<string, string>> = {
-  FRIEND_REQUEST: { accepted: "수락했어요", closed: "처리된 요청이에요" },
-  WORKSPACE_INVITE: { accepted: "참여했어요", declined: "거절했어요", expired: "기한이 지났거나 취소된 초대예요" },
+const result: Record<string, Record<string, { label: string; tone: "success" | "neutral" }>> = {
+  FRIEND_REQUEST: { accepted: { label: "수락함", tone: "success" }, closed: { label: "처리됨", tone: "neutral" } },
+  WORKSPACE_INVITE: {
+    accepted: { label: "참여함", tone: "success" },
+    declined: { label: "거절함", tone: "neutral" },
+    expired: { label: "만료·취소됨", tone: "neutral" },
+  },
 };
 
 export default function NotificationList({
@@ -174,8 +179,16 @@ export default function NotificationList({
                     </Button>
                   </div>
                 ) : null}
-                {restored.has(notice.id) ? <p className="mt-2 text-label font-normal text-success">이전 권한을 되살렸어요</p> : null}
-                {done ? <p className="mt-2 text-label font-normal text-secondary">{done}</p> : null}
+                {restored.has(notice.id) ? (
+                  <div className="mt-2">
+                    <Chip tone="success">권한 되살림</Chip>
+                  </div>
+                ) : null}
+                {done ? (
+                  <div className="mt-2">
+                    <Chip tone={done.tone}>{done.label}</Chip>
+                  </div>
+                ) : null}
               </div>
               {fresh ? <span className="mt-2 size-2 shrink-0 rounded-full bg-accent" role="img" aria-label="안 읽음" /> : null}
             </li>
