@@ -242,6 +242,75 @@
   animation: orb-spin 9s linear infinite;
 }
 
+.agent-stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.agent-aurora {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  mask-image: linear-gradient(180deg, transparent, black 180px);
+  background:
+    radial-gradient(110% 60% at 50% 112%, hsl(var(--w-brand-h) 95% 72% / 0.55), transparent 62%),
+    radial-gradient(60% 40% at 50% 100%, hsl(calc(var(--w-brand-h) + 50) 90% 80% / 0.45), transparent 70%),
+    linear-gradient(180deg, transparent, hsl(var(--w-brand-h) 70% 96%) 140px);
+}
+
+.agent-aurora::before,
+.agent-aurora::after {
+  content: "";
+  position: absolute;
+  width: 62vmax;
+  height: 62vmax;
+  border-radius: 9999px;
+  filter: blur(48px);
+}
+
+.agent-aurora::before {
+  top: -30vmax;
+  left: -18vmax;
+  background: radial-gradient(closest-side, hsl(calc(var(--w-brand-h) + 52) 92% 76% / 0.6), transparent);
+  animation: aurora-drift 22s ease-in-out infinite alternate;
+}
+
+.agent-aurora::after {
+  top: 8%;
+  right: -26vmax;
+  background: radial-gradient(closest-side, hsl(calc(var(--w-brand-h) - 42) 92% 70% / 0.45), transparent);
+  animation: aurora-drift 28s ease-in-out infinite alternate-reverse;
+}
+
+:root[data-theme="dark"] .agent-aurora {
+  background:
+    radial-gradient(1px 1px at 12% 22%, hsl(0 0% 100% / 0.7), transparent),
+    radial-gradient(1px 1px at 78% 14%, hsl(0 0% 100% / 0.55), transparent),
+    radial-gradient(1.5px 1.5px at 64% 38%, hsl(0 0% 100% / 0.5), transparent),
+    radial-gradient(1px 1px at 30% 64%, hsl(0 0% 100% / 0.45), transparent),
+    radial-gradient(1px 1px at 88% 58%, hsl(0 0% 100% / 0.5), transparent),
+    radial-gradient(1.5px 1.5px at 44% 12%, hsl(0 0% 100% / 0.4), transparent),
+    radial-gradient(110% 60% at 50% 112%, hsl(var(--w-brand-h) 95% 58% / 0.6), transparent 62%),
+    radial-gradient(60% 40% at 50% 100%, hsl(calc(var(--w-brand-h) + 50) 90% 60% / 0.4), transparent 70%),
+    linear-gradient(180deg, transparent, hsl(var(--w-brand-h) 45% 6%) 140px);
+}
+
+:root[data-theme="dark"] .agent-aurora::before {
+  background: radial-gradient(closest-side, hsl(calc(var(--w-brand-h) + 52) 85% 55% / 0.4), transparent);
+}
+
+:root[data-theme="dark"] .agent-aurora::after {
+  background: radial-gradient(closest-side, hsl(calc(var(--w-brand-h) - 42) 85% 50% / 0.3), transparent);
+}
+
+@keyframes aurora-drift {
+  to {
+    transform: translate(8vmax, 6vmax) scale(1.12);
+  }
+}
+
 .agent-glow {
   background: radial-gradient(closest-side, hsl(calc(var(--w-brand-h) + 40) 90% 62% / 0.55), hsl(var(--w-brand-h) 90% 60% / 0.25) 60%, transparent);
   filter: blur(24px);

@@ -132,60 +132,56 @@ export default function Agent() {
 
   if (!started) {
     return (
-      <div className="mx-auto flex min-h-[calc(100dvh-var(--spacing-header))] w-full max-w-form flex-col items-center justify-center px-4 py-10">
-        <span aria-hidden="true" className="orb mb-7 size-20" />
-        <h1 className="mb-9 text-center text-page-title tracking-tight md:text-display">
-          <span className="text-muted">{me ? `${me.name}님, 오늘은 ` : "오늘은 "}</span>
-          <span className="text-ink">어떤 예배를 준비할까요?</span>
-        </h1>
-        {composer}
-        <section aria-labelledby="starters-title" className="mt-9 w-full">
-          <h2 id="starters-title" className="mb-3 text-label text-secondary">
-            빠르게 시작하기
-          </h2>
-          <ul className="grid gap-3 md:grid-cols-2">
+      <div className="agent-stage min-h-[calc(100dvh-var(--spacing-header))]">
+        <div aria-hidden="true" className="agent-aurora" />
+        <div className="mx-auto flex min-h-[calc(100dvh-var(--spacing-header))] w-full max-w-form flex-col items-center justify-center px-4 py-10">
+          <span aria-hidden="true" className="orb mb-7 size-20" />
+          <h1 className="mb-9 text-center text-page-title tracking-tight md:text-display">
+            <span className="text-muted">{me ? `${me.name}님, 오늘은 ` : "오늘은 "}</span>
+            <span className="text-ink">어떤 예배를 준비할까요?</span>
+          </h1>
+          {composer}
+          <ul aria-label="빠르게 시작하기" className="mt-8 flex flex-wrap justify-center gap-2">
             {starters.map((item) => (
               <li key={item.title}>
                 <button
                   type="button"
                   onClick={() => pick(item.prompt)}
-                  className="press group flex h-full w-full flex-col gap-3 rounded-lg border border-line bg-surface p-4 text-left shadow-soft transition-[border-color,translate] duration-(--w-motion-micro) hover:-translate-y-0.5 hover:border-selected-border"
+                  className="press inline-flex min-h-control items-center gap-2 rounded-full border border-line bg-surface/70 px-4 text-label font-medium text-ink shadow-soft backdrop-blur-[12px] transition-[border-color,translate] duration-(--w-motion-micro) hover:-translate-y-0.5 hover:border-selected-border"
                 >
-                  <span className="flex items-center gap-2.5">
-                    <span className="grid size-8 place-items-center rounded-full bg-accent-tint text-accent-text">
-                      <Icon name={item.icon} size={16} />
-                    </span>
-                    <span className="text-body-strong text-ink">{item.title}</span>
-                  </span>
-                  <span className="line-clamp-2 text-label font-normal text-secondary">{item.prompt}</span>
+                  <Icon name={item.icon} size={16} className="text-accent-text" />
+                  {item.title}
                 </button>
               </li>
             ))}
           </ul>
-        </section>
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="mx-auto flex h-[calc(100dvh-var(--spacing-header))] w-full max-w-form flex-col px-4">
-      <h1 className="sr-only">AI Agent</h1>
-      <ol className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto pt-6 pb-8">
-        {messages.map((message) =>
-          message.from === "me" ? (
-            <li key={message.id} className="enter-fade flex justify-end">
-              <p className="max-w-[80%] rounded-lg bg-accent-tint px-4 py-2.5 text-body whitespace-pre-wrap text-ink">{message.text}</p>
-            </li>
-          ) : (
-            <li key={message.id} className="enter-fade flex gap-3">
-              <span aria-hidden="true" className="orb size-8 shrink-0" />
-              <p className="pt-1.5 text-body text-ink">{message.text}</p>
-            </li>
-          ),
-        )}
-        <li ref={end} aria-hidden="true" />
-      </ol>
-      <div className="shrink-0 pt-2 pb-4">{composer}</div>
+    <div className="agent-stage h-[calc(100dvh-var(--spacing-header))]">
+      <div aria-hidden="true" className="agent-aurora" />
+      <div className="mx-auto flex h-full w-full max-w-form flex-col px-4">
+        <h1 className="sr-only">AI Agent</h1>
+        <ol className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto pt-6 pb-8">
+          {messages.map((message) =>
+            message.from === "me" ? (
+              <li key={message.id} className="enter-fade flex justify-end">
+                <p className="max-w-[80%] rounded-lg bg-accent-tint px-4 py-2.5 text-body whitespace-pre-wrap text-ink">{message.text}</p>
+              </li>
+            ) : (
+              <li key={message.id} className="enter-fade flex gap-3">
+                <span aria-hidden="true" className="orb size-8 shrink-0" />
+                <p className="pt-1.5 text-body text-ink">{message.text}</p>
+              </li>
+            ),
+          )}
+          <li ref={end} aria-hidden="true" />
+        </ol>
+        <div className="shrink-0 pt-2 pb-4">{composer}</div>
+      </div>
     </div>
   );
 }
