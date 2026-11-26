@@ -83,8 +83,8 @@ async def send(*, session, input: Input, workspace_id: UUID, user_id: UUID) -> O
         )
         mail.send(
             to=email.to_str(),
-            subject=f"{workspace.name.to_str()} 공간 초대",
-            body=f"{manager.name.to_str()}님이 {workspace.name.to_str()} 공간에 초대했어요. 초대 코드: {code}",
+            subject=f"{workspace.name.to_str()} 워크스페이스 초대",
+            body=f"{manager.name.to_str()}님이 {workspace.name.to_str()} 워크스페이스에 초대했어요. 초대 코드: {code}",
         )
         sent.append(invite.to_dict())
 

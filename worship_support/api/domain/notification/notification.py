@@ -62,42 +62,42 @@ class Notification(CoreEntity):
     @classmethod
     @typecheck
     def workspace_invite(cls, *, recipient_user_id: UUID, actor_user_id: UUID, actor_name: str, workspace_name: str, invite_id: UUID) -> "Notification":
-        return cls._of(recipient_user_id, "WORKSPACE_INVITE", actor_user_id, "workspace_user_invite", invite_id, f"{actor_name}님이 {workspace_name} 공간에 초대했어요")
+        return cls._of(recipient_user_id, "WORKSPACE_INVITE", actor_user_id, "workspace_user_invite", invite_id, f"{actor_name}님이 {workspace_name} 워크스페이스에 초대했어요")
 
     @classmethod
     @typecheck
     def workspace_invite_declined(cls, *, recipient_user_id: UUID, actor_user_id: UUID, actor_name: str, workspace_name: str, invite_id: UUID) -> "Notification":
-        return cls._of(recipient_user_id, "WORKSPACE_INVITE_DECLINED", actor_user_id, "workspace_user_invite", invite_id, f"{actor_name}님이 {workspace_name} 공간 초대를 거절했어요")
+        return cls._of(recipient_user_id, "WORKSPACE_INVITE_DECLINED", actor_user_id, "workspace_user_invite", invite_id, f"{actor_name}님이 {workspace_name} 워크스페이스 초대를 거절했어요")
 
     @classmethod
     @typecheck
     def member_joined(cls, *, recipient_user_id: UUID, actor_user_id: UUID, actor_name: str, workspace_name: str, member_id: UUID) -> "Notification":
-        return cls._of(recipient_user_id, "MEMBER_JOINED", actor_user_id, "workspace_member", member_id, f"{actor_name}님이 {workspace_name} 공간에 들어왔어요")
+        return cls._of(recipient_user_id, "MEMBER_JOINED", actor_user_id, "workspace_member", member_id, f"{actor_name}님이 {workspace_name} 워크스페이스에 들어왔어요")
 
     @classmethod
     @typecheck
     def member_returned(cls, *, recipient_user_id: UUID, actor_user_id: UUID, actor_name: str, workspace_name: str, member_id: UUID) -> "Notification":
-        return cls._of(recipient_user_id, "MEMBER_RETURNED", actor_user_id, "workspace_member", member_id, f"{actor_name}님이 {workspace_name} 공간에 다시 들어왔어요")
+        return cls._of(recipient_user_id, "MEMBER_RETURNED", actor_user_id, "workspace_member", member_id, f"{actor_name}님이 {workspace_name} 워크스페이스에 다시 들어왔어요")
 
     @classmethod
     @typecheck
     def member_left(cls, *, recipient_user_id: UUID, actor_user_id: UUID, actor_name: str, workspace_name: str, member_id: UUID) -> "Notification":
-        return cls._of(recipient_user_id, "MEMBER_LEFT", actor_user_id, "workspace_member", member_id, f"{actor_name}님이 {workspace_name} 공간에서 나갔어요")
+        return cls._of(recipient_user_id, "MEMBER_LEFT", actor_user_id, "workspace_member", member_id, f"{actor_name}님이 {workspace_name} 워크스페이스에서 나갔어요")
 
     @classmethod
     @typecheck
     def member_removed(cls, *, recipient_user_id: UUID, workspace_name: str, workspace_id: UUID) -> "Notification":
-        return cls._of(recipient_user_id, "MEMBER_REMOVED", None, "workspace", workspace_id, f"{workspace_name} 공간에서 제외되었어요")
+        return cls._of(recipient_user_id, "MEMBER_REMOVED", None, "workspace", workspace_id, f"{workspace_name} 워크스페이스에서 제외되었어요")
 
     @classmethod
     @typecheck
     def manager_transferred(cls, *, recipient_user_id: UUID, actor_user_id: UUID, actor_name: str, workspace_name: str, workspace_id: UUID) -> "Notification":
-        return cls._of(recipient_user_id, "MANAGER_TRANSFERRED", actor_user_id, "workspace", workspace_id, f"{actor_name}님이 {workspace_name} 공간의 관리자를 넘겨 주었어요")
+        return cls._of(recipient_user_id, "MANAGER_TRANSFERRED", actor_user_id, "workspace", workspace_id, f"{actor_name}님이 {workspace_name} 워크스페이스의 관리자를 넘겨 주었어요")
 
     @classmethod
     @typecheck
     def workspace_closed(cls, *, recipient_user_id: UUID, workspace_name: str, workspace_id: UUID) -> "Notification":
-        return cls._of(recipient_user_id, "WORKSPACE_CLOSED", None, "workspace", workspace_id, f"{workspace_name} 공간이 삭제되었어요")
+        return cls._of(recipient_user_id, "WORKSPACE_CLOSED", None, "workspace", workspace_id, f"{workspace_name} 워크스페이스가 삭제되었어요")
 
     @classmethod
     def _of(cls, recipient_user_id, kind, actor_user_id, target_type, target_id, text) -> "Notification":

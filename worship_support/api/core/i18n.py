@@ -56,19 +56,19 @@ _CATALOG = {
         Locale.EN: "permission denied (operation: {action})",
     },
     "workspace_name_taken": {
-        Locale.KO: "같은 이름의 공간에 이미 참여하고 있습니다",
+        Locale.KO: "같은 이름의 워크스페이스에 이미 참여하고 있습니다",
         Locale.EN: "you are already in a space with the same name",
     },
     "workspace_name_mismatch": {
-        Locale.KO: "공간 이름이 맞지 않습니다",
+        Locale.KO: "워크스페이스 이름이 맞지 않습니다",
         Locale.EN: "the space name does not match",
     },
     "workspace_closed": {
-        Locale.KO: "종료된 공간입니다",
+        Locale.KO: "종료된 워크스페이스입니다",
         Locale.EN: "the space is closed",
     },
     "already_member": {
-        Locale.KO: "이미 참여한 공간입니다",
+        Locale.KO: "이미 참여한 워크스페이스입니다",
         Locale.EN: "you are already in this space",
     },
     "code_mismatch": {
@@ -92,7 +92,7 @@ _CATALOG = {
         Locale.EN: "the manager must hand over the role first",
     },
     "member_not_active": {
-        Locale.KO: "지금 공간에 있는 구성원이 아닙니다",
+        Locale.KO: "지금 워크스페이스에 있는 구성원이 아닙니다",
         Locale.EN: "the person is not an active member",
     },
     "not_friend": {
@@ -108,7 +108,7 @@ _CATALOG = {
         Locale.EN: "you cannot befriend yourself",
     },
     "friend_unreachable": {
-        Locale.KO: "같은 공간에 있거나 친구 링크로 온 사람에게만 요청할 수 있습니다",
+        Locale.KO: "같은 워크스페이스에 있거나 친구 링크로 온 사람에게만 요청할 수 있습니다",
         Locale.EN: "you can send a request only to people in your spaces or via a friend link",
     },
     "friend_exists": {

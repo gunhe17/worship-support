@@ -70,7 +70,7 @@ class WorkspaceMemberRepository(PostgresRepository[WorkspaceMember, WorkspaceMem
             where=[WorkspaceMemberModel.user_id == user_id, WorkspaceMemberModel.status == "ACTIVE"],
         )
         if found is None:
-            raise ForbiddenError("공간 보기")
+            raise ForbiddenError("워크스페이스 보기")
         return found
 
     @classmethod

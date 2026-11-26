@@ -52,7 +52,7 @@ class WorkspaceRepository(PostgresRepository[Workspace, WorkspaceModel]):
     async def get_open_by_id(cls, *, session, id: UUID, lock: bool = False) -> Workspace:
         found = await cls._find(session=session, where=[WorkspaceModel.id == id], lock=lock)
         if found is None:
-            raise NotFoundError("공간", str(id))
+            raise NotFoundError("워크스페이스", str(id))
         if found.is_closed():
             raise StateError("workspace_closed")
         return found
@@ -61,7 +61,7 @@ class WorkspaceRepository(PostgresRepository[Workspace, WorkspaceModel]):
     async def update(cls, *, session, entity: Workspace) -> Workspace:
         updated = await cls._update(session=session, entity=entity, where=[])
         if updated is None:
-            raise NotFoundError("공간", str(entity.id))
+            raise NotFoundError("워크스페이스", str(entity.id))
         return updated
 
     @classmethod

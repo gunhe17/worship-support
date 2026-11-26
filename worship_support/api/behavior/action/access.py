@@ -72,4 +72,4 @@ class AuthorizeManager(CoreAction):
     async def act(cls, memory) -> None:
         await AuthorizeMember.act(memory)
         if not memory.member.is_manager():
-            raise ForbiddenError("공간 관리")
+            raise ForbiddenError("워크스페이스 관리")

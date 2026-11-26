@@ -21,10 +21,10 @@ class Role(CoreValueObject):
     def from_str(cls, value) -> "Role":
         # type
         if not isinstance(value, str):
-            raise InvalidError("공간 역할")
+            raise InvalidError("워크스페이스 역할")
         # format
         if value not in cls._allowed_list:
-            raise InvalidFormatError("공간 역할")
+            raise InvalidFormatError("워크스페이스 역할")
         return cls(_value=value, by_factory=True)
 
     def to_str(self) -> str:

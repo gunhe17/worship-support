@@ -22,12 +22,12 @@ class Name(CoreValueObject):
     def from_str(cls, value) -> "Name":
         # type
         if not isinstance(value, str):
-            raise InvalidError("공간 이름")
+            raise InvalidError("워크스페이스 이름")
         # normalize
         normalized = value.strip()
         # length
         if not (cls._min_length <= len(normalized) <= cls._max_length):
-            raise InvalidFormatError("공간 이름")
+            raise InvalidFormatError("워크스페이스 이름")
         return cls(_value=normalized, by_factory=True)
 
     def to_str(self) -> str:
