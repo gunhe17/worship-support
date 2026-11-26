@@ -403,15 +403,6 @@ html.night-page body {
   animation: hero-breathe 9s ease-in-out infinite alternate;
 }
 
-.ws-card {
-  background: var(--color-surface);
-}
-
-:root[data-theme="dark"] .ws-card {
-  background: linear-gradient(180deg, hsl(var(--w-brand-h) 26% 18%), hsl(var(--w-brand-h) 26% 15%));
-  box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.06), var(--shadow-soft);
-}
-
 @keyframes hero-breathe {
   to {
     opacity: 0.65;
