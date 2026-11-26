@@ -39,7 +39,6 @@ const lines = [
   "안녕하세요! 오늘도 함께 준비해요",
   "콘티 고민이 있으면 말해 주세요",
   "찬양 키랑 BPM도 찾아 드릴게요",
-  "헤헤, 간지러워요",
   "예배 순서, 같이 정리해 볼까요?",
 ];
 
@@ -225,8 +224,8 @@ export default function Agent() {
 
   if (!started) {
     return (
-      <div className="stage min-h-[calc(100dvh-var(--spacing-header))]" onPointerMove={follow}>
-        <div aria-hidden="true" className="backdrop agent-aurora" />
+      <div data-active={ready} className="stage night-scope -mt-header min-h-dvh pt-header" onPointerMove={follow}>
+        <div aria-hidden="true" className="agent-aurora" />
         <div className="mx-auto flex min-h-[calc(100dvh-var(--spacing-header))] w-full max-w-form flex-col items-center justify-center px-4 py-10">
           <div className="relative mb-7">
             {line ? (
@@ -272,8 +271,8 @@ export default function Agent() {
   }
 
   return (
-    <div className="stage h-[calc(100dvh-var(--spacing-header))]">
-      <div aria-hidden="true" className="backdrop agent-aurora" />
+    <div data-active={ready} className="stage night-scope -mt-header h-dvh pt-header">
+      <div aria-hidden="true" className="agent-aurora" />
       <div className="mx-auto flex h-full w-full max-w-form flex-col px-4">
         <h1 className="sr-only">AI Agent</h1>
         <ol className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto pt-6 pb-8">
