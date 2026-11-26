@@ -2,11 +2,13 @@
 
 import { useEffect, useState } from "react";
 
-import { api, type Notice } from "@/lib/api";
+import PersonDialog from "@/features/friends/PersonDialog";
+import { api, type Notice, type Person } from "@/lib/api";
 import { cx } from "@/lib/cx";
 import { emit } from "@/lib/events";
 import { say } from "@/lib/messages";
 import { ago } from "@/lib/time";
+import Avatar from "@/ui/Avatar";
 import Button from "@/ui/Button";
 import Icon from "@/ui/Icon";
 import Popup, { type Confirm } from "@/ui/Popup";
@@ -47,6 +49,7 @@ export default function NotificationList({
   const [restored, setRestored] = useState<Set<string>>(new Set());
   const [confirm, setConfirm] = useState<Confirm | null>(null);
   const [invites, setInvites] = useState<Map<string, string>>(new Map());
+  const [person, setPerson] = useState<Person | null>(null);
 
   const pendingInvites = items.some((item) => item.kind === "WORKSPACE_INVITE" && item.action_state === "pending");
   useEffect(() => {
@@ -114,12 +117,23 @@ export default function NotificationList({
           const fresh = unread.has(notice.id);
           return (
             <li key={notice.id} className={cx("flex gap-3 py-4", compact ? "px-0" : "px-4")}>
-              <span className="mt-0.5 shrink-0 text-secondary">
-                <Icon name={notice.kind.startsWith("FRIEND") ? "people" : notice.kind.startsWith("MANAGER") ? "settings" : "spaces"} size={20} />
-              </span>
+              {notice.actor ? (
+                <button
+                  type="button"
+                  aria-label={`${notice.actor.name}님 프로필 보기`}
+                  onClick={() => setPerson(notice.actor)}
+                  className="press shrink-0 self-start rounded-full transition-opacity duration-(--w-motion-micro) hover:opacity-80"
+                >
+                  <Avatar size={36} />
+                </button>
+              ) : (
+                <span className="mt-0.5 shrink-0 text-secondary">
+                  <Icon name={notice.kind.startsWith("FRIEND") ? "people" : notice.kind.startsWith("MANAGER") ? "settings" : "spaces"} size={20} />
+                </span>
+              )}
               <div className="min-w-0 flex-1">
                 <p className="text-body text-ink">
-                  <Emphasis text={notice.text} name={notice.actor?.name} />
+                  <Emphasis text={notice.text} name={notice.actor?.name} onOpen={notice.actor ? () => setPerson(notice.actor) : undefined} />
                 </p>
                 <p className="mt-1 text-label font-normal text-secondary">
                   {category[notice.kind] ?? "알림"} · <time dateTime={notice.created_at}>{ago(notice.created_at)}</time>
@@ -160,15 +174,26 @@ export default function NotificationList({
         })}
       </ul>
       <Popup confirm={confirm} onClose={() => setConfirm(null)} />
+      <PersonDialog person={person} onClose={() => setPerson(null)} />
     </>
   );
 }
 
-function Emphasis({ text, name }: { text: string; name?: string }) {
+function Emphasis({ text, name, onOpen }: { text: string; name?: string; onOpen?: () => void }) {
   if (!name || !text.startsWith(`${name}님`)) return <>{text}</>;
   return (
     <>
-      <strong className="font-semibold">{name}</strong>
+      {onOpen ? (
+        <button
+          type="button"
+          onClick={onOpen}
+          className="press rounded-xs font-semibold text-ink underline-offset-4 hover:text-accent-text hover:underline"
+        >
+          {name}
+        </button>
+      ) : (
+        <strong className="font-semibold">{name}</strong>
+      )}
       {text.slice(name.length)}
     </>
   );
