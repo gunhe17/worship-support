@@ -26,7 +26,7 @@ export default function WorkspaceCard({ space, highlight }: { space: Space; high
     <Link
       href={`/space?id=${space.id}`}
       className={cx(
-        "press group flex h-full flex-col overflow-hidden rounded-lg border border-line bg-wash shadow-soft transition-[border-color,box-shadow,translate] duration-(--w-motion-micro) hover:-translate-y-0.5 hover:border-selected-border hover:shadow-overlay",
+        "ws-card press group flex h-full flex-col overflow-hidden rounded-lg border border-line shadow-soft transition-[border-color,box-shadow,translate] duration-(--w-motion-micro) hover:-translate-y-0.5 hover:border-selected-border hover:shadow-overlay",
         highlight && "celebrate border-selected-border",
       )}
     >

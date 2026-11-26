@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
+import { useShell } from "@/features/shell/ShellContext";
 import WorkspaceCard from "@/features/workspaces/WorkspaceCard";
 import { api, type ReceivedInvite, type Space } from "@/lib/api";
 import { cx } from "@/lib/cx";
@@ -26,6 +27,7 @@ function matches(space: Space, query: string): boolean {
 
 export default function Workspaces() {
   const router = useRouter();
+  const { openCode } = useShell();
   const { data, error, loading, reload } = useLoad<Data>(() => api.workspaces());
   const [query, setQuery] = useState("");
   const [submitted, setSubmitted] = useState<string | null>(null);
@@ -90,9 +92,14 @@ export default function Workspaces() {
           title="전체 워크스페이스"
           count={data ? `${spaces.length}개` : undefined}
           actions={
-            <Button variant="primary" href="/new-space">
-              <Icon name="plus" size={20} />새 워크스페이스
-            </Button>
+            <>
+              <Button variant="secondary" onClick={() => openCode()}>
+                초대 코드로 참여
+              </Button>
+              <Button variant="primary" href="/new-space">
+                <Icon name="plus" size={20} />새 워크스페이스
+              </Button>
+            </>
           }
         />
 

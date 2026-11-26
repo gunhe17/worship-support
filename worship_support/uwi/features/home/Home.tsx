@@ -41,35 +41,39 @@ export default function Home() {
   const shown = (createdSpace ? [createdSpace, ...spaces.filter((space) => space.id !== created)] : spaces).slice(0, 3);
   const invites = data?.invites.length ?? 0;
   const received = data?.friends.received.length ?? 0;
-  const pending = invites + received;
 
   return (
     <Page>
-      <section aria-labelledby="home-title" className="relative overflow-hidden rounded-lg border border-line bg-wash p-6 shadow-soft md:p-8">
-        <div aria-hidden="true" className="absolute -top-24 -right-16 size-72 rounded-full bg-vivid opacity-25 [mask-image:radial-gradient(closest-side,black,transparent)]" />
-        <div className="relative flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+      <section aria-labelledby="home-title" className="home-hero relative overflow-hidden rounded-xl p-6 text-on-accent shadow-overlay md:p-8">
+        <div aria-hidden="true" className="home-hero-glow" />
+        <div className="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
           <div className="min-w-0">
-            <h1 id="home-title" className="text-page-title tracking-tight text-ink">
-              {data ? `${data.me.name}님, 반가워요` : loading ? <Skeleton className="h-8 w-56" /> : "Home"}
+            <p className="text-label font-medium text-on-accent/70">{today()}</p>
+            <h1 id="home-title" className="mt-2 text-page-title tracking-tight md:text-display">
+              {data ? `${greeting()}, ${data.me.name}님` : loading ? <Skeleton className="h-9 w-64 opacity-30" /> : "Home"}
             </h1>
+            <p className="mt-2 text-body text-on-accent/80">{sunday()}</p>
             {data ? (
-              <p className="mt-1.5 text-body text-secondary">
-                {spaces.length > 0 ? `워크스페이스 ${spaces.length}곳에 함께하고 있어요` : "아직 함께하는 워크스페이스가 없어요"}
-                {pending > 0 ? ` · 확인할 요청이 ${pending}건 있어요` : ""}
-              </p>
+              <div className="mt-6 flex flex-wrap gap-2">
+                <Stat href="/workspaces" icon="spaces" label="워크스페이스" count={spaces.length} />
+                {invites > 0 ? <Stat href="/invitations" icon="inbox" label="받은 초대" count={invites} alert /> : null}
+                {received > 0 ? <Stat href="/friends" icon="people" label="친구 요청" count={received} alert /> : null}
+              </div>
             ) : null}
-            <div className="mt-5 flex flex-wrap gap-2">
-              <Button variant="secondary" onClick={() => openCode()}>
-                초대 코드로 참여
-              </Button>
-            </div>
           </div>
-          {data && pending > 0 ? (
-            <div className="grid shrink-0 grid-cols-2 gap-2 md:w-80">
-              {invites > 0 ? <Request href="/invitations" icon="inbox" label="받은 초대" count={invites} /> : null}
-              {received > 0 ? <Request href="/friends" icon="people" label="친구 요청" count={received} /> : null}
-            </div>
-          ) : null}
+          <Link
+            href="/agent"
+            className="press group flex shrink-0 items-center gap-4 self-start rounded-xl border border-on-accent/20 bg-on-accent/10 p-3 pr-5 backdrop-blur-[12px] transition-[background-color,border-color] duration-(--w-motion-micro) hover:border-on-accent/40 hover:bg-on-accent/15 lg:self-auto"
+          >
+            <span aria-hidden="true" className="orb size-14 shrink-0" />
+            <span className="min-w-0">
+              <span className="block text-body-strong">이번 주 콘티, 같이 짜 볼까요?</span>
+              <span className="mt-0.5 flex items-center gap-1 text-label font-normal text-on-accent/75">
+                AI Agent에게 물어보기
+                <Icon name="arrowRight" size={16} className="transition-transform duration-(--w-motion-micro) group-hover:translate-x-1" />
+              </span>
+            </span>
+          </Link>
         </div>
       </section>
 
@@ -100,7 +104,7 @@ export default function Home() {
             ))}
           </div>
         ) : null}
-        {data && spaces.length === 0 ? <Empty text="워크스페이스를 만들거나 받은 초대 코드로 참여해 보세요" /> : null}
+        {data && spaces.length === 0 ? <Empty text="Workspace 메뉴에서 워크스페이스를 만들거나 초대 코드로 참여해 보세요" /> : null}
         {data && spaces.length > 0 ? (
           <ul className="enter-fade grid gap-3 md:grid-cols-2 xl:grid-cols-3">
             {shown.map((space) => (
@@ -115,20 +119,35 @@ export default function Home() {
   );
 }
 
-function Request({ href, icon, label, count }: { href: string; icon: string; label: string; count: number }) {
+function Stat({ href, icon, label, count, alert }: { href: string; icon: string; label: string; count: number; alert?: boolean }) {
   return (
     <Link
       href={href}
-      className="press flex flex-col gap-3 rounded-md border border-line bg-surface p-4 shadow-soft transition-[border-color] duration-(--w-motion-micro) hover:border-selected-border"
+      className="press group inline-flex min-h-control items-center gap-2 rounded-full border border-on-accent/20 bg-on-accent/10 pr-4 pl-3 text-label font-medium backdrop-blur-[12px] transition-[background-color,border-color] duration-(--w-motion-micro) hover:border-on-accent/40 hover:bg-on-accent/15"
     >
-      <span className="flex items-center justify-between">
-        <Icon name={icon} size={20} className="text-accent-text" />
-        <Icon name="arrowRight" size={16} className="text-muted" />
-      </span>
-      <span>
-        <span className="block text-page-title tracking-tight text-ink tabular-nums">{count}</span>
-        <span className="block text-label font-normal text-secondary">{label}</span>
-      </span>
+      <Icon name={icon} size={16} className="text-on-accent/80" />
+      {label}
+      <span className={alert ? "rounded-full bg-on-accent px-2 text-caption font-bold text-accent-text tabular-nums" : "font-bold tabular-nums"}>{count}</span>
+      <Icon name="arrowRight" size={14} className="text-on-accent/70 transition-transform duration-(--w-motion-micro) group-hover:translate-x-0.5" />
     </Link>
   );
+}
+
+function greeting(): string {
+  const hour = new Date().getHours();
+  if (hour < 5) return "늦은 밤이에요";
+  if (hour < 12) return "좋은 아침이에요";
+  if (hour < 18) return "좋은 오후예요";
+  return "좋은 저녁이에요";
+}
+
+function today(): string {
+  return new Date().toLocaleDateString("ko-KR", { month: "long", day: "numeric", weekday: "long" });
+}
+
+function sunday(): string {
+  const left = (7 - new Date().getDay()) % 7;
+  if (left === 0) return "오늘은 주일이에요. 함께 예배드려요";
+  if (left === 1) return "내일은 주일이에요. 마지막 준비를 해 볼까요?";
+  return `이번 주일 예배까지 ${left}일 남았어요`;
 }
