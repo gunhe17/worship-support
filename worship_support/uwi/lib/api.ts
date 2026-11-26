@@ -1,5 +1,3 @@
-import { begin } from "@/lib/progress";
-
 export type Person = { id: string; name: string; email: string | null };
 
 export type Space = {
@@ -112,15 +110,6 @@ export class ApiError extends Error {
 }
 
 async function call<T>(method: string, path: string, body?: unknown): Promise<T> {
-  const end = begin();
-  try {
-    return await request<T>(method, path, body);
-  } finally {
-    end();
-  }
-}
-
-async function request<T>(method: string, path: string, body?: unknown): Promise<T> {
   let response: Response;
   try {
     response = await fetch(`/api${path}`, {

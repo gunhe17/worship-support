@@ -1,8 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Suspense } from "react";
 
 import Shell from "@/features/shell/Shell";
-import ProgressBar from "@/ui/ProgressBar";
 import Toaster from "@/ui/Toaster";
 
 import "./globals.css";
@@ -30,9 +28,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: theme }} />
       </head>
       <body>
-        <Suspense fallback={null}>
-          <ProgressBar />
-        </Suspense>
         <Shell>{children}</Shell>
         <Toaster />
       </body>
