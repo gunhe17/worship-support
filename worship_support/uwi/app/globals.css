@@ -356,10 +356,6 @@ html.night-page body {
   animation: bell-ring 720ms ease-in-out;
 }
 
-.theme-pop svg {
-  animation: theme-pop 480ms cubic-bezier(0.3, 1.5, 0.5, 1);
-}
-
 .nav-tilt svg:first-child {
   transition: rotate 220ms ease, scale 220ms ease;
 }
@@ -385,14 +381,6 @@ html.night-page body {
   }
   80% {
     rotate: -4deg;
-  }
-}
-
-@keyframes theme-pop {
-  from {
-    rotate: -120deg;
-    scale: 0.4;
-    opacity: 0;
   }
 }
 

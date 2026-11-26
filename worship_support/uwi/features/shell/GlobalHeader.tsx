@@ -6,7 +6,7 @@ import { Suspense } from "react";
 
 import BackButton from "@/features/shell/BackButton";
 import Bell from "@/features/shell/Bell";
-import ThemeToggle from "@/features/shell/ThemeToggle";
+import Settings from "@/features/shell/Settings";
 import { useShell } from "@/features/shell/ShellContext";
 import WorkspaceSwitcher from "@/features/shell/WorkspaceSwitcher";
 import { workspaceRoute } from "@/lib/route";
@@ -45,8 +45,8 @@ function Context() {
         )}
       </div>
       <div className="flex shrink-0 items-center gap-1">
-        <ThemeToggle />
         <Bell />
+        <Settings />
       </div>
     </>
   );
