@@ -5,19 +5,19 @@ import { cx } from "@/lib/cx";
 import AdminBadge from "@/ui/AdminBadge";
 import Icon from "@/ui/Icon";
 
-const shifts = [-28, -14, 0, 14, 28];
-
-function shift(id: string): number {
-  let value = 0;
-  for (const char of id) value = (value * 31 + char.charCodeAt(0)) >>> 0;
-  return shifts[value % shifts.length];
-}
+const palettes = [
+  [228, 268],
+  [340, 268],
+  [200, 236],
+  [18, 338],
+  [168, 206],
+];
 
 export function cover(id: string): React.CSSProperties {
-  const hue = `calc(var(--w-brand-h) + ${shift(id)})`;
-  return {
-    backgroundImage: `radial-gradient(120% 140% at 100% 0%, hsl(calc(${hue} + 24) var(--w-cover-s) calc(var(--w-cover-l) + 6%) / 0.8), transparent 60%), linear-gradient(120deg, hsl(${hue} var(--w-cover-s) var(--w-cover-l)), hsl(calc(${hue} - 22) var(--w-cover-s) calc(var(--w-cover-l) - 6%)))`,
-  };
+  let value = 0;
+  for (const char of id) value = (value * 31 + char.charCodeAt(0)) >>> 0;
+  const [a, b] = palettes[value % palettes.length];
+  return { "--cover-a": a, "--cover-b": b } as React.CSSProperties;
 }
 
 export default function WorkspaceCard({ space, highlight }: { space: Space; highlight?: boolean }) {
@@ -32,7 +32,7 @@ export default function WorkspaceCard({ space, highlight }: { space: Space; high
     >
       <span
         aria-hidden="true"
-        className="relative block h-20 shrink-0"
+        className="cover relative block h-20 shrink-0"
         style={cover(space.id)}
       />
       <span className="flex flex-1 flex-col justify-between gap-5 p-5">

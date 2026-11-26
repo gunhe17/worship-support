@@ -61,7 +61,7 @@ export default function JoinLink() {
       ) : null}
       {data ? (
         <div className="enter-fade overflow-hidden rounded-lg border border-line bg-surface shadow-soft">
-          <div aria-hidden="true" className="h-20" style={cover(data.id)} />
+          <div aria-hidden="true" className="cover h-20" style={cover(data.id)} />
           <div className="flex flex-col gap-6 p-8">
             <div>
               <p className="text-label text-secondary">워크스페이스 초대</p>

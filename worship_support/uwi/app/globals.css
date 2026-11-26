@@ -199,6 +199,76 @@
   }
 }
 
+.cover {
+  background-image:
+    radial-gradient(90% 130% at 10% 0%, hsl(0 0% 100% / 0.75), transparent 55%),
+    radial-gradient(70% 100% at 100% 100%, hsl(var(--cover-b) 90% 78% / 0.9), transparent 70%),
+    linear-gradient(115deg, hsl(var(--cover-a) 90% 86%), hsl(var(--cover-b) 82% 82%));
+  box-shadow: inset 0 -12px 24px -14px hsl(var(--cover-b) 60% 40% / 0.35);
+}
+
+:root[data-theme="dark"] .cover {
+  background-image:
+    radial-gradient(70% 150% at 100% 0%, hsl(var(--cover-a) 85% 62% / 0.75), transparent 62%),
+    radial-gradient(60% 130% at 0% 100%, hsl(var(--cover-b) 80% 55% / 0.35), transparent 65%),
+    linear-gradient(160deg, hsl(var(--w-brand-h) 28% 17%), hsl(var(--w-brand-h) 30% 9%));
+  box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.08);
+}
+
+.orb {
+  position: relative;
+  overflow: hidden;
+  border-radius: 9999px;
+  background:
+    radial-gradient(circle at 32% 26%, hsl(0 0% 100% / 0.95) 0 5%, hsl(0 0% 100% / 0) 24%),
+    radial-gradient(circle at 74% 74%, hsl(292 92% 72% / 0.9), transparent 52%),
+    radial-gradient(circle at 22% 78%, hsl(192 95% 66% / 0.85), transparent 48%),
+    radial-gradient(circle at 50% 50%, hsl(var(--w-brand-h) 88% 60%), hsl(var(--w-brand-h) 80% 28%) 78%);
+  box-shadow:
+    inset -8px -10px 22px hsl(var(--w-brand-h) 80% 18% / 0.55),
+    inset 6px 8px 16px hsl(0 0% 100% / 0.35),
+    0 18px 44px -12px hsl(var(--w-brand-h) 88% 56% / 0.6);
+  animation: orb-float 6s ease-in-out infinite;
+}
+
+.orb::before {
+  content: "";
+  position: absolute;
+  inset: 6%;
+  border-radius: inherit;
+  background: conic-gradient(from 0deg, transparent, hsl(280 95% 78% / 0.6), transparent 38%, hsl(188 95% 72% / 0.55), transparent 72%);
+  filter: blur(5px);
+  mix-blend-mode: screen;
+  animation: orb-spin 9s linear infinite;
+}
+
+.agent-glow {
+  background: radial-gradient(closest-side, hsl(calc(var(--w-brand-h) + 40) 90% 62% / 0.55), hsl(var(--w-brand-h) 90% 60% / 0.25) 60%, transparent);
+  filter: blur(24px);
+  opacity: 0.35;
+  transition: opacity 600ms var(--ease-spring, ease);
+}
+
+.agent-glow[data-active="true"] {
+  opacity: 1;
+}
+
+@keyframes orb-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orb-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
 @keyframes enter-fade {
   from { opacity: 0; }
   to { opacity: 1; }
