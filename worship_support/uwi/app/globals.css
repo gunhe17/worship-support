@@ -201,18 +201,18 @@
 
 .cover {
   background-image:
-    radial-gradient(90% 130% at 10% 0%, hsl(0 0% 100% / 0.75), transparent 55%),
-    radial-gradient(70% 100% at 100% 100%, hsl(var(--cover-b) 90% 78% / 0.9), transparent 70%),
-    linear-gradient(115deg, hsl(var(--cover-a) 90% 86%), hsl(var(--cover-b) 82% 82%));
-  box-shadow: inset 0 -12px 24px -14px hsl(var(--cover-b) 60% 40% / 0.35);
+    radial-gradient(70% 130% at 100% 0%, hsl(var(--cover-a) 85% 68% / 0.55), transparent 60%),
+    radial-gradient(60% 120% at 0% 100%, hsl(var(--cover-b) 80% 58% / 0.35), transparent 65%),
+    linear-gradient(135deg, hsl(var(--cover-a) 52% 44%), hsl(var(--cover-b) 58% 30%));
+  box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.18);
 }
 
 :root[data-theme="dark"] .cover {
   background-image:
-    radial-gradient(70% 150% at 100% 0%, hsl(var(--cover-a) 85% 62% / 0.75), transparent 62%),
-    radial-gradient(60% 130% at 0% 100%, hsl(var(--cover-b) 80% 55% / 0.35), transparent 65%),
-    linear-gradient(160deg, hsl(var(--w-brand-h) 28% 17%), hsl(var(--w-brand-h) 30% 9%));
-  box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.08);
+    radial-gradient(70% 130% at 100% 0%, hsl(var(--cover-a) 80% 60% / 0.5), transparent 60%),
+    radial-gradient(60% 120% at 0% 100%, hsl(var(--cover-b) 75% 50% / 0.3), transparent 65%),
+    linear-gradient(135deg, hsl(var(--cover-a) 48% 34%), hsl(var(--cover-b) 55% 20%));
+  box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.1);
 }
 
 .orb {
