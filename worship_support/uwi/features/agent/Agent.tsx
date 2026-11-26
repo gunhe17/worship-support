@@ -63,6 +63,11 @@ export default function Agent() {
   const preview = example !== null && !text ? starters[example] : null;
 
   useEffect(() => {
+    document.documentElement.classList.add("night-page");
+    return () => document.documentElement.classList.remove("night-page");
+  }, []);
+
+  useEffect(() => {
     if (started) end.current?.scrollIntoView({ behavior: "smooth", block: "end" });
   }, [messages, started]);
 

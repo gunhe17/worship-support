@@ -32,7 +32,7 @@ export default function WorkspaceCard({ space, highlight }: { space: Space; high
     >
       <span
         aria-hidden="true"
-        className="cover cover-sheen relative block h-20 shrink-0"
+        className="cover relative block h-20 shrink-0"
         style={cover(space.id)}
       />
       <span className="flex flex-1 flex-col justify-between gap-5 p-5">

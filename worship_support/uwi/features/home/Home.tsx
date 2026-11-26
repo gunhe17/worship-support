@@ -21,7 +21,7 @@ type HomeData = { me: Me; spaces: Space[]; invites: ReceivedInvite[]; friends: F
 export default function Home() {
   const params = useSearchParams();
   const created = params.get("created");
-  const { openCode } = useShell();
+  const { openCode, me } = useShell();
   const { data, error, loading, reload } = useLoad<HomeData>(async () => {
     const [me, workspaces, friends] = await Promise.all([api.me(), api.workspaces(), api.friends()]);
     return { me, spaces: workspaces.spaces, invites: workspaces.received_invites, friends };
@@ -50,7 +50,8 @@ export default function Home() {
           <div className="min-w-0">
             <p className="text-label font-medium text-on-accent/70">{today()}</p>
             <h1 id="home-title" className="mt-2 text-page-title tracking-tight md:text-display">
-              {data ? `${greeting()}, ${data.me.name}님` : loading ? <Skeleton className="h-9 w-64 opacity-30" /> : "Home"}
+              {greeting()}
+              {data?.me.name ?? me?.name ? <span className="enter-fade">, {data?.me.name ?? me?.name}님</span> : null}
             </h1>
             <p className="mt-2 text-body text-on-accent/80">{sunday()}</p>
             {data ? (
