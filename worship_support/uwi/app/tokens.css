@@ -2,6 +2,8 @@
   --w-brand-h: 236;
   --w-brand-s: 74%;
   --w-brand-l: 57%;
+  --w-cover-s: 62%;
+  --w-cover-l: 84%;
   --w-colors-accent: hsl(var(--w-brand-h) var(--w-brand-s) var(--w-brand-l));
   --w-colors-accentHover: hsl(var(--w-brand-h) var(--w-brand-s) calc(var(--w-brand-l) - 6%));
   --w-colors-accentPressed: hsl(var(--w-brand-h) var(--w-brand-s) calc(var(--w-brand-l) - 12%));
@@ -120,6 +122,8 @@
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
+  --w-cover-s: 34%;
+  --w-cover-l: 30%;
   --w-colors-accentHover: hsl(var(--w-brand-h) var(--w-brand-s) calc(var(--w-brand-l) + 6%));
   --w-colors-accentPressed: hsl(var(--w-brand-h) var(--w-brand-s) calc(var(--w-brand-l) - 6%));
   --w-colors-accentTint: hsl(var(--w-brand-h) 55% 17%);

@@ -16,7 +16,7 @@ function shift(id: string): number {
 export function cover(id: string): React.CSSProperties {
   const hue = `calc(var(--w-brand-h) + ${shift(id)})`;
   return {
-    backgroundImage: `radial-gradient(120% 140% at 100% 0%, hsl(calc(${hue} + 24) 90% 62% / 0.9), transparent 60%), linear-gradient(120deg, hsl(${hue} 75% 62%), hsl(calc(${hue} - 22) 85% 58%))`,
+    backgroundImage: `radial-gradient(120% 140% at 100% 0%, hsl(calc(${hue} + 24) var(--w-cover-s) calc(var(--w-cover-l) + 6%) / 0.8), transparent 60%), linear-gradient(120deg, hsl(${hue} var(--w-cover-s) var(--w-cover-l)), hsl(calc(${hue} - 22) var(--w-cover-s) calc(var(--w-cover-l) - 6%)))`,
   };
 }
 
