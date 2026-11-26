@@ -87,7 +87,7 @@ export default function Sidebar({
           )}
         >
           {me ? (
-            <Avatar name={me.name} seed={me.id} size={36} />
+            <Avatar size={36} />
           ) : (
             <span className="grid size-9 shrink-0 place-items-center rounded-full bg-canvas text-secondary">
               <Icon name="person" size={20} />

@@ -156,7 +156,7 @@ export default function Friends() {
                   {data.received.map((row) => (
                     <PersonRow
                       key={row.pair_id}
-                      avatar={<Avatar name={row.person?.name ?? ""} seed={row.user_id} />}
+                      avatar={<Avatar />}
                       name={<span className="truncate">{row.person?.name ?? ""}</span>}
                       sub={row.person?.email}
                       detail={<Spaces row={row} />}
@@ -192,7 +192,7 @@ export default function Friends() {
                         onOpen={() => select(row)}
                         selected={row.pair_id === selectedId}
                         label={`${row.person?.name ?? ""} 상세 보기`}
-                        avatar={<Avatar name={row.person?.name ?? ""} seed={row.user_id} />}
+                        avatar={<Avatar />}
                         name={<span className="truncate">{row.person?.name ?? ""}</span>}
                         sub={row.person?.email}
                         detail={<Spaces row={row} />}
@@ -212,7 +212,7 @@ export default function Friends() {
                   {data.sent.map((row) => (
                     <PersonRow
                       key={row.pair_id}
-                      avatar={<Avatar name={row.person?.name ?? ""} seed={row.user_id} />}
+                      avatar={<Avatar />}
                       name={<span className="truncate">{row.person?.name ?? ""}</span>}
                       sub={row.person?.email}
                       detail={<Spaces row={row} />}
@@ -248,7 +248,7 @@ export default function Friends() {
                       {data.blocked.map((row) => (
                         <PersonRow
                           key={row.id}
-                          avatar={<Avatar name={row.person?.name ?? ""} seed={row.user_id} />}
+                          avatar={<Avatar />}
                           name={row.person?.name ?? ""}
                           status={<Chip>차단함</Chip>}
                           actions={

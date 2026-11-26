@@ -1,27 +1,16 @@
 import { cx } from "@/lib/cx";
 
-const shifts = [-36, -18, 0, 18, 36];
-
-function shift(seed: string): number {
-  let value = 0;
-  for (const char of seed) value = (value * 31 + char.charCodeAt(0)) >>> 0;
-  return shifts[value % shifts.length];
-}
-
-export default function Avatar({ name, seed, size = 40, className }: { name: string; seed: string; size?: number; className?: string }) {
-  const hue = `calc(var(--w-brand-h) + ${shift(seed)})`;
+export default function Avatar({ size = 40, className }: { size?: number; className?: string }) {
   return (
     <span
       aria-hidden="true"
-      className={cx("grid shrink-0 place-items-center rounded-full font-semibold text-on-accent", className)}
-      style={{
-        width: size,
-        height: size,
-        fontSize: Math.round(size * 0.4),
-        backgroundImage: `linear-gradient(135deg, hsl(calc(${hue} + 20) 70% 66%), hsl(calc(${hue} - 16) 72% 52%))`,
-      }}
+      className={cx("block shrink-0 overflow-hidden rounded-full bg-line-strong text-surface", className)}
+      style={{ width: size, height: size }}
     >
-      {name.trim().slice(0, 1)}
+      <svg viewBox="0 0 24 24" width={size} height={size} fill="currentColor">
+        <circle cx="12" cy="9.5" r="4.25" />
+        <path d="M2.75 24c0-5.3 4.15-8.75 9.25-8.75S21.25 18.7 21.25 24z" />
+      </svg>
     </span>
   );
 }

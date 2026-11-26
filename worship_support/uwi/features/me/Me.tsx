@@ -97,7 +97,7 @@ export default function Me() {
             className="mb-3"
           />
           <div className="flex items-center gap-5 rounded-md border border-line bg-surface p-6 shadow-soft">
-          {data ? <Avatar name={data.name} seed={data.id} size={56} /> : <Skeleton className="size-14 rounded-full" />}
+          {data ? <Avatar size={56} /> : <Skeleton className="size-14 rounded-full" />}
           <dl className="grid min-w-0 flex-1 grid-cols-[auto_1fr] gap-x-6 gap-y-3 text-body">
             <dt className="text-secondary">이름</dt>
             <dd className="min-w-0 break-words text-ink">{loading && !data ? <Skeleton className="h-5 w-24" /> : data?.name}</dd>

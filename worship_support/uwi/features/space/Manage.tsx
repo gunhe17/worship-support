@@ -306,7 +306,7 @@ function MemberRow({ member, selected, onSelect }: { member: Member; selected: b
       selected={selected}
       rowKey={member.id}
       label={`${name}${member.role === "MANAGER" ? ", 관리자" : ""}${member.me ? ", 나" : ""} 상세 보기`}
-      avatar={<Avatar name={name} seed={member.user_id} />}
+      avatar={<Avatar />}
       name={
         <>
           <span className="truncate">{name}</span>
