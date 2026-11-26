@@ -173,6 +173,7 @@ const paths: Record<string, React.ReactNode> = {
       <path d="M4 13.5h4.5a3.5 3.5 0 0 0 7 0H20" />
     </>
   ),
+  arrowUp: <path d="M12 19V5M6 11l6-6 6 6" />,
   arrowRight: <path d="M5 12h14M13 6l6 6-6 6" />,
   alert: (
     <>

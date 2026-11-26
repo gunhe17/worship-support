@@ -67,7 +67,7 @@ export default function Sidebar({
             active={path.startsWith("/friends") || path.startsWith("/friend-link")}
             collapsed={collapsed}
           />
-          <NavItem icon="sparkle" label="AI Agent" collapsed={collapsed} disabled />
+          <NavItem href="/agent" icon="sparkle" label="AI Agent" active={path.startsWith("/agent")} collapsed={collapsed} />
         </ul>
       </nav>
 
