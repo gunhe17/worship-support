@@ -63,7 +63,7 @@ export default function Button({
   const classes = cx(
     "press inline-flex shrink-0 items-center justify-center gap-2 rounded-full text-body whitespace-nowrap transition-[color,background-color,border-color,box-shadow] duration-(--w-motion-micro)",
     variant === "inlineLink" ? "min-h-touch px-1" : cx(sizes[size], "px-5"),
-    locked ? cx(off[variant], "cursor-not-allowed") : variants[variant],
+    busy ? cx(variants[variant], "cursor-progress") : disabled ? cx(off[variant], "cursor-not-allowed") : variants[variant],
     full && "w-full",
     className,
   );
@@ -84,7 +84,14 @@ export default function Button({
       autoFocus={autoFocus}
       className={classes}
     >
-      {busy && busyLabel ? busyLabel : children}
+      {busy ? (
+        <>
+          <span aria-hidden="true" className="size-4 shrink-0 animate-spin rounded-full border-2 border-current border-r-transparent" />
+          {busyLabel ?? children}
+        </>
+      ) : (
+        children
+      )}
     </button>
   );
 }

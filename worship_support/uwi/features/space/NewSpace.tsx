@@ -104,7 +104,7 @@ function NameStep() {
         <Button variant="secondary" href="/" className="w-full md:w-auto">
           취소
         </Button>
-        <Button variant="primary" onClick={submit} busy={busy} busyLabel="잠시만요" className="w-full md:w-auto">
+        <Button variant="primary" onClick={submit} busy={busy} busyLabel="만드는 중" className="w-full md:w-auto">
           다음
         </Button>
       </div>
