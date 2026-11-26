@@ -410,6 +410,12 @@ html.night-page body {
   }
 }
 
+.progress-bar {
+  background: linear-gradient(90deg, hsl(calc(var(--w-brand-h) - 30) 95% 62%), hsl(var(--w-brand-h) 95% 64%) 55%, hsl(calc(var(--w-brand-h) + 50) 92% 68%));
+  box-shadow: 0 0 10px hsl(var(--w-brand-h) 95% 64% / 0.7), 0 0 4px hsl(calc(var(--w-brand-h) + 50) 92% 68% / 0.8);
+  border-radius: 0 9999px 9999px 0;
+}
+
 .agent-glow {
   background: radial-gradient(closest-side, hsl(calc(var(--w-brand-h) + 40) 90% 62% / 0.55), hsl(var(--w-brand-h) 90% 60% / 0.25) 60%, transparent);
   filter: blur(24px);
