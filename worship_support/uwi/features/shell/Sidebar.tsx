@@ -1,15 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useSearchParams } from "next/navigation";
-import { Suspense, useCallback, useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 
 import NavItem from "@/features/shell/NavItem";
-import WorkspaceSwitcher from "@/features/shell/WorkspaceSwitcher";
-import { api, type SpaceDetail } from "@/lib/api";
+import { api } from "@/lib/api";
 import { cx } from "@/lib/cx";
 import { on } from "@/lib/events";
-import { workspaceRoute } from "@/lib/route";
 import IconButton from "@/ui/IconButton";
 
 export default function Sidebar({
@@ -67,63 +65,7 @@ export default function Sidebar({
         </ul>
       </nav>
 
-      <Suspense fallback={null}>
-        <WorkspaceNav collapsed={collapsed} />
-      </Suspense>
 
     </div>
-  );
-}
-
-function WorkspaceNav({ collapsed }: { collapsed: boolean }) {
-  const path = usePathname() ?? "/";
-  const id = useSearchParams().get("id");
-  const inside = workspaceRoute(path) && Boolean(id);
-  const [detail, setDetail] = useState<SpaceDetail | null>(null);
-
-  const load = useCallback(() => {
-    if (!inside || !id) {
-      setDetail(null);
-      return;
-    }
-    api
-      .workspace(id)
-      .then(setDetail)
-      .catch(() => setDetail(null));
-  }, [inside, id]);
-
-  useEffect(() => {
-    setDetail((current) => (current && current.id === id ? current : null));
-    load();
-    return on("workspaces", load);
-  }, [id, load]);
-
-  if (!inside || !id || !detail || detail.id !== id) return null;
-  const manager = detail.role === "MANAGER";
-  return (
-    <nav aria-label="워크스페이스 메뉴" className="mx-3 mt-5 border-t border-line pt-4">
-      {collapsed ? null : (
-        <div className="mb-2 -mx-1">
-          <WorkspaceSwitcher id={id} />
-        </div>
-      )}
-      <ul className="flex flex-col gap-0.5">
-        <NavItem href={`/space?id=${id}`} icon="banner" label="워크스페이스" active={path === "/space"} collapsed={collapsed} />
-        <NavItem href={`/space/documents?id=${id}`} icon="doc" label="문서" active={path === "/space/documents"} collapsed={collapsed} />
-        <NavItem icon="blocks" label="블록" collapsed={collapsed} disabled />
-        <NavItem href={`/space/manage?id=${id}`} icon="members" label="구성원" count={detail.member_count} quiet active={path === "/space/manage"} collapsed={collapsed} />
-        {manager ? (
-          <NavItem
-            href={`/space/settings?id=${id}`}
-            icon="settings"
-            label="설정"
-            active={path === "/space/settings" || path === "/space/participation"}
-            collapsed={collapsed}
-          />
-        ) : (
-          <NavItem href={`/space/participation?id=${id}`} icon="userCheck" label="내 참여" active={path === "/space/participation"} collapsed={collapsed} />
-        )}
-      </ul>
-    </nav>
   );
 }
