@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 
+import { ask, done } from "@/features/friends/confirmText";
 import PersonDialog from "@/features/friends/PersonDialog";
 import { api, type Notice, type Person } from "@/lib/api";
 import { cx } from "@/lib/cx";
@@ -73,14 +74,19 @@ export default function NotificationList({
     }
   };
 
-  const friend = (notice: Notice, action: "accept" | "end") =>
-    act(notice, async () => {
-      await api.respondFriend(notice.target_id!, action);
-      onSettle(notice.id, action === "accept" ? "accepted" : "closed");
-      emit("friends");
-      toast(action === "accept" ? `${notice.actor?.name ?? ""}님과 친구가 되었어요` : "친구 요청을 삭제했어요");
-      if (action === "accept") burst();
+  const friend = (notice: Notice, kind: "accept" | "delete") => {
+    const name = notice.actor?.name ?? "";
+    setConfirm({
+      ...ask[kind](name),
+      run: async () => {
+        await api.respondFriend(notice.target_id!, kind === "accept" ? "accept" : "end");
+        onSettle(notice.id, kind === "accept" ? "accepted" : "closed");
+        emit("friends");
+        toast(done[kind](name));
+        if (kind === "accept") burst();
+      },
     });
+  };
 
   const invite = (notice: Notice, answer: "accept" | "decline") => {
     const name = invites.get(notice.target_id ?? "");
@@ -143,10 +149,10 @@ export default function NotificationList({
                 </p>
                 {notice.action_state === "pending" && notice.kind === "FRIEND_REQUEST" ? (
                   <div className="mt-3 flex flex-wrap gap-2">
-                    <Button variant="secondary" size="compact" disabled={busy === notice.id} onClick={() => friend(notice, "end")}>
+                    <Button variant="secondary" size="compact" onClick={() => friend(notice, "delete")}>
                       삭제
                     </Button>
-                    <Button variant="primary" size="compact" busy={busy === notice.id} busyLabel="수락하는 중" onClick={() => friend(notice, "accept")}>
+                    <Button variant="primary" size="compact" onClick={() => friend(notice, "accept")}>
                       수락
                     </Button>
                   </div>

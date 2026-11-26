@@ -6,7 +6,6 @@ import { useEffect, useState } from "react";
 import { cover } from "@/features/workspaces/WorkspaceCard";
 import { api, type Friends, type Person } from "@/lib/api";
 import { emit } from "@/lib/events";
-import { say } from "@/lib/messages";
 import Avatar from "@/ui/Avatar";
 import Button from "@/ui/Button";
 import Dialog from "@/ui/Dialog";
@@ -15,6 +14,7 @@ import { Chip } from "@/ui/PeopleRows";
 import Popup, { type Confirm } from "@/ui/Popup";
 import Skeleton from "@/ui/Skeleton";
 import { burst } from "@/ui/burst";
+import { ask as askText, done } from "@/features/friends/confirmText";
 import { toast } from "@/ui/Toaster";
 
 type Found =
@@ -44,7 +44,6 @@ export default function PersonDialog({ person, onClose }: { person: Person | nul
   const [shown, setShown] = useState<Person | null>(person);
   const [found, setFound] = useState<Found | null>(null);
   const [failed, setFailed] = useState(false);
-  const [busy, setBusy] = useState(false);
   const [confirm, setConfirm] = useState<Confirm | null>(null);
 
   useEffect(() => {
@@ -69,35 +68,30 @@ export default function PersonDialog({ person, onClose }: { person: Person | nul
     emit("notifications");
   };
 
-  const run = async (work: () => Promise<void>) => {
-    setBusy(true);
-    try {
-      await work();
-      changed();
-      onClose();
-    } catch (failure) {
-      toast(say(failure), "error");
-    } finally {
-      setBusy(false);
-    }
-  };
-
   const ask = (next: Confirm) => {
     onClose();
     setConfirm(next);
   };
 
   const request = () =>
-    run(async () => {
-      await api.requestFriend(shown!.id);
-      toast(`${name}님에게 친구 요청을 보냈어요`);
+    ask({
+      ...askText.send(name),
+      run: async () => {
+        await api.requestFriend(shown!.id);
+        toast(done.send(name));
+        changed();
+      },
     });
 
-  const respond = (pairId: string, action: "accept" | "end", message: string) =>
-    run(async () => {
-      await api.respondFriend(pairId, action);
-      toast(message);
-      if (action === "accept") burst();
+  const respond = (pairId: string, kind: "accept" | "delete" | "cancel") =>
+    ask({
+      ...askText[kind](name),
+      run: async () => {
+        await api.respondFriend(pairId, kind === "accept" ? "accept" : "end");
+        toast(done[kind](name));
+        if (kind === "accept") burst();
+        changed();
+      },
     });
 
   const end = (pairId: string) =>
@@ -143,15 +137,15 @@ export default function PersonDialog({ person, onClose }: { person: Person | nul
 
   const footer = !found ? undefined : found.state === "received" ? (
     <>
-      <Button variant="secondary" disabled={busy} onClick={() => respond(found.pairId, "end", "친구 요청을 삭제했어요")}>
+      <Button variant="secondary" onClick={() => respond(found.pairId, "delete")}>
         삭제
       </Button>
-      <Button variant="primary" busy={busy} busyLabel="수락하는 중" onClick={() => respond(found.pairId, "accept", `${name}님과 친구가 되었어요`)}>
+      <Button variant="primary" onClick={() => respond(found.pairId, "accept")}>
         수락
       </Button>
     </>
   ) : found.state === "sent" ? (
-    <Button variant="secondary" busy={busy} busyLabel="취소하는 중" onClick={() => respond(found.pairId, "end", "친구 요청을 취소했어요")}>
+    <Button variant="secondary" onClick={() => respond(found.pairId, "cancel")}>
       요청 취소
     </Button>
   ) : found.state === "blocked" ? (
@@ -159,7 +153,7 @@ export default function PersonDialog({ person, onClose }: { person: Person | nul
       차단 풀기
     </Button>
   ) : found.state === "none" ? (
-    <Button variant="primary" busy={busy} busyLabel="보내는 중" onClick={request}>
+    <Button variant="primary" onClick={request}>
       <Icon name="userPlus" size={18} />
       친구 요청 보내기
     </Button>

@@ -8,7 +8,6 @@ import PersonDialog from "@/features/friends/PersonDialog";
 import { api, type Friends as FriendsData, type Friendship, type Person } from "@/lib/api";
 import { cx } from "@/lib/cx";
 import { emit, on } from "@/lib/events";
-import { say } from "@/lib/messages";
 import Avatar from "@/ui/Avatar";
 import Button from "@/ui/Button";
 import Icon from "@/ui/Icon";
@@ -20,6 +19,7 @@ import SectionHead from "@/ui/SectionHead";
 import { RowSkeleton } from "@/ui/Skeleton";
 import { Empty, Failed } from "@/ui/State";
 import { burst } from "@/ui/burst";
+import { ask, done } from "@/features/friends/confirmText";
 import { toast } from "@/ui/Toaster";
 import useLoad from "@/ui/useLoad";
 
@@ -29,7 +29,6 @@ export default function Friends() {
   const [adding, setAdding] = useState(false);
   const [blockedOpen, setBlockedOpen] = useState(false);
   const [confirm, setConfirm] = useState<Confirm | null>(null);
-  const [busy, setBusy] = useState<string | null>(null);
   const [person, setPerson] = useState<Person | null>(null);
 
   useEffect(() => {
@@ -43,19 +42,17 @@ export default function Friends() {
     await reload();
   };
 
-  const respond = async (row: Friendship, action: "accept" | "end") => {
-    setBusy(row.pair_id);
-    try {
-      await api.respondFriend(row.pair_id, action);
-      toast(action === "accept" ? `${row.person?.name ?? ""}님과 친구가 되었어요` : "친구 요청을 삭제했어요");
-      if (action === "accept") burst();
-      await changed();
-    } catch (failure) {
-      toast(say(failure), "error");
-      void reload();
-    } finally {
-      setBusy(null);
-    }
+  const respond = (row: Friendship, kind: "accept" | "delete" | "cancel") => {
+    const name = row.person?.name ?? "";
+    setConfirm({
+      ...ask[kind](name),
+      run: async () => {
+        await api.respondFriend(row.pair_id, kind === "accept" ? "accept" : "end");
+        toast(done[kind](name));
+        if (kind === "accept") burst();
+        await changed();
+      },
+    });
   };
 
   const open = (userId: string, found: Person | null) => setPerson({ id: userId, name: found?.name ?? "", email: found?.email ?? null });
@@ -106,10 +103,10 @@ export default function Friends() {
                   buttons
                   actions={
                     <>
-                      <Button variant="secondary" size="compact" disabled={busy === row.pair_id} onClick={() => respond(row, "end")}>
+                      <Button variant="secondary" size="compact" onClick={() => respond(row, "delete")}>
                         삭제
                       </Button>
-                      <Button variant="primary" size="compact" busy={busy === row.pair_id} busyLabel="수락하는 중" onClick={() => respond(row, "accept")}>
+                      <Button variant="primary" size="compact" onClick={() => respond(row, "accept")}>
                         수락
                       </Button>
                     </>
@@ -160,7 +157,7 @@ export default function Friends() {
                   detail={<Spaces row={row} />}
                   status={<Chip tone="warning">수락 대기</Chip>}
                   actions={
-                    <Button variant="quiet" size="compact" disabled={busy === row.pair_id} onClick={() => respond(row, "end")}>
+                    <Button variant="quiet" size="compact" onClick={() => respond(row, "cancel")}>
                       요청 취소
                     </Button>
                   }
