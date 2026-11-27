@@ -1,0 +1,203 @@
+# 디자인 시스템 적용 계획
+
+작성 2026-11-27. 기준 문서: `docs/design/design-system.md`(무엇을 따르고 왜 다른지). 이 문서는 **어떤 순서로, 어디까지, 무엇을 확인하고 끝내는지**를 정한다. 작업은 이 문서의 체크 목록만 따라 진행하고, 단계가 끝날 때마다 체크를 표시해 커밋한다.
+
+## 0. 최종 결과와 완료 정의
+
+최종 결과: `uwi`의 모든 화면이 Primer를 바탕으로 한 하나의 토큰·부품 체계로 그려지고, 그 체계에서 벗어난 값은 모두 이유가 적힌 예외 목록에만 있다.
+
+완료는 아래 여덟 개가 **모두** 참일 때다. 하나라도 거짓이면 완료가 아니다.
+
+1. 디자인 점검 스크립트(`uwi/check/design_guard.py`, 2단계에서 만든다)의 위반이 0이다.
+2. 대비 점검: 모든 글자 색과 바탕 짝이 라이트·다크 모두 4.5:1 이상, 테두리·아이콘·포커스 링은 3:1 이상이다.
+3. 결정 셋(밀도·모서리·색 범위)이 정해졌고, 고르지 않은 쪽 토큰은 지웠다.
+4. 부품 24개가 전부 4단계 체크를 통과했다.
+5. 화면 18개가 전부 라이트·다크 × 데스크톱(1440)·휴대폰(390) 캡처로 점검됐다(72장).
+6. 기존 동작 점검이 그대로 통과한다: 수정 직후 옛 데이터 점검 6개, 로그인 두 경로, 지연 250ms 화면 이동 측정.
+7. `next build` 경고 없이 성공, 타입 검사 통과.
+8. `design-system.md`가 실제 값과 일치하고, UI 일관성 규칙이 Primer 사용 지침과 대조돼 있다.
+
+## 1. 범위
+
+### 하는 것
+
+- `app/tokens.css`, `app/globals.css`(토큰 연결과 직접 만든 클래스 28개)
+- `ui/` 부품 24개
+- `features/` 화면 파일 40개 중 모양을 직접 짠 곳
+- 화면 18개: `/` `/agent` `/friend-link` `/friends` `/invitations` `/join` `/login` `/me` `/new-space` `/notifications` `/settings` `/space` `/space/documents` `/space/manage` `/space/participation` `/space/settings` `/workspaces`, 개발용 `/design-check`(부품 모음으로 다시 씀)
+
+### 하지 않는 것
+
+- 새 기능, 화면 구성·흐름 변경, 문구 변경(사용 지침 대조에서 필요한 경우만 예외. 바꾸기 전에 성진 확인)
+- 백엔드, DB
+- 찬양·콘티 영역(성민), AI Agent 기능
+- Next·React·Tailwind 업그레이드, 새 라이브러리(`@primer/react`, `@primer/primitives` 설치 포함)
+- 화면 폭 기준점 변경(design-system.md 4.2에 이유)
+
+범위 밖의 문제를 발견하면 고치지 않고 7절 "나중 목록"에 적기만 한다.
+
+## 2. 흔들리지 않기 위한 규칙
+
+1. 순서를 지킨다. 단계의 완료 기준을 채우기 전에는 다음 단계로 가지 않는다. 예외는 3단계(결정 대기) 하나뿐이고, 기다리는 동안 4단계를 진행한다.
+2. 생략하지 않는다. 체크 항목은 "완료"이거나 "제외: 이유 + 성진 승인 날짜" 둘 중 하나로만 닫는다. 말없이 건너뛴 항목이 있으면 그 단계는 끝난 것이 아니다.
+3. 새 값을 만들지 않는다. 필요한 값이 토큰에 없으면 design-system.md에 근거를 먼저 적고 토큰에 더한 뒤 쓴다.
+4. 성진이 정할 것은 결정 셋뿐이다. 그 밖에 판단이 필요하면 design-system.md의 근거 넷(한글·사용 맥락·레퍼런스·세 기준)으로 정하고, 근거로도 안 되면 "질문:"으로 묻는다. 답을 기다리는 동안 다른 항목을 진행한다.
+5. 매 단계가 끝나면: 체크 표시 → 점검 스크립트 실행 → 커밋 → 3030 운영 서버 재배포 → 이 문서 6절 진행 기록에 한 줄.
+6. 새 세션이나 문맥 압축 뒤에는 이 문서를 먼저 읽고, 6절 마지막 줄의 다음 할 일부터 이어 간다.
+
+## 3. 단계
+
+### 1단계. 기준선 캡처
+
+- 할 일: 지금 화면 18개를 라이트·다크 × 1440·390으로 캡처한다(72장). 기존 동작 점검 셋의 결과를 저장한다.
+- 산출물: `~/Downloads/Worship_DesignSystem/before/`(캡처), `before/checks.txt`
+- 완료 기준: 캡처 72장이 있고, 동작 점검 셋이 모두 통과한 기록이 있다.
+
+### 2단계. Primer 원문 보강
+
+- 할 일:
+  - 사용 지침 원문(primer.style)을 읽고 우리 규칙과 대조한다: 로딩, 빈 화면, 저장, 확인 창, 폼(라벨·설명·오류), 내비게이션, 알림·피드백 메시지, 버튼 사용법.
+  - 부품 규격 원문을 읽는다: Button, IconButton, TextInput·FormControl, Dialog·ConfirmationDialog, UnderlineNav, ActionList, ActionMenu·Overlay, Banner, Label, CounterLabel, Blankslate, SkeletonBox, Avatar.
+  - 지금 UI 일관성 규칙(확인 창, 처리 중 표시, 정보와 상태 구분, 이동 화살표, 요청 버튼 순서, 추가 아이콘 등) 항목마다 "Primer와 같음 / 다름(근거)"을 적는다.
+- 산출물: design-system.md 7절 "사용 지침 대조", 8절 "부품 규격"
+- 완료 기준: 위 지침 8개, 부품 13개, 우리 규칙 전부에 판정이 적혀 있다. 원문 주소를 함께 적는다.
+
+### 3단계. 토큰 교체와 점검 장치
+
+- 할 일:
+  - `tokens.css`를 Primer 구조로 다시 쓴다. 이름은 Primer 역할 이름을 따른다(fgColor·bgColor·borderColor × default·muted·emphasis, 의미 색, text 단계, control 크기, borderRadius, motion).
+  - 결정 셋은 A·B 두 벌을 모두 토큰으로 만든다. `<html data-density data-shape data-tint>`로 바꿔 끼운다. 기본값은 지금 모양(B)으로 둔다.
+  - `globals.css`의 Tailwind 연결 이름을 새 역할 이름으로 바꾸고, 화면의 클래스 이름을 스크립트로 한 번에 옮긴다. 옛 이름이 하나도 남지 않게 한다.
+  - `globals.css`의 직접 쓴 색 81곳을 토큰으로 바꾼다. 고유 표현 자리(커버, 밤 분위기, 오브, 홈 머리)의 색은 "고유 표현 토큰"으로 모은다.
+  - 점검 스크립트 `uwi/check/design_guard.py`를 만든다. 검사:
+    - `features/` `ui/`에 색 값(hex, rgb, hsl) 직접 사용 0
+    - 대괄호 직접 값(`-[...]`)은 예외 목록에 있는 것만
+    - 글자 크기·모서리·그림자 클래스는 토큰 이름만
+    - 토큰 짝의 대비(완료 정의 2번)를 라이트·다크 모두 계산
+    - 예외 목록은 스크립트 안에 파일·값·이유로 적는다
+- 산출물: 새 `tokens.css`, 점검 스크립트, A·B 전환 장치
+- 완료 기준: 점검 스크립트의 색·이름 위반 0(대괄호 값 위반은 5단계에서 0으로 만든다), 빌드 통과, 기준선과 비교해 B 설정 화면이 의도한 차이(글자 단계, 선 색, 그림자, 의미 색) 말고는 그대로다.
+
+### 4단계. 결정 셋 고르기 (성진)
+
+- 할 일: 홈, 워크스페이스 목록, 구성원, 알림 네 화면을 결정마다 A·B, 라이트·다크로 캡처해 한 장의 비교 페이지로 만든다. 세 기준과 레퍼런스 키워드("깔끔", "agentic")로 비교하는 질문을 붙인다.
+- 회의: 11/28(토) 회의에서 팀과 같이 본다.
+- 산출물: 비교 페이지, design-system.md 5절에 결정과 날짜
+- 완료 기준: 셋 모두 결정이 적혔고, 고르지 않은 쪽 토큰과 전환 장치를 지웠다.
+
+### 5단계. 부품 맞추기
+
+부품마다 같은 체크를 한다: (가) 크기·간격이 토큰만 씀, (나) 종류가 Primer 규격과 같거나 차이에 근거, (다) 상태 다섯(평소·올림·누름·포커스·비활성)과 해당되면 처리 중·오류, (라) 라이트·다크, (마) 터치 영역 44px.
+
+`/design-check`를 부품 모음 화면으로 다시 써서, 모든 부품의 모든 종류·상태를 한 화면에 늘어놓고 캡처로 점검한다.
+
+- [ ] Button
+- [ ] IconButton
+- [ ] TextInput
+- [ ] Check
+- [ ] Dialog
+- [ ] Popup
+- [ ] Popover
+- [ ] Tabs
+- [ ] ListRow
+- [ ] PeopleRows
+- [ ] SectionHead
+- [ ] PageHeader
+- [ ] Page
+- [ ] Panel
+- [ ] Surface
+- [ ] Notice
+- [ ] State
+- [ ] Skeleton
+- [ ] Avatar
+- [ ] AdminBadge
+- [ ] Crown
+- [ ] Icon
+- [ ] Toaster
+- [ ] LeaveGuard(모양 없음, 확인 창 연결만 점검)
+
+- 회의: 12/1(화)에 부품 모음 화면을 보여 준다.
+- 완료 기준: 24개 모두 체크, 부품 모음 캡처(라이트·다크), 점검 스크립트 통과.
+
+### 6단계. 화면 맞추기
+
+화면 파일에서 모양을 직접 짠 곳을 부품으로 바꾸고, 대괄호 직접 값은 토큰으로 바꾸거나 이유를 적어 예외 목록에 넣는다. 많은 순서로:
+
+- [ ] features/agent/Agent.tsx (모양 13, 직접 값 5)
+- [ ] features/workspaces/WorkspaceCard.tsx (7, 2)
+- [ ] features/auth/Login.tsx (5, 7)
+- [ ] features/home/Home.tsx (5, 5)
+- [ ] features/space/Space.tsx (5)
+- [ ] features/space/Settings.tsx (4)
+- [ ] features/space/Manage.tsx (4, 2)
+- [ ] features/notifications/NotificationList.tsx (4)
+- [ ] features/space/WorkspaceTabs.tsx (3)
+- [ ] features/space/NewSpace.tsx (3)
+- [ ] features/shell/NavItem.tsx (3)
+- [ ] features/join/JoinLink.tsx (3)
+- [ ] features/friends/FriendLink.tsx (3)
+- [ ] features/shell/Shell.tsx (2, 3)
+- [ ] features/shell/WorkspaceSwitcher.tsx (직접 값 2)
+- [ ] 그 밖에 모양 1~2곳인 파일 11개: Workspaces, WorkspaceTile, InvitePanel, NotificationPanel, Bell, settings/Settings, DevTools, PersonDialog, Friends, Unavailable, Participation
+- [ ] 나머지 화면 파일 전부를 점검 스크립트로 확인(위반 0)
+
+화면 18개 체크(라이트·다크 × 1440·390, 기준선과 나란히 비교):
+
+- [ ] /login
+- [ ] /
+- [ ] /workspaces
+- [ ] /new-space
+- [ ] /join
+- [ ] /invitations
+- [ ] /space
+- [ ] /space/documents
+- [ ] /space/manage
+- [ ] /space/settings
+- [ ] /space/participation
+- [ ] /friends
+- [ ] /friend-link
+- [ ] /notifications
+- [ ] /settings
+- [ ] /me(설정으로 넘어가는지)
+- [ ] /agent
+- [ ] /design-check
+
+- 완료 기준: 점검 스크립트 위반 0(대괄호 값 포함), 72장 캡처 점검 완료, 동작 점검 셋 통과.
+
+### 7단계. 사용 지침 적용
+
+- 할 일: 2단계 대조에서 "다름(근거 없음)"으로 나온 항목을 Primer 지침대로 고친다. 근거가 있는 차이는 그대로 두고 design-system.md에 남긴다.
+- 완료 기준: design-system.md 7절의 모든 항목이 "같음" 또는 "다름(근거)"이다. 문구가 바뀌는 항목은 성진 확인을 받았다.
+
+### 8단계. 최종 점검과 정리
+
+- 할 일: 0절 완료 정의 여덟 개를 하나씩 실행해 결과를 남긴다. 키보드만으로 주요 흐름(로그인, 워크스페이스 만들기, 초대, 친구 수락, 알림 열기)을 지나며 포커스가 보이는지 본다. design-system.md를 실제 값과 맞추고, UI 일관성 규칙 기억을 갱신한다.
+- 회의: 12/5(토)에 결과를 보여 준다.
+- 산출물: `~/Downloads/Worship_DesignSystem/after/`(캡처 72장), 최종 점검 기록(6절)
+- 완료 기준: 0절 여덟 개 모두 참.
+
+## 4. 일정 (예상)
+
+- 11/27(금): 1·2단계
+- 11/28(토): 3단계, 회의에서 4단계 결정
+- 11/29~12/1: 5단계, 12/1(화) 회의에서 부품 모음 시연
+- 12/2~12/4: 6·7단계
+- 12/5(토): 8단계, 회의에서 결과 시연
+
+결정이 늦어지거나 원문 대조에서 예상보다 큰 차이가 나오면 일정을 늦추고 그 사실을 6절에 적는다. 일정을 맞추려고 체크 항목을 줄이지 않는다.
+
+## 5. 위험과 대응
+
+- 클래스 이름을 한 번에 옮기다 화면이 깨짐: 스크립트로 옮기고, 옮긴 뒤 옛 이름 0건과 기준선 캡처 비교로 확인한다. 단계마다 커밋해 되돌릴 수 있게 한다.
+- Primer를 따르다 "GitHub처럼" 보임: 고유 표현 자리 다섯과 결정 셋에서 개성을 지킨다. 4단계 비교로 확인한다.
+- 다크 모드 대비 부족: 점검 스크립트가 라이트·다크 모두 계산한다.
+- 성능 회귀: 단계마다 지연 250ms 화면 이동 측정을 다시 돈다.
+- 팀원의 프런트 규칙(`.claude/rules/uwi/frontend-rule.md`)과 충돌: 그 문서는 고치지 않고, 충돌 항목만 나중 목록에 적어 팀에 알린다.
+
+## 6. 진행 기록
+
+- 11/27 계획 작성. 다음 할 일: 1단계 기준선 캡처.
+
+## 7. 나중 목록 (범위 밖에서 발견한 것)
+
+- (아직 없음)
