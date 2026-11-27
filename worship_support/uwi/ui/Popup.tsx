@@ -52,7 +52,7 @@ export default function Popup({ confirm, onClose }: { confirm: Confirm | null; o
       alert
       footer={
         <>
-          <Button variant="secondary" onClick={onClose} disabled={busy} className="w-full md:w-auto" autoFocus={content?.danger}>
+          <Button variant="default" onClick={onClose} disabled={busy} className="w-full md:w-auto" autoFocus={content?.danger}>
             {content?.cancel ?? "취소"}
           </Button>
           <Button

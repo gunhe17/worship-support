@@ -20,8 +20,9 @@ import { RowSkeleton } from "@/ui/Skeleton";
 import { Empty, Failed } from "@/ui/State";
 import { burst } from "@/ui/burst";
 import { ask, done } from "@/features/friends/confirmText";
-import { toast } from "@/ui/Toaster";
 import useLoad from "@/ui/useLoad";
+import { CounterLabel } from "@/ui/Label";
+import { announce } from "@/ui/Announcer";
 
 export default function Friends() {
   const params = useSearchParams();
@@ -48,7 +49,7 @@ export default function Friends() {
       ...ask[kind](name),
       run: async () => {
         await api.respondFriend(row.pair_id, kind === "accept" ? "accept" : "end");
-        toast(done[kind](name));
+        announce(done[kind](name));
         if (kind === "accept") burst();
         await changed();
       },
@@ -65,7 +66,7 @@ export default function Friends() {
       busyAction: "푸는 중",
       run: async () => {
         await api.block(row.user_id, "unblock");
-        toast("차단을 풀었어요");
+        announce("차단을 풀었어요");
         await changed();
       },
     });
@@ -102,10 +103,10 @@ export default function Friends() {
                   buttons
                   actions={
                     <>
-                      <Button variant="secondary" size="compact" onClick={() => respond(row, "delete")}>
+                      <Button variant="default" size="small" onClick={() => respond(row, "delete")}>
                         삭제
                       </Button>
-                      <Button variant="primary" size="compact" onClick={() => respond(row, "accept")}>
+                      <Button variant="primary" size="small" onClick={() => respond(row, "accept")}>
                         수락
                       </Button>
                     </>
@@ -154,7 +155,7 @@ export default function Friends() {
                   sub={row.person?.email}
                   detail={<Spaces row={row} />}
                   actions={
-                    <Button variant="quiet" size="compact" onClick={() => respond(row, "cancel")}>
+                    <Button variant="invisible" size="small" onClick={() => respond(row, "cancel")}>
                       요청 취소
                     </Button>
                   }
@@ -171,7 +172,7 @@ export default function Friends() {
               aria-expanded={blockedOpen}
               aria-controls="blocked-list"
               onClick={() => setBlockedOpen((value) => !value)}
-              className="press flex min-h-touch w-full items-center justify-between gap-4 rounded-sm text-left hover:bg-accent-muted"
+              className="press flex min-h-touch w-full items-center justify-between gap-4 rounded-sm text-left hover:bg-transparent-hover"
             >
               <span id="blocked-people" className="text-title-small text-fg">
                 차단한 사람 <span className="ml-2 text-body-strong font-semibold text-fg-muted">{data.blocked.length}</span>
@@ -189,7 +190,7 @@ export default function Friends() {
                       avatar={<Avatar />}
                       name={row.person?.name ?? ""}
                       actions={
-                        <Button variant="quiet" size="compact" onClick={() => unblock(row)}>
+                        <Button variant="invisible" size="small" onClick={() => unblock(row)}>
                           차단 풀기
                         </Button>
                       }
@@ -215,7 +216,7 @@ function Spaces({ row }: { row: Friendship }) {
   return (
     <span className="flex min-w-0 items-center gap-2">
       <span className="truncate">{spaces[0].name}</span>
-      {spaces.length > 1 ? <span className="shrink-0 rounded-full bg-neutral-muted px-2 text-body-strong font-semibold text-fg-muted tabular-nums">+{spaces.length - 1}</span> : null}
+      {spaces.length > 1 ? <CounterLabel>+{spaces.length - 1}</CounterLabel> : null}
     </span>
   );
 }

@@ -10,8 +10,6 @@ if any(arg not in {"--strict"} for arg in sys.argv[1:]):
     sys.exit("usage: python check/design_guard.py [--strict]")
 
 COLOR_EXCEPTIONS = {
-    ("features/auth/Login.tsx", "#FEE500"): "카카오 로그인 버튼 규정 색",
-    ("features/auth/Login.tsx", "#000000"): "카카오 로그인 버튼 규정 글자색",
     ("features/auth/Login.tsx", "#4285F4"): "Google 로고 규정 색",
     ("features/auth/Login.tsx", "#34A853"): "Google 로고 규정 색",
     ("features/auth/Login.tsx", "#FBBC05"): "Google 로고 규정 색",
@@ -23,12 +21,13 @@ ARBITRARY_EXCEPTIONS: dict[tuple[str, str], str] = {}
 
 OLD_NAMES = re.compile(r"--w-|(?<![\w-])(?:[a-z-]+:)*(?:text|bg|border|ring|divide)-(?:ink|secondary|surface|selected|selected-border|sidebar|page|accent-text|accent-tint|on-accent|line-strong|success-tint|danger-tint|warning|warning-tint|overlay|banner-ink)(?![\w-])|(?<![\w-])(?:text-(?:label|section|page-title|panel-title|number)|shadow-(?:soft|overlay)|font-bold)(?![\w-])")
 RAW_COLOR = re.compile(r"#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?|oklch|oklab|lab|lch)\(")
+RAW_SIZE = re.compile(r"(?<![\w.])\d+(?:\.\d+)?(?:px|rem|em)\b")
 ARBITRARY = re.compile(r"(?<![\w-])(?:[a-z0-9\-\[\]&>:*]+:)*[a-z][a-z0-9-]*-\[[^\]\s]+\]")
 TEXT_SIZE = re.compile(r"(?<![\w-])(?:[a-z-]+:)*text-(xs|sm|base|lg|xl|[2-9]xl)(?![\w-])")
 ROUNDED = re.compile(r"(?<![\w-])(?:[a-z-]+:)*rounded(?:-[trblse]{1,2})?-([a-z0-9]+)(?![\w-])")
 SHADOW = re.compile(r"(?<![\w-])(?:[a-z-]+:)*shadow-([a-z0-9-]+)(?![\w/-])")
-ROUNDED_OK = {"xs", "sm", "md", "lg", "xl", "control", "full", "none", "inherit"}
-SHADOW_OK = {"resting", "floating", "floating-small", "floating-large", "none"}
+ROUNDED_OK = {"xs", "sm", "md", "lg", "xl", "control", "small", "full", "none", "inherit"}
+SHADOW_OK = {"resting", "floating", "floating-small", "floating-large", "button", "none"}
 
 problems: list[str] = []
 warnings: list[str] = []
@@ -64,8 +63,12 @@ for path, name in sources():
                 problems.append(f"{where} shadow outside tokens {match.group(0)}")
         for match in ARBITRARY.finditer(line):
             value = match.group(0)
-            if (name, value) not in ARBITRARY_EXCEPTIONS:
-                (problems if STRICT else warnings).append(f"{where} arbitrary value {value}")
+            if (name, value) in ARBITRARY_EXCEPTIONS:
+                continue
+            if RAW_SIZE.search(value) or re.search(r"(?<![\w-])text-\[", value):
+                problems.append(f"{where} new value outside tokens {value}")
+            elif STRICT:
+                warnings.append(f"{where} computed value {value}")
 
 TEXT_PAIRS = [
     ("--fgColor-default", "--bgColor-default"), ("--fgColor-default", "--bgColor-muted"), ("--fgColor-default", "--bgColor-neutral-muted"),
@@ -74,11 +77,15 @@ TEXT_PAIRS = [
     ("--fgColor-success", "--bgColor-default"), ("--fgColor-success", "--bgColor-success-muted"),
     ("--fgColor-danger", "--bgColor-default"), ("--fgColor-danger", "--bgColor-danger-muted"),
     ("--fgColor-attention", "--bgColor-default"), ("--fgColor-attention", "--bgColor-attention-muted"),
+    ("--fgColor-default", "--control-bgColor-rest"), ("--fgColor-default", "--control-bgColor-hover"), ("--button-danger-fgColor-rest", "--control-bgColor-rest"), ("--button-danger-fgColor-rest", "--control-bgColor-hover"),
+    ("--fgColor-onEmphasis", "--button-danger-bgColor-hover"), ("--fgColor-default", "--bgColor-success-muted"), ("--fgColor-default", "--bgColor-danger-muted"),
+    ("--fgColor-muted", "--bgColor-accent-muted"), ("--fgColor-muted", "--bgColor-success-muted"),
     ("--fgColor-onEmphasis", "--bgColor-accent-emphasis"), ("--fgColor-onEmphasis", "--button-primary-bgColor-hover"), ("--fgColor-onEmphasis", "--bgColor-danger-emphasis"),
     ("--brand-banner-fg", "--brand-banner"),
 ]
 UI_PAIRS = [
-    ("--borderColor-emphasis", "--bgColor-default", 3.0), ("--focus-outlineColor", "--bgColor-default", 3.0), ("--focus-outlineColor", "--bgColor-muted", 3.0),
+    ("--borderColor-emphasis", "--bgColor-default", 3.0), ("--borderColor-accent-emphasis", "--bgColor-default", 3.0),
+    ("--borderColor-success-emphasis", "--bgColor-default", 3.0), ("--borderColor-attention-emphasis", "--bgColor-default", 3.0), ("--focus-outlineColor", "--bgColor-default", 3.0), ("--focus-outlineColor", "--bgColor-muted", 3.0),
 ]
 LINE_MIN = {"light": 1.4, "dark": 1.85}
 SCOPE_PAIRS = [("--color-fg", "--color-canvas"), ("--color-fg-muted", "--color-canvas"), ("--color-fg-accent", "--color-canvas")]

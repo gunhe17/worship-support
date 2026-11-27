@@ -20,7 +20,7 @@ export default function PageHeader({
       {back ? (
         <Link
           href={back.href}
-          className="press -ml-2 mb-3 inline-flex min-h-touch items-center gap-1 rounded-control px-2 text-body-strong font-semibold text-fg-muted hover:bg-accent-muted hover:text-fg"
+          className="press -ml-2 mb-3 inline-flex min-h-touch items-center gap-1 rounded-control px-2 text-body-strong font-semibold text-fg-muted hover:bg-transparent-hover hover:text-fg"
         >
           <Icon name="chevronLeft" size={20} />
           {back.label}

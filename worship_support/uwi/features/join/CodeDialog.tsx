@@ -10,7 +10,7 @@ import Button from "@/ui/Button";
 import Dialog from "@/ui/Dialog";
 import TextInput from "@/ui/TextInput";
 import { burst } from "@/ui/burst";
-import { toast } from "@/ui/Toaster";
+import { announce } from "@/ui/Announcer";
 
 export default function CodeDialog({ open, onClose, initial }: { open: boolean; onClose: () => void; initial?: string | null }) {
   const router = useRouter();
@@ -31,7 +31,7 @@ export default function CodeDialog({ open, onClose, initial }: { open: boolean; 
     emit("notifications");
     onClose();
     router.push(`/space?id=${workspaceId}`);
-    toast(text);
+    announce(text);
   };
 
   const check = async () => {
@@ -76,7 +76,7 @@ export default function CodeDialog({ open, onClose, initial }: { open: boolean; 
         description={`관리자 ${preview.manager?.name ?? ""}님 · 구성원 ${preview.member_count}명`}
         footer={
           <>
-            <Button variant="secondary" onClick={() => setPreview(null)} disabled={busy} className="w-full md:w-auto">
+            <Button variant="default" onClick={() => setPreview(null)} disabled={busy} className="w-full md:w-auto">
               코드 다시 입력
             </Button>
             <Button variant="primary" onClick={join} busy={busy} busyLabel="참여하는 중" className="w-full md:w-auto" autoFocus>
@@ -104,7 +104,7 @@ export default function CodeDialog({ open, onClose, initial }: { open: boolean; 
       description="초대 메일에 있는 6자리 숫자를 입력해 주세요"
       footer={
         <>
-          <Button variant="secondary" onClick={onClose} disabled={busy} className="w-full md:w-auto">
+          <Button variant="default" onClick={onClose} disabled={busy} className="w-full md:w-auto">
             취소
           </Button>
           <Button variant="primary" onClick={check} busy={busy} busyLabel="확인하는 중" className="w-full md:w-auto">

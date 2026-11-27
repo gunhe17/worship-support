@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
@@ -8,6 +7,7 @@ import NotificationList from "@/features/notifications/NotificationList";
 import { api, type Notice, type Notices } from "@/lib/api";
 import { cx } from "@/lib/cx";
 import { on } from "@/lib/events";
+import Button from "@/ui/Button";
 import Panel from "@/ui/Panel";
 import { RowSkeleton } from "@/ui/Skeleton";
 import { Failed } from "@/ui/State";
@@ -66,9 +66,9 @@ function Sheet({ onClose, leaving }: { onClose: () => void; leaving: boolean }) 
         subtitle={
           <span className="flex items-center gap-3">
             {data ? <span>안 읽은 알림 {data.unread}개 · 시간순</span> : null}
-            <Link href="/notifications" className="press inline-flex min-h-touch items-center rounded-full px-1 font-semibold text-fg-accent underline underline-offset-4 hover:text-fg-accent">
+            <Button variant="link" href="/notifications">
               전체 보기
-            </Link>
+            </Button>
           </span>
         }
         onClose={close}

@@ -35,10 +35,10 @@ export default function Space() {
 
 function Welcome({ id, name, onClose }: { id: string; name: string; onClose: () => void }) {
   return (
-    <section aria-labelledby="welcome-title" className="celebrate relative mb-6 overflow-hidden rounded-lg border border-line-accent bg-wash p-6 shadow-resting md:p-7">
+    <section aria-labelledby="welcome-title" className="celebrate relative mb-6 overflow-hidden rounded-lg border border-line-accent bg-wash p-6 md:p-7">
       <div aria-hidden="true" className="absolute -top-10 -right-10 size-48 rounded-full bg-vivid opacity-30 [mask-image:radial-gradient(closest-side,black,transparent)]" />
       <div className="relative flex items-start gap-4">
-        <span className="grid size-11 shrink-0 place-items-center rounded-full bg-vivid text-on-emphasis shadow-resting">
+        <span className="grid size-11 shrink-0 place-items-center rounded-full bg-vivid text-on-emphasis">
           <Icon name="sparkle" size={22} />
         </span>
         <div className="min-w-0 flex-1">
@@ -48,11 +48,11 @@ function Welcome({ id, name, onClose }: { id: string; name: string; onClose: () 
           </h2>
           <p className="mt-1 text-body text-fg-muted">내가 관리자예요. 함께할 사람을 초대하고 첫 문서를 만들어 보세요</p>
           <div className="mt-4 flex flex-wrap gap-2">
-            <Button variant="primary" size="compact" href={`/space/manage?id=${id}&invite=1`}>
+            <Button variant="primary" size="small" href={`/space/manage?id=${id}&invite=1`}>
               <Icon name="userPlus" size={18} />
               초대하기
             </Button>
-            <Button variant="secondary" size="compact" onClick={onClose}>
+            <Button variant="default" size="small" onClick={onClose}>
               확인
             </Button>
           </div>
@@ -97,7 +97,7 @@ function WorkspaceHome({ id }: { id: string }) {
           }}
         />
       ) : null}
-      <section aria-labelledby="workspace-name" className="relative flex h-banner-mobile items-end overflow-hidden rounded-lg border border-line bg-wash px-6 pb-6 shadow-resting md:h-banner md:px-8">
+      <section aria-labelledby="workspace-name" className="relative flex h-banner-mobile items-end overflow-hidden rounded-lg border border-line bg-wash px-6 pb-6 md:h-banner md:px-8">
         <div aria-hidden="true" className="absolute inset-y-0 right-0 w-1/2 bg-vivid opacity-80 [mask-image:linear-gradient(to_left,black,transparent)]" />
         <div className="relative min-w-0">
           {space ? (
@@ -117,7 +117,7 @@ function WorkspaceHome({ id }: { id: string }) {
         <Skeleton className="mt-3 h-4 w-48" />
       )}
 
-      <nav aria-label="바로가기" className="mt-8 grid grid-cols-1 overflow-hidden rounded-lg border border-line bg-canvas shadow-resting md:grid-cols-3 md:divide-x md:divide-line">
+      <nav aria-label="바로가기" className="mt-8 grid grid-cols-1 overflow-hidden rounded-lg border border-line bg-canvas md:grid-cols-3 md:divide-x md:divide-line">
         <Shortcut href={`/space/documents?id=${id}`} icon="doc" label="문서" value={data ? `${docs.length}개` : null} />
         <Shortcut href={`/space/manage?id=${id}`} icon="members" label="구성원" value={space ? `${space.member_count}명` : null} />
         <Shortcut icon="blocks" label="블록" value={null} disabled />
@@ -129,11 +129,11 @@ function WorkspaceHome({ id }: { id: string }) {
           title="최근 수정된 문서"
           trailing={
             <div className="flex items-center gap-2">
-              <Button variant="quiet" size="compact" onClick={() => setCreating(true)} disabled={!space}>
+              <Button variant="invisible" size="small" onClick={() => setCreating(true)} disabled={!space}>
                 <Icon name="plus" size={20} />새 문서
               </Button>
               {docs.length > 0 ? (
-                <Button variant="inlineLink" href={`/space/documents?id=${id}`}>
+                <Button variant="link" href={`/space/documents?id=${id}`}>
                   전체 보기
                 </Button>
               ) : null}
@@ -185,7 +185,7 @@ function Shortcut({ href, icon, label, value, disabled }: { href?: string; icon:
     );
   }
   return (
-    <Link href={href} className={`press group ${classes} transition-colors duration-(--motion-duration-micro) hover:bg-accent-muted`}>
+    <Link href={href} className={`press group ${classes} transition-colors duration-(--motion-duration-micro) hover:bg-transparent-hover`}>
       {body}
     </Link>
   );

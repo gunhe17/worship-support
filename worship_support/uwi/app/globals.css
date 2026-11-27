@@ -42,6 +42,27 @@
   --color-line-accent: var(--borderColor-accent-emphasis);
   --color-focus: var(--focus-outlineColor);
   --color-backdrop: var(--overlay-backdrop-bgColor);
+  --color-control: var(--control-bgColor-rest);
+  --color-control-hover: var(--control-bgColor-hover);
+  --color-control-active: var(--control-bgColor-active);
+  --color-transparent-hover: var(--control-transparent-bgColor-hover);
+  --color-transparent-active: var(--control-transparent-bgColor-active);
+  --color-disabled: var(--bgColor-disabled);
+  --color-fg-disabled: var(--fgColor-disabled);
+  --color-line-disabled: var(--borderColor-disabled);
+  --color-line-translucent: var(--borderColor-translucent);
+  --color-line-success: var(--borderColor-success-emphasis);
+  --color-line-attention: var(--borderColor-attention-emphasis);
+  --color-line-danger: var(--borderColor-danger-emphasis);
+  --color-danger-hover: var(--button-danger-bgColor-hover);
+  --color-danger-button: var(--button-danger-fgColor-rest);
+  --color-line-accent-muted: var(--borderColor-accent-muted);
+  --color-line-success-muted: var(--borderColor-success-muted);
+  --color-line-danger-muted: var(--borderColor-danger-muted);
+  --color-line-attention-muted: var(--borderColor-attention-muted);
+  --color-danger-active: var(--button-danger-bgColor-active);
+  --color-kakao: var(--kakao-bgColor);
+  --color-kakao-fg: var(--kakao-fgColor);
   --color-banner: var(--brand-banner);
   --color-banner-deep: var(--brand-banner-deep);
   --color-banner-fg: var(--brand-banner-fg);
@@ -87,9 +108,11 @@
   --radius-lg: var(--shape-lg);
   --radius-xl: var(--shape-xl);
   --radius-control: var(--shape-control);
+  --radius-small: var(--borderRadius-small);
 
   --shadow-*: initial;
   --shadow-resting: var(--shadow-resting-small);
+  --shadow-button: var(--button-default-shadow-resting);
   --shadow-floating-small: var(--shadow-floating-small);
   --shadow-floating: var(--shadow-floating-medium);
   --shadow-floating-large: var(--shadow-floating-large);
@@ -97,6 +120,7 @@
   --drop-shadow-*: initial;
   --text-shadow-*: initial;
   --blur-*: initial;
+  --blur-glass: var(--brand-glass-blur);
   --animate-*: initial;
 
   --spacing: var(--base-size-4);
@@ -166,6 +190,22 @@
 .sidebar-scope {
   color: var(--color-fg);
   background: var(--brand-night);
+}
+
+@media (pointer: coarse) {
+  .touch-target {
+    position: relative;
+  }
+
+  .touch-target::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, var(--control-minTarget-coarse));
+    height: max(100%, var(--control-minTarget-coarse));
+    transform: translate(-50%, -50%);
+  }
 }
 
 @layer components {
@@ -474,5 +514,9 @@ html.night-page body {
     animation-duration: 0ms !important;
     animation-delay: 0ms !important;
     transition-duration: 0ms !important;
+  }
+
+  .skeleton {
+    animation: enter-fade 1ms linear var(--loading-delay) both, skeleton-wave 2.8s ease-in-out var(--loading-delay) infinite !important;
   }
 }

@@ -4,35 +4,33 @@ import Link from "next/link";
 
 import { cx } from "@/lib/cx";
 
-export type Variant = "primary" | "secondary" | "quiet" | "danger" | "dangerQuiet" | "inlineLink";
-type Size = "default" | "compact";
+export type Variant = "primary" | "default" | "invisible" | "danger" | "link";
+type Size = "medium" | "small";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-accent font-semibold text-on-emphasis shadow-resting hover:bg-accent-hover active:bg-accent-active",
-  secondary: "border border-line bg-canvas font-semibold text-fg shadow-resting hover:border-line-emphasis hover:bg-accent-muted",
-  quiet: "bg-transparent font-medium text-fg-muted hover:bg-accent-muted hover:text-fg",
-  danger: "bg-danger font-semibold text-on-emphasis hover:opacity-90",
-  dangerQuiet: "bg-transparent font-semibold text-fg-danger hover:bg-danger-muted",
-  inlineLink: "bg-transparent font-semibold text-fg-accent underline decoration-1 underline-offset-4 hover:text-fg-accent",
+  primary: "border border-line-translucent bg-accent text-on-emphasis hover:bg-accent-hover active:bg-accent-active",
+  default: "border border-line bg-control text-fg shadow-button hover:bg-control-hover active:bg-control-active",
+  invisible: "border border-transparent bg-transparent text-fg hover:bg-transparent-hover active:bg-transparent-active",
+  danger: "border border-line bg-control text-danger-button shadow-button hover:border-line-translucent hover:bg-danger-hover hover:text-on-emphasis active:bg-danger-active active:text-on-emphasis",
+  link: "bg-transparent text-fg-accent hover:underline underline-offset-4",
 };
 
 const sizes: Record<Size, string> = {
-  default: "min-h-control",
-  compact: "min-h-control-compact",
+  medium: "min-h-control px-(--density-control-padding) text-body",
+  small: "min-h-control-compact px-(--density-compact-padding) text-(length:--density-compact-text)",
 };
 
 const off: Record<Variant, string> = {
-  primary: "border border-line bg-neutral-muted font-semibold text-fg-muted",
-  secondary: "border border-line bg-neutral-muted font-semibold text-fg-muted",
-  quiet: "bg-transparent font-medium text-fg-muted",
-  danger: "border border-line bg-neutral-muted font-semibold text-fg-muted",
-  dangerQuiet: "bg-transparent font-semibold text-fg-muted",
-  inlineLink: "bg-transparent font-semibold text-fg-muted",
+  primary: "border border-line-disabled bg-disabled text-fg-disabled",
+  default: "border border-line-disabled bg-disabled text-fg-disabled",
+  invisible: "border border-transparent bg-transparent text-fg-disabled",
+  danger: "border border-line-disabled bg-disabled text-fg-disabled",
+  link: "bg-transparent text-fg-disabled",
 };
 
 export default function Button({
-  variant = "secondary",
-  size = "default",
+  variant = "default",
+  size = "medium",
   full,
   disabled,
   busy,
@@ -42,6 +40,7 @@ export default function Button({
   children,
   type = "button",
   label,
+  title,
   className,
   autoFocus,
 }: {
@@ -56,42 +55,48 @@ export default function Button({
   children: React.ReactNode;
   type?: "button" | "submit";
   label?: string;
+  title?: string;
   className?: string;
   autoFocus?: boolean;
 }) {
-  const locked = Boolean(disabled || busy);
   const classes = cx(
-    "press inline-flex shrink-0 items-center justify-center gap-2 rounded-control text-body whitespace-nowrap transition-[color,background-color,border-color,box-shadow] duration-(--motion-duration-micro)",
-    variant === "inlineLink" ? "min-h-touch px-1" : cx(sizes[size], "px-5"),
+    "press touch-target inline-flex shrink-0 items-center justify-center gap-2 rounded-control font-medium whitespace-nowrap transition-[color,background-color,border-color,box-shadow] duration-(--motion-duration-micro)",
+    variant === "link" ? "min-h-touch px-1 text-body" : sizes[size],
     busy ? cx(variants[variant], "cursor-progress") : disabled ? cx(off[variant], "cursor-not-allowed") : variants[variant],
     full && "w-full",
     className,
   );
-  if (href && !locked) {
+  if (href && !disabled && !busy) {
     return (
-      <Link href={href} aria-label={label} className={classes}>
+      <Link href={href} aria-label={label} title={title} className={classes}>
         {children}
       </Link>
     );
   }
   return (
-    <button
-      type={type}
-      aria-label={label}
-      aria-busy={busy || undefined}
-      disabled={locked}
-      onClick={onClick}
-      autoFocus={autoFocus}
-      className={classes}
-    >
-      {busy ? (
-        <>
-          <span aria-hidden="true" className="size-4 shrink-0 animate-spin rounded-full border-2 border-current border-r-transparent" />
-          {busyLabel ?? children}
-        </>
-      ) : (
-        children
-      )}
-    </button>
+    <>
+      <button
+        type={type}
+        aria-label={label}
+        title={title}
+        aria-disabled={busy || undefined}
+        disabled={disabled}
+        onClick={busy ? undefined : onClick}
+        autoFocus={autoFocus}
+        className={classes}
+      >
+        {busy ? (
+          <>
+            <span aria-hidden="true" className="size-4 shrink-0 animate-spin rounded-full border-2 border-current border-r-transparent" />
+            {busyLabel ?? children}
+          </>
+        ) : (
+          children
+        )}
+      </button>
+      <span className="sr-only" aria-live="polite">
+        {busy ? (busyLabel ?? "처리하는 중") : ""}
+      </span>
+    </>
   );
 }

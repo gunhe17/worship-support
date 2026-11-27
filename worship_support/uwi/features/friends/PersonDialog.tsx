@@ -10,12 +10,12 @@ import Avatar from "@/ui/Avatar";
 import Button from "@/ui/Button";
 import Dialog from "@/ui/Dialog";
 import Icon from "@/ui/Icon";
-import { Chip } from "@/ui/PeopleRows";
+import Label from "@/ui/Label";
 import Popup, { type Confirm } from "@/ui/Popup";
 import Skeleton from "@/ui/Skeleton";
 import { burst } from "@/ui/burst";
 import { ask as askText, done } from "@/features/friends/confirmText";
-import { toast } from "@/ui/Toaster";
+import { flash } from "@/lib/flash";
 
 type Found =
   | { state: "friend" | "received" | "sent"; pairId: string; spaces: Array<{ id: string; name: string }> }
@@ -33,10 +33,10 @@ function find(friends: Friends, userId: string): Found {
 }
 
 const chips = {
-  friend: <Chip tone="success">친구</Chip>,
-  received: <Chip tone="accent">요청 받음</Chip>,
-  sent: <Chip tone="warning">수락 대기</Chip>,
-  blocked: <Chip>차단함</Chip>,
+  friend: <Label tone="success">친구</Label>,
+  received: <Label tone="accent">요청 받음</Label>,
+  sent: <Label tone="attention">수락 대기</Label>,
+  blocked: <Label>차단함</Label>,
   none: null,
 };
 
@@ -78,7 +78,7 @@ export default function PersonDialog({ person, onClose }: { person: Person | nul
       ...askText.send(name),
       run: async () => {
         await api.requestFriend(shown!.id);
-        toast(done.send(name));
+        flash(done.send(name));
         changed();
       },
     });
@@ -88,7 +88,7 @@ export default function PersonDialog({ person, onClose }: { person: Person | nul
       ...askText[kind](name),
       run: async () => {
         await api.respondFriend(pairId, kind === "accept" ? "accept" : "end");
-        toast(done[kind](name));
+        flash(done[kind](name));
         if (kind === "accept") burst();
         changed();
       },
@@ -103,7 +103,7 @@ export default function PersonDialog({ person, onClose }: { person: Person | nul
       danger: true,
       run: async () => {
         await api.respondFriend(pairId, "end");
-        toast("친구를 끊었어요");
+        flash("친구를 끊었어요");
         changed();
       },
     });
@@ -117,7 +117,7 @@ export default function PersonDialog({ person, onClose }: { person: Person | nul
       danger: true,
       run: async () => {
         await api.block(shown!.id, "block");
-        toast("차단했어요");
+        flash("차단했어요");
         changed();
       },
     });
@@ -130,14 +130,14 @@ export default function PersonDialog({ person, onClose }: { person: Person | nul
       busyAction: "푸는 중",
       run: async () => {
         await api.block(shown!.id, "unblock");
-        toast("차단을 풀었어요");
+        flash("차단을 풀었어요");
         changed();
       },
     });
 
   const footer = !found ? undefined : found.state === "received" ? (
     <>
-      <Button variant="secondary" onClick={() => respond(found.pairId, "delete")}>
+      <Button variant="default" onClick={() => respond(found.pairId, "delete")}>
         삭제
       </Button>
       <Button variant="primary" onClick={() => respond(found.pairId, "accept")}>
@@ -145,11 +145,11 @@ export default function PersonDialog({ person, onClose }: { person: Person | nul
       </Button>
     </>
   ) : found.state === "sent" ? (
-    <Button variant="secondary" onClick={() => respond(found.pairId, "cancel")}>
+    <Button variant="default" onClick={() => respond(found.pairId, "cancel")}>
       요청 취소
     </Button>
   ) : found.state === "blocked" ? (
-    <Button variant="secondary" onClick={unblock}>
+    <Button variant="default" onClick={unblock}>
       차단 풀기
     </Button>
   ) : found.state === "none" ? (
@@ -189,7 +189,7 @@ export default function PersonDialog({ person, onClose }: { person: Person | nul
                         <Link
                           href={`/space?id=${space.id}`}
                           onClick={onClose}
-                          className="press group flex min-h-row items-center gap-3 rounded-md border border-line bg-canvas px-3 py-2 shadow-resting transition-[border-color,box-shadow] duration-(--motion-duration-micro) hover:border-line-accent hover:shadow-floating"
+                          className="press group flex min-h-row items-center gap-3 rounded-md border border-line bg-canvas px-3 py-2 transition-[border-color,box-shadow] duration-(--motion-duration-micro) hover:border-line-accent hover:shadow-floating"
                         >
                           <span aria-hidden="true" className="cover size-9 shrink-0 rounded-sm" style={cover(space.id)} />
                           <span className="min-w-0 flex-1 truncate text-body-strong text-fg">{space.name}</span>
@@ -203,10 +203,10 @@ export default function PersonDialog({ person, onClose }: { person: Person | nul
             ) : null}
             {found?.state === "friend" ? (
               <div className="flex flex-wrap gap-1 border-t border-line pt-4">
-                <Button variant="dangerQuiet" size="compact" onClick={() => end(found.pairId)} className="-ml-3">
+                <Button variant="danger" size="small" onClick={() => end(found.pairId)} >
                   친구 끊기
                 </Button>
-                <Button variant="dangerQuiet" size="compact" onClick={block}>
+                <Button variant="danger" size="small" onClick={block}>
                   차단하기
                 </Button>
               </div>

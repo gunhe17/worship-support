@@ -15,8 +15,8 @@ import PageHeader from "@/ui/PageHeader";
 import Popup, { type Confirm } from "@/ui/Popup";
 import SectionHead from "@/ui/SectionHead";
 import { RowSkeleton } from "@/ui/Skeleton";
-import { toast } from "@/ui/Toaster";
 import useLoad from "@/ui/useLoad";
+import { flash } from "@/lib/flash";
 
 type Data = { space: SpaceDetail; me: Member | null };
 
@@ -53,7 +53,7 @@ export default function Participation() {
         emit("workspaces");
         emit("notifications");
         router.replace("/");
-        toast(`‘${space.name}’ 워크스페이스에서 나갔어요`);
+        flash(`‘${space.name}’ 워크스페이스에서 나갔어요`, "success", "/");
       },
     });
 
@@ -65,7 +65,7 @@ export default function Participation() {
         <div className="enter-fade flex flex-col gap-10">
           <section aria-labelledby="participation-info">
             <SectionHead id="participation-info" title="참여 정보" className="mb-3" />
-            <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 rounded-md border border-line bg-canvas shadow-resting p-6 text-body">
+            <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 rounded-md border border-line bg-canvas p-6 text-body">
               <dt className="text-fg-muted">워크스페이스</dt>
               <dd className="min-w-0 break-words text-fg">{space.name}</dd>
               <dt className="text-fg-muted">내 역할</dt>
@@ -95,7 +95,7 @@ export default function Participation() {
             {manager ? (
               <>
                 <p className="mt-1 text-body text-fg-muted">관리자는 다른 구성원에게 관리자를 넘긴 뒤에 나갈 수 있어요</p>
-                <Button variant="secondary" href={`/space/settings?id=${id}`} className="mt-4">
+                <Button variant="default" href={`/space/settings?id=${id}`} className="mt-4">
                   관리자 넘기기로 가기
                   <Icon name="arrowRight" size={18} />
                 </Button>
@@ -103,7 +103,7 @@ export default function Participation() {
             ) : (
               <>
                 <p className="mt-1 text-body text-fg-muted">나가면 이 워크스페이스의 문서와 구성원을 볼 수 없어요</p>
-                <Button variant="dangerQuiet" onClick={leave} className="mt-3 -ml-4">
+                <Button variant="danger" onClick={leave} className="mt-3">
                   워크스페이스 나가기
                 </Button>
               </>

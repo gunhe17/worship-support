@@ -9,7 +9,7 @@ import Dialog from "@/ui/Dialog";
 import Icon from "@/ui/Icon";
 import IconButton from "@/ui/IconButton";
 import ListRow, { Name } from "@/ui/ListRow";
-import Notice from "@/ui/Notice";
+import Banner from "@/ui/Banner";
 import Page from "@/ui/Page";
 import PageHeader from "@/ui/PageHeader";
 import Popup, { type Confirm } from "@/ui/Popup";
@@ -19,7 +19,8 @@ import { Blocked, Empty, Failed } from "@/ui/State";
 import Surface from "@/ui/Surface";
 import Tabs from "@/ui/Tabs";
 import TextInput from "@/ui/TextInput";
-import { toast } from "@/ui/Toaster";
+import { flash } from "@/lib/flash";
+import { announce } from "@/ui/Announcer";
 
 export default function DesignCheck() {
   const [dialog, setDialog] = useState(false);
@@ -36,18 +37,18 @@ export default function DesignCheck() {
           <SectionHead title="버튼" className="mb-3" />
           <div className="flex flex-wrap items-center gap-3">
             <Button variant="primary">저장</Button>
-            <Button variant="secondary">취소</Button>
-            <Button variant="quiet">다시 보내기</Button>
+            <Button variant="default">취소</Button>
+            <Button variant="invisible">다시 보내기</Button>
             <Button variant="danger">삭제</Button>
-            <Button variant="dangerQuiet">내보내기</Button>
-            <Button variant="inlineLink">전체 보기</Button>
+            <Button variant="danger">내보내기</Button>
+            <Button variant="link">전체 보기</Button>
             <Button variant="primary" disabled>
               누를 수 없음
             </Button>
             <Button variant="primary" busy busyLabel="저장하는 중">
               저장
             </Button>
-            <Button variant="primary" size="compact">
+            <Button variant="primary" size="small">
               수락
             </Button>
             <IconButton icon="bell" label="알림" />
@@ -63,7 +64,7 @@ export default function DesignCheck() {
             <ListRow leading={<Icon name="lock" size={20} />} title="리더 회의 메모" meta="권한 없음" />
           </Surface>
         </section>
-        <Notice icon="inbox" title="받은 초대 2건" action="확인하기" href="#" />
+        <Banner tone="info" icon="inbox" title="받은 초대 2건" actions={<Button size="small" href="#">확인하기</Button>} />
         <section className="flex flex-col gap-4">
           <SectionHead title="입력칸" />
           <TextInput label="워크스페이스 이름" value={text} onChange={setText} placeholder="예: 청년부 찬양팀" hint="20자까지 쓸 수 있어요" maxLength={20} />
@@ -79,20 +80,20 @@ export default function DesignCheck() {
           <Failed message="연결이 끊겼어요. 잠시 뒤 다시 시도해 주세요" onRetry={() => undefined} />
         </section>
         <div className="flex flex-wrap gap-3">
-          <Button variant="secondary" onClick={() => setDialog(true)}>
+          <Button variant="default" onClick={() => setDialog(true)}>
             대화상자 열기
           </Button>
           <Button
-            variant="secondary"
-            onClick={() => setConfirm({ title: "‘새벽기도 반주팀’ 워크스페이스에 참여할까요?", action: "참여하기", run: async () => toast("참여했어요") })}
+            variant="default"
+            onClick={() => setConfirm({ title: "‘새벽기도 반주팀’ 워크스페이스에 참여할까요?", action: "참여하기", run: async () => announce("참여했어요") })}
           >
             확인 창 열기
           </Button>
-          <Button variant="secondary" onClick={() => toast("초대를 보냈어요")}>
-            토스트
+          <Button variant="default" onClick={() => flash("초대를 보냈어요")}>
+            배너
           </Button>
-          <Button variant="secondary" onClick={() => toast("연결이 끊겼어요", "error")}>
-            오류 토스트
+          <Button variant="default" onClick={() => flash("연결이 끊겼어요", "critical")}>
+            오류 배너
           </Button>
         </div>
       </div>
@@ -103,7 +104,7 @@ export default function DesignCheck() {
         description="초대 메일에 있는 6자리 숫자를 입력해 주세요"
         footer={
           <>
-            <Button variant="secondary" onClick={() => setDialog(false)} className="w-full md:w-auto">
+            <Button variant="default" onClick={() => setDialog(false)} className="w-full md:w-auto">
               취소
             </Button>
             <Button variant="primary" onClick={() => setDialog(false)} className="w-full md:w-auto">

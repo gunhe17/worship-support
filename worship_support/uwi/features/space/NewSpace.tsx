@@ -84,7 +84,7 @@ function NameStep() {
   };
 
   return (
-    <div className="flex flex-col gap-6 rounded-md border border-line bg-canvas shadow-resting p-6">
+    <div className="flex flex-col gap-6 rounded-md border border-line bg-canvas p-6">
       <TextInput
         label="워크스페이스 이름"
         value={name}
@@ -101,7 +101,7 @@ function NameStep() {
         name="space-name"
       />
       <div className="flex flex-col-reverse gap-2 border-t border-line pt-6 md:flex-row md:justify-end">
-        <Button variant="secondary" href="/" className="w-full md:w-auto">
+        <Button variant="default" href="/" className="w-full md:w-auto">
           취소
         </Button>
         <Button variant="primary" onClick={submit} busy={busy} busyLabel="만드는 중" className="w-full md:w-auto">
@@ -133,7 +133,7 @@ function InviteStep({ id }: { id: string }) {
         <p className="mt-1 text-body text-fg-muted">지금 하지 않아도 돼요. 나중에 구성원 화면에서 언제든 초대할 수 있어요</p>
       </div>
 
-      <div className="rounded-md border border-line bg-canvas shadow-resting p-6">
+      <div className="rounded-md border border-line bg-canvas p-6">
         <InvitePanel
           workspace={{ id, name: data.space.name }}
           members={data.members}
@@ -166,7 +166,7 @@ function InviteStep({ id }: { id: string }) {
             완료
           </Button>
         ) : (
-          <Button variant="secondary" onClick={finish} className="w-full md:w-auto">
+          <Button variant="default" onClick={finish} className="w-full md:w-auto">
             나중에 초대할게요
           </Button>
         )}

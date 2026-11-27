@@ -14,7 +14,7 @@ export default function GlobalHeader() {
   const { openMenu, drawer } = useShell();
   const night = (usePathname() ?? "/").startsWith("/agent");
   return (
-    <header className={cx("sticky top-0 z-30 flex h-header shrink-0 items-center gap-2 px-4 backdrop-blur-[12px] md:px-6 lg:px-10", night && "night-scope")}>
+    <header className={cx("sticky top-0 z-30 flex h-header shrink-0 items-center gap-2 px-4 backdrop-blur-glass md:px-6 lg:px-10", night && "night-scope")}>
       <IconButton icon="menu" label="메뉴 열기" onClick={openMenu} expanded={drawer} controls="mobile-navigation" className="-ml-2 lg:hidden" />
       <Suspense fallback={<span className="min-w-0 flex-1" />}>
         <Context />

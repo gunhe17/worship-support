@@ -62,14 +62,14 @@ const TextInput = forwardRef<HTMLInputElement, Props>(function TextInput(
   const id = useId();
   const messageId = `${id}-message`;
   const field = cx(
-    "w-full rounded-sm border bg-canvas px-3.5 text-body text-fg transition-[border-color,box-shadow] duration-(--motion-duration-micro) placeholder:text-fg-muted focus-visible:outline-none focus:ring-4",
-    error ? "border-danger focus:ring-danger-muted" : "border-line-emphasis hover:border-fg-muted focus:border-line-accent focus:ring-accent-muted",
-    disabled && "cursor-not-allowed bg-neutral-muted text-fg-muted",
+    "w-full rounded-sm border bg-canvas px-3 text-body text-fg transition-[border-color,box-shadow] duration-(--motion-duration-micro) placeholder:text-fg-muted focus-visible:outline-none focus:ring-1 focus:ring-inset",
+    error ? "border-line-danger focus:ring-line-danger" : "border-line focus:border-line-accent focus:ring-line-accent",
+    disabled && "cursor-not-allowed border-line-disabled bg-disabled text-fg-disabled",
   );
   return (
     <div>
       {label ? (
-        <label htmlFor={id} className={cx("mb-2 block text-body-strong text-fg", labelHidden && "sr-only")}>
+        <label htmlFor={id} className={cx("mb-1 block text-body-strong text-fg", labelHidden && "sr-only")}>
           {label}
         </label>
       ) : null}
@@ -123,12 +123,12 @@ const TextInput = forwardRef<HTMLInputElement, Props>(function TextInput(
         </span>
       )}
       {error ? (
-        <p id={messageId} role="alert" className="mt-2 flex items-start gap-1 text-body text-fg-danger">
-          <Icon name="alert" size={16} className="mt-0.5 shrink-0" />
+        <p id={messageId} role="alert" className="mt-1 flex items-start gap-1 text-caption font-semibold text-fg-danger">
+          <Icon name="alert" size={12} className="mt-0.5 shrink-0" />
           {error}
         </p>
       ) : hint ? (
-        <p id={messageId} className="mt-2 text-caption text-fg-muted">
+        <p id={messageId} className="mt-1 text-caption text-fg-muted">
           {hint}
         </p>
       ) : null}

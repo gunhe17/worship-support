@@ -43,7 +43,7 @@ export default function DevTools({ email }: { email: string | null }) {
               <p className="text-body-strong text-fg">{mail.subject}</p>
               <p className="mt-1 text-body break-words text-fg-muted">{mail.body}</p>
               {code ? (
-                <Button variant="secondary" size="compact" onClick={() => openCode(code)} className="mt-3">
+                <Button variant="default" size="small" onClick={() => openCode(code)} className="mt-3">
                   메일의 코드로 참여하기
                 </Button>
               ) : null}
@@ -54,7 +54,7 @@ export default function DevTools({ email }: { email: string | null }) {
       <h3 className="mt-6 mb-2 text-body-strong text-fg">다른 사람으로 바꾸기</h3>
       <div className="flex flex-wrap gap-2">
         {demoPeople.map((person) => (
-          <Button key={person.email} variant="quiet" size="compact" disabled={busy || person.email === email} onClick={() => switchTo(person)}>
+          <Button key={person.email} variant="invisible" size="small" disabled={busy || person.email === email} onClick={() => switchTo(person)}>
             {person.name} · {person.email}
           </Button>
         ))}

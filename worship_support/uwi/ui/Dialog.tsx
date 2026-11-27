@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
 import { cx } from "@/lib/cx";
@@ -33,6 +33,7 @@ export default function Dialog({
   const panel = useRef<HTMLDivElement>(null);
   const titleId = useId();
   const descriptionId = useId();
+  const [form, setForm] = useState(false);
   const close = () => {
     if (!busy) onClose();
   };
@@ -47,9 +48,13 @@ export default function Dialog({
     };
   }, [open]);
 
+  useLayoutEffect(() => {
+    if (mounted) setForm(Boolean(panel.current?.querySelector("input, textarea, [role='radiogroup']")));
+  });
+
   if (!mounted || typeof document === "undefined") return null;
   return createPortal(
-    <div className="fixed inset-0 z-50 flex items-end justify-center p-4 md:items-center">
+    <div className="fixed inset-0 z-50 flex items-end justify-center md:items-center md:p-4">
       <div aria-hidden="true" onClick={close} className={cx("absolute inset-0 bg-backdrop", leaving ? "exit-fade" : "enter-fade")} />
       <div
         ref={panel}
@@ -59,25 +64,26 @@ export default function Dialog({
         aria-describedby={description ? descriptionId : undefined}
         tabIndex={-1}
         className={cx(
-          "relative flex max-h-[calc(100dvh-calc(var(--spacing)*8))] w-full max-w-dialog flex-col rounded-lg bg-canvas shadow-floating outline-none",
+          "relative flex w-full flex-col bg-canvas shadow-floating-large outline-none md:max-h-[calc(100dvh-calc(var(--spacing)*8))] md:max-w-dialog md:rounded-lg",
+          form ? "h-dvh md:h-auto" : "max-h-[85dvh] rounded-t-lg",
           leaving ? "exit-pop" : "enter-pop",
         )}
       >
-        <div className="flex items-start gap-3 px-6 pt-6">
+        <div className="flex items-start gap-2 pt-2 pr-2 pb-2 pl-4">
           <div className="min-w-0 flex-1">
-            <h2 id={titleId} className="text-title-small text-fg">
+            <h2 id={titleId} className="pt-2 text-title-small text-fg">
               {title}
             </h2>
             {description ? (
-              <div id={descriptionId} className="mt-2 text-body text-fg-muted">
+              <div id={descriptionId} className="mt-1 text-body text-fg-muted">
                 {description}
               </div>
             ) : null}
           </div>
-          {alert ? null : <IconButton icon="close" label={closeLabel} onClick={close} disabled={busy} className="-mt-2 -mr-3" />}
+          {alert ? null : <IconButton icon="close" label={closeLabel} onClick={close} disabled={busy} />}
         </div>
-        {children ? <div className="min-h-0 overflow-y-auto px-6 pt-4">{children}</div> : null}
-        {footer ? <div className="flex flex-col-reverse gap-2 px-6 pt-6 pb-6 md:flex-row md:justify-end">{footer}</div> : <div className="h-6" />}
+        {children ? <div className="min-h-0 flex-1 overflow-y-auto px-4 pt-2 pb-4">{children}</div> : null}
+        {footer ? <div className="flex flex-col-reverse gap-2 border-t border-line p-4 pb-[max(calc(var(--spacing)*4),env(safe-area-inset-bottom))] md:flex-row md:justify-end md:pb-4">{footer}</div> : <div className="h-4" />}
       </div>
     </div>,
     document.body,

@@ -64,7 +64,7 @@ export default function Home() {
           </div>
           <Link
             href="/agent"
-            className="press group flex shrink-0 items-center gap-4 self-start rounded-xl border border-on-emphasis/20 bg-on-emphasis/10 p-3 pr-5 backdrop-blur-[12px] transition-[background-color,border-color] duration-(--motion-duration-micro) hover:border-on-emphasis/40 hover:bg-on-emphasis/15 lg:self-auto"
+            className="press group flex shrink-0 items-center gap-4 self-start rounded-xl border border-on-emphasis/20 bg-on-emphasis/10 p-3 pr-5 backdrop-blur-glass transition-[background-color,border-color] duration-(--motion-duration-micro) hover:border-on-emphasis/40 hover:bg-on-emphasis/15 lg:self-auto"
           >
             <span aria-hidden="true" className="orb size-14 shrink-0" />
             <span className="min-w-0">
@@ -91,7 +91,7 @@ export default function Home() {
           count={data ? spaces.length : undefined}
           trailing={
             spaces.length > 0 ? (
-              <Button variant="inlineLink" href="/workspaces">
+              <Button variant="link" href="/workspaces">
                 전체 보기
               </Button>
             ) : null
@@ -101,7 +101,7 @@ export default function Home() {
         {loading && !data ? (
           <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
             {[0, 1, 2].map((index) => (
-              <Skeleton key={index} className="h-[74px] rounded-md" />
+              <Skeleton key={index} className="h-18.5 rounded-md" />
             ))}
           </div>
         ) : null}
@@ -124,7 +124,7 @@ function Stat({ href, icon, label, count, alert }: { href: string; icon: string;
   return (
     <Link
       href={href}
-      className="press group inline-flex min-h-control items-center gap-2 rounded-full border border-on-emphasis/20 bg-on-emphasis/10 pr-4 pl-3 text-body-strong font-medium backdrop-blur-[12px] transition-[background-color,border-color] duration-(--motion-duration-micro) hover:border-on-emphasis/40 hover:bg-on-emphasis/15"
+      className="press group inline-flex min-h-control items-center gap-2 rounded-full border border-on-emphasis/20 bg-on-emphasis/10 pr-4 pl-3 text-body-strong font-medium backdrop-blur-glass transition-[background-color,border-color] duration-(--motion-duration-micro) hover:border-on-emphasis/40 hover:bg-on-emphasis/15"
     >
       <Icon name={icon} size={16} className="text-on-emphasis/80" />
       {label}

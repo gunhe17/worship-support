@@ -8,7 +8,7 @@
 
 완료는 아래 여덟 개가 **모두** 참일 때다. 하나라도 거짓이면 완료가 아니다.
 
-1. 디자인 점검 스크립트(`uwi/check/design_guard.py`, 2단계에서 만든다)의 위반이 0이다.
+1. 디자인 점검 스크립트(`uwi/check/design_guard.py`)의 위반이 0이다. 위반은 옛 이름, tokens.css 밖의 색 값, 숫자로 직접 쓴 새 크기(px·rem), 토큰 밖의 글자 크기·모서리·그림자, 대비 미달이다. 토큰과 화면 높이를 계산으로 조합한 배치 값과 움직일 속성 목록은 새 값이 아니므로 허용한다.
 2. 대비 점검: 모든 글자 색과 바탕 짝이 라이트·다크 모두 4.5:1 이상, 강조 테두리와 포커스 링은 3:1 이상, 기본 선은 Primer 기본 선과 같은 수준(라이트 1.4, 다크 1.85 이상)이다. Primer 기본 선 자체가 1.43:1이라 3:1을 요구하면 Primer와 어긋난다.
 3. 결정 셋(밀도·모서리·색 범위)이 정해졌고, 고르지 않은 쪽 토큰은 지웠다.
 4. 부품 24개가 전부 4단계 체크를 통과했다.
@@ -91,30 +91,31 @@
 
 `/design-check`를 부품 모음 화면으로 다시 써서, 모든 부품의 모든 종류·상태를 한 화면에 늘어놓고 캡처로 점검한다.
 
-- [ ] Button
-- [ ] IconButton
-- [ ] TextInput
-- [ ] Check
-- [ ] Dialog
-- [ ] Popup
-- [ ] Popover
-- [ ] Tabs
-- [ ] ListRow
-- [ ] PeopleRows
-- [ ] SectionHead
-- [ ] PageHeader
-- [ ] Page
-- [ ] Panel
-- [ ] Surface
-- [ ] Notice
-- [ ] State
-- [ ] Skeleton
-- [ ] Avatar
-- [ ] AdminBadge
-- [ ] Crown
-- [ ] Icon
-- [ ] Toaster
-- [ ] LeaveGuard(모양 없음, 확인 창 연결만 점검)
+- [x] Button
+- [x] IconButton
+- [x] TextInput
+- [x] Check
+- [x] Dialog
+- [x] Popup
+- [x] Popover
+- [x] Tabs
+- [x] ListRow
+- [x] PeopleRows
+- [x] SectionHead
+- [x] PageHeader
+- [x] Page
+- [x] Panel
+- [x] Surface
+- [x] Notice → Banner로 바꾸고 지움
+- [x] State
+- [x] Skeleton
+- [x] Avatar
+- [x] AdminBadge
+- [x] Crown
+- [x] Icon
+- [x] Toaster → Announcer(화면 낭독기 알림)·InlineMessage·Banner로 바꾸고 지움 (성진 11/27 승인)
+- [x] LeaveGuard(모양 없음, 확인 창 연결만 점검)
+- [x] 새 부품: Label·CounterLabel, Banner, InlineMessage, Announcer, FlashBanner(lib/flash)
 
 - 회의: 12/1(화)에 부품 모음 화면을 보여 준다.
 - 완료 기준: 24개 모두 체크, 부품 모음 캡처(라이트·다크), 점검 스크립트 통과.
@@ -203,6 +204,7 @@
 - 11/27 4단계 진행: A·B 비교 페이지 게시 https://claude.ai/artifact/T95JvtAjvqpRUR5efVEYWV (화면 4개 × 라이트·다크 × 밀도·모서리·색 범위·전부 A, 캡처 ~/Downloads/Worship_DesignSystem/variants/, 다시 찍기 tools/capture_variants.py, 게시 원본 uwi/.design-compare/는 커밋하지 않음, 결정 뒤 지움). 결정 대기(11/28 회의). 다음 할 일: 결정 기록 → 고르지 않은 쪽 토큰 삭제, 그 전까지 5단계 부품.
 - 11/27 정정: 구성원 오른쪽 상세를 Primer side sheet 위반으로 판정했던 것은 잘못. 페이지 안 고정 열이라 Primer 목록·상세 나눔과 같음. 질문에서 뺌. 사람 누르면 프로필 대화 상자 규칙과의 불일치(11/26 기록)는 우리 규칙 문제로 6단계 Manage에서 다룸.
 - 11/27 성진 승인(문구는 Primer 규칙대로): '다음'→'만들기', 느낌표 제거, '나중에 할게요'→'나중에 하기', 삭제 확인 라벨 '워크스페이스 이름' + 설명 글. 동작 점검 5개 PASS. 남은 질문: 토스트.
+- 11/27 성진: "토스트는 Primer 권장대로", "Primer를 제대로 적용하고 우리 규칙을 세워라". 5단계 완료: 부품 24개를 Primer 규격으로(버튼 종류 default·invisible·danger·link, 위험 버튼은 빨간 글자, 처리 중 aria-disabled, 입력칸 FormControl, 대화 상자 480·좁은 화면 전체 화면/아래쪽 판, 칩은 테두리형 Label, 목록은 테두리 상자+구분선, 빈 화면 Blankslate, 체크박스 16px, 아바타 Primer 크기, 터치 44px). 토스트 37곳을 Primer 알림 지침대로(announce 20, InlineMessage 9, 배너 8). 저장 버튼 비활성 3곳 제거. 놓인 판 그림자 22곳 제거. 직접 쓴 새 값 11곳을 토큰으로, 점검 스크립트를 엄격하게(위반 0). 우리 규칙을 design-system.md 10절로 세움(기억 파일에만 있던 것). 동작 점검 5개 PASS, 휴대폰 대화 상자 확인. 다음 할 일: 6단계 화면 18개 × 4 캡처 점검(남은 직접 짠 모양 판정), 7단계 남은 항목(빈 화면 보조 문장, 첫 오류 입력 포커스, 필수 표시, 구성원 줄 프로필 대화 상자 불일치), 결정 셋은 11/28 회의.
 
 ## 7. 나중 목록 (범위 밖에서 발견한 것)
 - 11/27 참여 링크 화면(/join) 버튼 "나중에 할게요": 구어체 조작 문구 규칙 위반. 7단계 사용 지침 대조에서 함께 판정(문구 변경은 성진 확인).

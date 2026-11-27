@@ -1,6 +1,8 @@
 import { cx } from "@/lib/cx";
 
-export default function Avatar({ size = 40, className }: { size?: number; className?: string }) {
+type Size = 16 | 20 | 24 | 28 | 32 | 40 | 48 | 64;
+
+export default function Avatar({ size = 40, className }: { size?: Size; className?: string }) {
   return (
     <span
       aria-hidden="true"

@@ -1,4 +1,5 @@
 import { cx } from "@/lib/cx";
+import { CounterLabel } from "@/ui/Label";
 
 export default function SectionHead({
   title,
@@ -17,7 +18,7 @@ export default function SectionHead({
     <div className={cx("flex min-h-touch items-center justify-between gap-4", className)}>
       <h2 id={id} className="text-title-small text-fg">
         {title}
-        {count !== undefined ? <span className="ml-2 text-body-strong font-semibold text-fg-muted">{count}</span> : null}
+        {count !== undefined ? <CounterLabel className="ml-2 align-middle">{count}</CounterLabel> : null}
       </h2>
       {trailing}
     </div>

@@ -12,8 +12,8 @@ import Icon from "@/ui/Icon";
 import Page from "@/ui/Page";
 import Skeleton from "@/ui/Skeleton";
 import { burst } from "@/ui/burst";
-import { toast } from "@/ui/Toaster";
 import useLoad from "@/ui/useLoad";
+import { announce } from "@/ui/Announcer";
 
 export default function JoinLink() {
   const router = useRouter();
@@ -31,7 +31,7 @@ export default function JoinLink() {
       emit("workspaces");
       emit("notifications");
       router.replace(`/space?id=${joined.workspace.id}`);
-      toast(joined.already_member ? "이미 참여한 워크스페이스예요" : `‘${joined.workspace.name}’ 워크스페이스에 참여했어요`);
+      announce(joined.already_member ? "이미 참여한 워크스페이스예요" : `‘${joined.workspace.name}’ 워크스페이스에 참여했어요`);
       if (!joined.already_member) burst();
     } catch (failure) {
       setFailed(say(failure));
@@ -42,27 +42,27 @@ export default function JoinLink() {
   return (
     <Page form>
       {loading && !data && !error ? (
-        <div className="rounded-lg border border-line bg-canvas shadow-resting p-8">
+        <div className="rounded-lg border border-line bg-canvas p-8">
           <Skeleton className="h-4 w-24" />
           <Skeleton className="mt-4 h-9 w-64" />
           <Skeleton className="mt-3 h-4 w-48" />
         </div>
       ) : null}
       {error ? (
-        <div role="alert" className="enter-fade flex flex-col items-start gap-4 rounded-lg border border-line bg-canvas shadow-resting p-8">
+        <div role="alert" className="enter-fade flex flex-col items-start gap-4 rounded-lg border border-line bg-canvas p-8">
           <Icon name="link" className="text-fg-muted" />
           <div>
             <h1 className="text-title-medium text-fg">들어갈 수 없는 링크예요</h1>
             <p className="mt-2 text-body text-fg-muted">{error}</p>
           </div>
-          <Button variant="secondary" href="/">
+          <Button variant="default" href="/">
             Home으로 가기
             <Icon name="arrowRight" size={18} />
           </Button>
         </div>
       ) : null}
       {data ? (
-        <div className="enter-fade overflow-hidden rounded-lg border border-line bg-canvas shadow-resting">
+        <div className="enter-fade overflow-hidden rounded-lg border border-line bg-canvas">
           <div aria-hidden="true" className="cover h-20" style={cover(data.id)} />
           <div className="flex flex-col gap-6 p-8">
             <div>
@@ -80,7 +80,7 @@ export default function JoinLink() {
               </p>
             ) : null}
             <div className="flex flex-col-reverse gap-2 md:flex-row md:justify-end">
-              <Button variant="secondary" href="/" className="w-full md:w-auto">
+              <Button variant="default" href="/" className="w-full md:w-auto">
                 나중에 하기
               </Button>
               {data.already_member ? (

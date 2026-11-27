@@ -16,16 +16,18 @@ import Button from "@/ui/Button";
 import Dialog from "@/ui/Dialog";
 import Icon from "@/ui/Icon";
 import Avatar from "@/ui/Avatar";
+import Label from "@/ui/Label";
 import Page from "@/ui/Page";
 import PageHeader from "@/ui/PageHeader";
 import Panel from "@/ui/Panel";
 import Popup, { type Confirm } from "@/ui/Popup";
-import PeopleRows, { Chip, PersonRow } from "@/ui/PeopleRows";
+import PeopleRows, { PersonRow } from "@/ui/PeopleRows";
 import SectionHead from "@/ui/SectionHead";
 import { RowSkeleton } from "@/ui/Skeleton";
 import { burst } from "@/ui/burst";
-import { toast } from "@/ui/Toaster";
 import useLoad from "@/ui/useLoad";
+import { flash } from "@/lib/flash";
+import { announce } from "@/ui/Announcer";
 
 type Data = { space: SpaceDetail; members: Member[]; invites: Invites | null };
 
@@ -36,9 +38,9 @@ const pastText: Record<InviteRow["state"], string> = {
   expired: "만료·취소됨",
 };
 
-const relationMeta: Partial<Record<Member["relation"], { label: string; tone: "success" | "accent" | "warning" | "neutral" }>> = {
+const relationMeta: Partial<Record<Member["relation"], { label: string; tone: "success" | "accent" | "attention" | "neutral" }>> = {
   friend: { label: "친구", tone: "success" },
-  sent: { label: "수락 대기", tone: "warning" },
+  sent: { label: "수락 대기", tone: "attention" },
   received: { label: "요청 받음", tone: "accent" },
   blocked: { label: "차단함", tone: "neutral" },
 };
@@ -106,7 +108,7 @@ export default function Manage() {
       busyAction: "보내는 중",
       run: async () => {
         const result = await api.requestFriend(member.user_id);
-        toast(result.result === "accepted" ? `${member.person?.name ?? ""}님과 친구가 되었어요` : "친구 요청을 보냈어요");
+        announce(result.result === "accepted" ? `${member.person?.name ?? ""}님과 친구가 되었어요` : "친구 요청을 보냈어요");
         if (result.result === "accepted") burst();
         emit("friends");
         await reload();
@@ -124,7 +126,7 @@ export default function Manage() {
       danger: true,
       run: async () => {
         await api.removeMember(id, member.id);
-        toast(`${member.person?.name ?? ""}님을 내보냈어요`);
+        announce(`${member.person?.name ?? ""}님을 내보냈어요`);
         focusAfter.current = next && next.id !== member.id ? next.id : null;
         await reload();
         emit("workspaces");
@@ -142,7 +144,7 @@ export default function Manage() {
       danger: true,
       run: async () => {
         await api.cancelInvite(id, row.kind, row.id);
-        toast("초대를 취소했어요");
+        announce("초대를 취소했어요");
         await reload();
         emit("workspaces");
       },
@@ -156,7 +158,7 @@ export default function Manage() {
       busyAction: "보내는 중",
       run: async () => {
         await api.resendInvite(id, row.kind, row.id);
-        toast("초대를 다시 보냈어요");
+        flash(`${row.email ?? row.person?.name ?? ""}에게 초대를 다시 보냈어요`);
         await reload();
       },
     });
@@ -218,14 +220,14 @@ export default function Manage() {
                       avatar={<span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-full bg-neutral-muted text-fg-muted"><Icon name={row.kind === "email" ? "mail" : "people"} size={20} /></span>}
                       name={<span className="truncate">{row.email ?? row.person?.name ?? ""}</span>}
                       sub={`${row.kind === "email" ? "이메일 초대" : "친구 초대"} · ${day(row.expires_at)}까지`}
-                      status={<Chip tone="warning">수락 대기</Chip>}
+                      status={<Label tone="attention">수락 대기</Label>}
                       buttons
                       actions={
                         <>
-                          <Button variant="quiet" size="compact" onClick={() => resend(row)}>
+                          <Button variant="invisible" size="small" onClick={() => resend(row)}>
                             다시 보내기
                           </Button>
-                          <Button variant="quiet" size="compact" onClick={() => cancel(row)}>
+                          <Button variant="invisible" size="small" onClick={() => cancel(row)}>
                             초대 취소
                           </Button>
                         </>
@@ -243,7 +245,7 @@ export default function Manage() {
                   aria-expanded={pastOpen}
                   aria-controls="past-invite-list"
                   onClick={() => setPastOpen((open) => !open)}
-                  className="press flex min-h-touch w-full items-center justify-between gap-4 rounded-sm text-left hover:bg-accent-muted"
+                  className="press flex min-h-touch w-full items-center justify-between gap-4 rounded-sm text-left hover:bg-transparent-hover"
                 >
                   <span id="past-invites" className="text-title-small text-fg">
                     지난 초대 <span className="ml-2 text-body-strong font-semibold text-fg-muted">{data.invites.past.length}</span>
@@ -258,9 +260,9 @@ export default function Manage() {
                           key={row.id}
                           avatar={<span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-full bg-neutral-muted text-fg-muted"><Icon name={row.kind === "email" ? "mail" : "people"} size={20} /></span>}
                           name={<span className="truncate">{row.email ?? row.person?.name ?? ""}</span>}
-                          status={<Chip tone={row.state === "accepted" ? "success" : "neutral"}>{pastText[row.state]}</Chip>}
+                          status={<Label tone={row.state === "accepted" ? "success" : "neutral"}>{pastText[row.state]}</Label>}
                           actions={
-                            <Button variant="quiet" size="compact" onClick={() => resend(row)}>
+                            <Button variant="invisible" size="small" onClick={() => resend(row)}>
                               다시 보내기
                             </Button>
                           }
@@ -274,7 +276,7 @@ export default function Manage() {
           </div>
 
           {selected && panel !== "notifications" ? (
-            <div className="sticky top-[calc(var(--spacing-header)+calc(var(--spacing)*6))] hidden max-h-[calc(100dvh-var(--spacing-header)-calc(var(--spacing)*12))] w-panel shrink-0 overflow-hidden rounded-lg border border-line bg-canvas shadow-resting xl:flex">
+            <div className="sticky top-[calc(var(--spacing-header)+calc(var(--spacing)*6))] hidden max-h-[calc(100dvh-var(--spacing-header)-calc(var(--spacing)*12))] w-panel shrink-0 overflow-hidden rounded-lg border border-line bg-canvas xl:flex">
               <Panel title={detailTitle} subtitle={detailSubtitle} onClose={closeDetail} closeLabel="구성원 상세 닫기" focusKey={selected.id}>
                 {detail}
               </Panel>
@@ -313,12 +315,12 @@ function MemberRow({ member, selected, onSelect }: { member: Member; selected: b
         <>
           <span className="truncate">{name}</span>
           {member.role === "MANAGER" ? <AdminBadge /> : null}
-          {member.me ? <Chip>나</Chip> : null}
+          {member.me ? <Label>나</Label> : null}
         </>
       }
       sub={member.person?.email}
-      detail={relation ? <Chip tone={relation.tone}>{relation.label}</Chip> : <span className="text-body text-fg-muted">—</span>}
-      status={member.role === "MANAGER" ? <Chip tone="accent">관리자</Chip> : <Chip>구성원</Chip>}
+      detail={relation ? <Label tone={relation.tone}>{relation.label}</Label> : <span className="text-body text-fg-muted">—</span>}
+      status={member.role === "MANAGER" ? <Label tone="accent">관리자</Label> : <Label>구성원</Label>}
     />
   );
 }

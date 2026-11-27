@@ -67,7 +67,7 @@ export default function WorkspaceSwitcher({ id }: { id: string }) {
         aria-expanded={open}
         aria-controls="workspace-switcher"
         onClick={() => setOpen((value) => !value)}
-        className="press flex min-h-control max-w-full min-w-0 items-center gap-2 rounded-full px-3 text-left transition-colors duration-(--motion-duration-micro) hover:bg-accent-muted"
+        className="press flex min-h-control max-w-full min-w-0 items-center gap-2 rounded-control px-3 text-left transition-colors duration-(--motion-duration-micro) hover:bg-transparent-hover"
       >
         <Icon name="banner" size={20} className="shrink-0 text-fg-muted" />
         {current ? <span className="truncate text-body-strong text-fg">{current.name}</span> : <Skeleton className="h-4 w-32" />}
@@ -88,7 +88,7 @@ export default function WorkspaceSwitcher({ id }: { id: string }) {
                   href={`/space?id=${space.id}`}
                   aria-current={space.id === id ? "page" : undefined}
                   className={cx(
-                    "flex min-h-control items-center gap-3 px-4 py-2 transition-colors duration-(--motion-duration-micro) hover:bg-accent-muted",
+                    "flex min-h-control items-center gap-3 px-4 py-2 transition-colors duration-(--motion-duration-micro) hover:bg-transparent-hover",
                     space.id === id && "bg-accent-muted",
                   )}
                 >
@@ -109,12 +109,12 @@ export default function WorkspaceSwitcher({ id }: { id: string }) {
               setOpen(false);
               openCode();
             }}
-            className="flex min-h-control items-center gap-3 px-4 text-left text-body text-fg hover:bg-accent-muted"
+            className="flex min-h-control items-center gap-3 px-4 text-left text-body text-fg hover:bg-transparent-hover"
           >
             <Icon name="mail" size={20} className="text-fg-muted" />
             초대 코드로 참여
           </button>
-          <Link href="/workspaces" className="flex min-h-control items-center gap-3 px-4 text-body text-fg hover:bg-accent-muted">
+          <Link href="/workspaces" className="flex min-h-control items-center gap-3 px-4 text-body text-fg hover:bg-transparent-hover">
             <Icon name="spaces" size={20} className="text-fg-muted" />
             전체 워크스페이스
           </Link>

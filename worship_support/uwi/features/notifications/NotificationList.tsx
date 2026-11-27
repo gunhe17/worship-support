@@ -11,11 +11,12 @@ import { say } from "@/lib/messages";
 import { ago } from "@/lib/time";
 import Avatar from "@/ui/Avatar";
 import Button from "@/ui/Button";
-import { Chip } from "@/ui/PeopleRows";
 import Icon from "@/ui/Icon";
+import Label from "@/ui/Label";
 import Popup, { type Confirm } from "@/ui/Popup";
 import { burst } from "@/ui/burst";
-import { toast } from "@/ui/Toaster";
+import { flash } from "@/lib/flash";
+import { announce } from "@/ui/Announcer";
 
 const category: Record<string, string> = {
   FRIEND_REQUEST: "친구 요청",
@@ -72,7 +73,7 @@ export default function NotificationList({
     try {
       await run();
     } catch (failure) {
-      toast(say(failure), "error");
+      flash(say(failure), "critical");
       onReload();
     } finally {
       setBusy(null);
@@ -87,7 +88,7 @@ export default function NotificationList({
         await api.respondFriend(notice.target_id!, kind === "accept" ? "accept" : "end");
         onSettle(notice.id, kind === "accept" ? "accepted" : "closed");
         emit("friends");
-        toast(done[kind](name));
+        announce(done[kind](name));
         if (kind === "accept") burst();
       },
     });
@@ -110,7 +111,7 @@ export default function NotificationList({
         onSettle(notice.id, answer === "accept" ? "accepted" : "declined");
         emit("workspaces");
         emit("notifications");
-        toast(answer === "accept" ? `‘${answered.workspace.name}’ 워크스페이스에 참여했어요` : "초대를 거절했어요");
+        announce(answer === "accept" ? `‘${answered.workspace.name}’ 워크스페이스에 참여했어요` : "초대를 거절했어요");
         if (answer === "accept") burst();
       },
     });
@@ -120,12 +121,12 @@ export default function NotificationList({
     act(notice, async () => {
       const found = await api.restoreMember(notice.target_id!);
       setRestored((current) => new Set(current).add(notice.id));
-      toast(`이전 권한을 되살렸어요 · 그룹 ${found.groups}개 · 문서 ${found.grants}개`);
+      flash(`이전 권한을 되살렸어요 · 그룹 ${found.groups}개 · 문서 ${found.grants}개`);
     });
 
   return (
     <>
-      <ul className={cx("divide-y divide-line", compact ? "" : "overflow-hidden rounded-md border border-line bg-canvas shadow-resting")}>
+      <ul className={cx("divide-y divide-line", compact ? "" : "overflow-hidden rounded-md border border-line bg-canvas")}>
         {items.map((notice) => {
           const done = notice.action_state && notice.action_state !== "pending" ? result[notice.kind]?.[notice.action_state] : null;
           const fresh = unread.has(notice.id);
@@ -138,7 +139,7 @@ export default function NotificationList({
                   onClick={() => setPerson(notice.actor)}
                   className="press shrink-0 self-start rounded-full transition-opacity duration-(--motion-duration-micro) hover:opacity-80"
                 >
-                  <Avatar size={36} />
+                  <Avatar size={40} />
                 </button>
               ) : (
                 <span className="mt-0.5 shrink-0 text-fg-muted">
@@ -154,39 +155,39 @@ export default function NotificationList({
                 </p>
                 {notice.action_state === "pending" && notice.kind === "FRIEND_REQUEST" ? (
                   <div className="mt-3 flex flex-wrap gap-2">
-                    <Button variant="secondary" size="compact" onClick={() => friend(notice, "delete")}>
+                    <Button variant="default" size="small" onClick={() => friend(notice, "delete")}>
                       삭제
                     </Button>
-                    <Button variant="primary" size="compact" onClick={() => friend(notice, "accept")}>
+                    <Button variant="primary" size="small" onClick={() => friend(notice, "accept")}>
                       수락
                     </Button>
                   </div>
                 ) : null}
                 {notice.action_state === "pending" && notice.kind === "WORKSPACE_INVITE" ? (
                   <div className="mt-3 flex flex-wrap gap-2">
-                    <Button variant="secondary" size="compact" onClick={() => invite(notice, "decline")}>
+                    <Button variant="default" size="small" onClick={() => invite(notice, "decline")}>
                       거절
                     </Button>
-                    <Button variant="primary" size="compact" onClick={() => invite(notice, "accept")}>
+                    <Button variant="primary" size="small" onClick={() => invite(notice, "accept")}>
                       참여하기
                     </Button>
                   </div>
                 ) : null}
                 {notice.kind === "MEMBER_RETURNED" && !restored.has(notice.id) ? (
                   <div className="mt-3">
-                    <Button variant="secondary" size="compact" busy={busy === notice.id} busyLabel="되살리는 중" onClick={() => restore(notice)}>
+                    <Button variant="default" size="small" busy={busy === notice.id} busyLabel="되살리는 중" onClick={() => restore(notice)}>
                       이전 권한 되살리기
                     </Button>
                   </div>
                 ) : null}
                 {restored.has(notice.id) ? (
                   <div className="mt-2">
-                    <Chip tone="success">권한 되살림</Chip>
+                    <Label tone="success">권한 되살림</Label>
                   </div>
                 ) : null}
                 {done ? (
                   <div className="mt-2">
-                    <Chip tone={done.tone}>{done.label}</Chip>
+                    <Label tone={done.tone}>{done.label}</Label>
                   </div>
                 ) : null}
               </div>

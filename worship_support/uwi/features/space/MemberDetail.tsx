@@ -62,24 +62,24 @@ export default function MemberDetail({
 
       {member.me ? (
         member.role === "MANAGER" ? null : (
-          <Button variant="secondary" href={`/space/participation?id=${workspaceId}`} className="self-start">
+          <Button variant="default" href={`/space/participation?id=${workspaceId}`} className="self-start">
             내 참여 설정으로 가기
             <Icon name="arrowRight" size={18} />
           </Button>
         )
       ) : member.relation === "none" ? (
-        <Button variant="secondary" onClick={() => onRequestFriend(member)} className="self-start">
+        <Button variant="default" onClick={() => onRequestFriend(member)} className="self-start">
           친구 요청 보내기
         </Button>
       ) : member.relation === "received" ? (
-        <Button variant="secondary" href="/friends" className="self-start">
+        <Button variant="default" href="/friends" className="self-start">
           받은 친구 요청 보기
         </Button>
       ) : null}
 
       {removable ? (
         <div className="border-t border-line pt-6">
-          <Button variant="dangerQuiet" onClick={() => onRemove(member)} className="-ml-4">
+          <Button variant="danger" onClick={() => onRemove(member)} >
             워크스페이스에서 내보내기
           </Button>
         </div>

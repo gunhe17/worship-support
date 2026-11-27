@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 
 import { api, type Friends, type InviteRow, type Member } from "@/lib/api";
@@ -17,7 +16,7 @@ import { Name } from "@/ui/ListRow";
 import { RowSkeleton } from "@/ui/Skeleton";
 import Tabs from "@/ui/Tabs";
 import TextInput from "@/ui/TextInput";
-import { toast } from "@/ui/Toaster";
+import InlineMessage, { type InlineTone } from "@/ui/InlineMessage";
 
 type Tab = "friend" | "email" | "link";
 type Pending = { title: string; detail?: string; action: string; danger?: boolean; run: () => Promise<void> };
@@ -45,6 +44,7 @@ export default function InvitePanel({
   const [pending, setPending] = useState<Pending | null>(null);
   const [busy, setBusy] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
+  const [message, setMessage] = useState<{ place: Tab; tone: InlineTone; text: string } | null>(null);
 
   useEffect(() => {
     api
@@ -89,6 +89,10 @@ export default function InvitePanel({
   };
 
   const inviteFriends = () => {
+    if (picked.size === 0) {
+      setMessage({ place: "friend", tone: "critical", text: "초대할 친구를 골라 주세요" });
+      return;
+    }
     const names = candidates.filter((friend) => picked.has(friend.user_id)).map((friend) => friend.person!.name);
     ask({
       title: `${picked.size}명에게 초대를 보낼까요?`,
@@ -96,7 +100,7 @@ export default function InvitePanel({
       action: "초대 보내기",
       run: async () => {
         await api.inviteFriends(workspace.id, [...picked]);
-        toast(`${picked.size}명에게 초대를 보냈어요`);
+        setMessage({ place: "friend", tone: "success", text: `${picked.size}명에게 초대를 보냈어요` });
         setPicked(new Set());
         emit("workspaces");
       },
@@ -115,7 +119,7 @@ export default function InvitePanel({
       action: "메일 보내기",
       run: async () => {
         await api.inviteEmails(workspace.id, [value]);
-        toast("초대 메일을 보냈어요");
+        setMessage({ place: "email", tone: "success", text: `${value}에 초대 메일을 보냈어요` });
         setEmail("");
         emit("workspaces");
       },
@@ -126,11 +130,10 @@ export default function InvitePanel({
     try {
       const link = await api.link(workspace.id);
       const copied = await copy(`${window.location.origin}/join?token=${link.token}`);
-      if (copied) toast(link.created ? "링크를 만들고 복사했어요" : "링크를 복사했어요");
-      else toast("복사하지 못했어요", "error");
+      setMessage(copied ? { place: "link", tone: "success", text: link.created ? "링크를 만들고 복사했어요" : "링크를 복사했어요" } : { place: "link", tone: "critical", text: "복사하지 못했어요" });
       onChanged();
     } catch (failure) {
-      toast(say(failure), "error");
+      setMessage({ place: "link", tone: "critical", text: say(failure) });
     }
   };
 
@@ -142,7 +145,7 @@ export default function InvitePanel({
       danger: mode === "disable",
       run: async () => {
         await api.replaceLink(workspace.id, mode);
-        toast(mode === "replace" ? "새 링크로 바꿨어요. 다시 복사해 주세요" : "초대 링크를 껐어요");
+        setMessage({ place: "link", tone: "success", text: mode === "replace" ? "새 링크로 바꿨어요. 다시 복사해 주세요" : "초대 링크를 껐어요" });
       },
     });
 
@@ -160,7 +163,7 @@ export default function InvitePanel({
           </p>
         ) : null}
         <div className="flex flex-col-reverse gap-2 md:flex-row md:justify-end">
-          <Button variant="secondary" onClick={() => setPending(null)} disabled={busy} className="w-full md:w-auto">
+          <Button variant="default" onClick={() => setPending(null)} disabled={busy} className="w-full md:w-auto">
             돌아가기
           </Button>
           <Button variant={pending.danger ? "danger" : "primary"} onClick={confirmPending} busy={busy} busyLabel="보내는 중" className="w-full md:w-auto" autoFocus>
@@ -207,7 +210,7 @@ export default function InvitePanel({
                       onClick={() => (invited ? undefined : toggle(friend.user_id))}
                       className={cx(
                         "flex min-h-control w-full items-center gap-3 px-4 py-2 text-left transition-colors duration-(--motion-duration-micro)",
-                        invited ? "cursor-default" : "hover:bg-accent-muted",
+                        invited ? "cursor-default" : "hover:bg-transparent-hover",
                       )}
                     >
                       <span className="flex min-w-0 flex-1 items-center gap-2 text-body text-fg">
@@ -221,14 +224,15 @@ export default function InvitePanel({
             </ul>
           ) : null}
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <Link href="/friends?add=1" className="press inline-flex min-h-touch items-center gap-1 rounded-full px-1 text-body-strong text-fg-accent hover:underline">
+            <Button variant="link" href="/friends?add=1">
               <Icon name="userPlus" size={16} />
               친구 추가
-            </Link>
-            <Button variant="primary" disabled={picked.size === 0} onClick={inviteFriends}>
-              {picked.size === 0 ? "초대할 친구를 골라 주세요" : `${picked.size}명 초대하기`}
+            </Button>
+            <Button variant="primary" onClick={inviteFriends}>
+              {picked.size === 0 ? "초대하기" : `${picked.size}명 초대하기`}
             </Button>
           </div>
+          {message?.place === "friend" ? <InlineMessage tone={message.tone}>{message.text}</InlineMessage> : null}
         </div>
       ) : null}
 
@@ -250,10 +254,11 @@ export default function InvitePanel({
             autoComplete="email"
           />
           <div className="flex justify-end">
-            <Button variant="primary" onClick={inviteEmail} disabled={!email.trim()}>
+            <Button variant="primary" onClick={inviteEmail}>
               초대 메일 보내기
             </Button>
           </div>
+          {message?.place === "email" ? <InlineMessage tone={message.tone}>{message.text}</InlineMessage> : null}
         </div>
       ) : null}
 
@@ -264,7 +269,7 @@ export default function InvitePanel({
             {linkEnabled ? (
               <div className="flex flex-wrap gap-1">
                 <IconButton icon="refresh" label="새 링크 만들기 (이전 링크는 더 쓸 수 없어요)" onClick={() => replaceLink("replace")} />
-                <Button variant="dangerQuiet" size="compact" onClick={() => replaceLink("disable")}>
+                <Button variant="danger" size="small" onClick={() => replaceLink("disable")}>
                   링크 끄기
                 </Button>
               </div>
@@ -276,6 +281,7 @@ export default function InvitePanel({
               링크 복사
             </Button>
           </div>
+          {message?.place === "link" ? <InlineMessage tone={message.tone}>{message.text}</InlineMessage> : null}
         </div>
       ) : null}
     </div>

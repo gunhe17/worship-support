@@ -21,8 +21,8 @@ import Skeleton, { RowSkeleton } from "@/ui/Skeleton";
 import { Blocked, Failed } from "@/ui/State";
 import Surface from "@/ui/Surface";
 import TextInput from "@/ui/TextInput";
-import { toast } from "@/ui/Toaster";
 import useLoad from "@/ui/useLoad";
+import { announce } from "@/ui/Announcer";
 
 const providers: Record<string, string> = { GOOGLE: "Google", KAKAO: "카카오", APPLE: "Apple" };
 
@@ -48,7 +48,7 @@ export default function Settings() {
     try {
       await api.rename(name.trim());
       setRenaming(false);
-      toast("이름을 바꿨어요");
+      announce("이름을 바꿨어요");
       await reload();
     } catch (failure) {
       setNameError(say(failure));
@@ -66,7 +66,7 @@ export default function Settings() {
       danger: true,
       run: async () => {
         await api.revokeDevice(device.id);
-        toast("그 기기에서 로그아웃했어요");
+        announce("그 기기에서 로그아웃했어요");
         await devices.reload();
       },
     });
@@ -82,8 +82,8 @@ export default function Settings() {
             title="프로필"
             trailing={
               <Button
-                variant="quiet"
-                size="compact"
+                variant="invisible"
+                size="small"
                 disabled={!data}
                 onClick={() => {
                   setName(data?.name ?? "");
@@ -97,8 +97,8 @@ export default function Settings() {
             }
             className="mb-3"
           />
-          <div className="flex items-center gap-5 rounded-md border border-line bg-canvas p-6 shadow-resting">
-          {data ? <Avatar size={56} /> : <Skeleton className="size-14 rounded-full" />}
+          <div className="flex items-center gap-5 rounded-md border border-line bg-canvas p-6">
+          {data ? <Avatar size={48} /> : <Skeleton className="size-14 rounded-full" />}
           <dl className="grid min-w-0 flex-1 grid-cols-[auto_1fr] gap-x-6 gap-y-3 text-body">
             <dt className="text-fg-muted">이름</dt>
             <dd className="min-w-0 break-words text-fg">{loading && !data ? <Skeleton className="h-5 w-24" /> : data?.name}</dd>
@@ -142,7 +142,7 @@ export default function Settings() {
                     <p className="text-body text-fg-muted">{device.current ? "지금 이 기기" : `마지막 사용 ${ago(device.last_used_at)}`}</p>
                   </div>
                   {device.current ? null : (
-                    <Button variant="quiet" size="compact" onClick={() => revoke(device)}>
+                    <Button variant="invisible" size="small" onClick={() => revoke(device)}>
                       로그아웃
                     </Button>
                   )}
@@ -151,7 +151,7 @@ export default function Settings() {
             </Surface>
           ) : null}
           {devices.data && devices.data.length > 5 ? (
-            <Button variant="quiet" size="compact" className="mt-2 -ml-2" onClick={() => setAllDevices((open) => !open)}>
+            <Button variant="invisible" size="small" className="mt-2 -ml-2" onClick={() => setAllDevices((open) => !open)}>
               <Icon name="chevronDown" size={18} className={allDevices ? "rotate-180" : undefined} />
               {allDevices ? "접기" : `전체 ${devices.data.length}대 보기`}
             </Button>
@@ -174,7 +174,7 @@ export default function Settings() {
           </h2>
           <div className="mt-3 flex flex-col items-start gap-1">
             <Button
-              variant="dangerQuiet"
+              variant="danger"
               onClick={() =>
                 setConfirm({
                   title: "로그아웃할까요?",
@@ -187,12 +187,12 @@ export default function Settings() {
                   },
                 })
               }
-              className="-ml-4"
+              
             >
               로그아웃
             </Button>
             <Button
-              variant="dangerQuiet"
+              variant="danger"
               onClick={() =>
                 setConfirm({
                   title: "탈퇴할까요?",
@@ -206,7 +206,7 @@ export default function Settings() {
                   },
                 })
               }
-              className="-ml-4"
+              
             >
               탈퇴하기
             </Button>
@@ -224,7 +224,7 @@ export default function Settings() {
         description="다른 사람이 알아볼 수 있는 이름을 써 주세요"
         footer={
           <>
-            <Button variant="secondary" onClick={() => setRenaming(false)} disabled={saving} className="w-full md:w-auto">
+            <Button variant="default" onClick={() => setRenaming(false)} disabled={saving} className="w-full md:w-auto">
               취소
             </Button>
             <Button variant="primary" onClick={saveName} busy={saving} busyLabel="저장하는 중" className="w-full md:w-auto">

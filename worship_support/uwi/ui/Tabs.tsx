@@ -24,7 +24,7 @@ export default function Tabs<T extends string>({
     buttons.current[next]?.focus();
   };
   return (
-    <div role="tablist" aria-label={label} className="flex gap-1 rounded-control bg-neutral-muted p-1">
+    <div role="tablist" aria-label={label} className="flex gap-1 rounded-control border border-line bg-control p-0.5">
       {tabs.map((tab, index) => {
         const active = tab.value === value;
         return (
@@ -50,8 +50,8 @@ export default function Tabs<T extends string>({
               }
             }}
             className={cx(
-              "press min-h-control-compact flex-1 rounded-control px-3 text-body-strong transition-colors duration-(--motion-duration-micro)",
-              active ? "bg-canvas text-fg" : "text-fg-muted hover:text-fg",
+              "press min-h-control-compact flex-1 rounded-control px-3 text-body font-medium transition-colors duration-(--motion-duration-micro)",
+              active ? "border border-line-emphasis bg-canvas text-fg shadow-button" : "border border-transparent text-fg-muted hover:bg-transparent-hover hover:text-fg",
             )}
           >
             {tab.label}

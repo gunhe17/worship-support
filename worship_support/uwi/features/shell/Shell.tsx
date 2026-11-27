@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 
 import CodeDialog from "@/features/join/CodeDialog";
 import Drawer from "@/features/shell/Drawer";
+import FlashBanner from "@/features/shell/FlashBanner";
 import GlobalHeader from "@/features/shell/GlobalHeader";
 import NotificationPanel from "@/features/shell/NotificationPanel";
 import { ShellContext, type ShellState } from "@/features/shell/ShellContext";
@@ -82,7 +83,7 @@ function Frame({ children }: { children: React.ReactNode }) {
     <ShellContext.Provider value={state}>
       <a
         href="#main"
-        className="sr-only z-[70] rounded-md bg-canvas px-4 py-3 text-body-strong text-fg shadow-floating focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
+        className="sr-only z-70 rounded-md bg-canvas px-4 py-3 text-body-strong text-fg shadow-floating focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
       >
         본문으로 건너뛰기
       </a>
@@ -101,6 +102,7 @@ function Frame({ children }: { children: React.ReactNode }) {
         <div className="flex min-w-0 flex-1 flex-col">
           <GlobalHeader />
           <main id="main" tabIndex={-1} className="min-w-0 flex-1 outline-none">
+            <FlashBanner />
             {children}
           </main>
         </div>

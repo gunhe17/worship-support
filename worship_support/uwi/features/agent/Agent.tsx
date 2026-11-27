@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { useShell } from "@/features/shell/ShellContext";
 import { cx } from "@/lib/cx";
 import Icon from "@/ui/Icon";
+import Label from "@/ui/Label";
 
 type Message = { id: number; from: "me" | "agent"; text: string };
 
@@ -170,7 +171,7 @@ export default function Agent() {
           />
           {text ? null : preview ? (
             <span id="agent-example" className="enter-fade pointer-events-none absolute top-3 right-3 left-11 text-body text-fg-muted">
-              <span className="mr-2 inline-flex rounded-full border border-line px-2 text-caption text-fg-muted">예시</span>
+              <Label className="mr-2">예시</Label>
               {preview.prompt}
             </span>
           ) : (
@@ -185,7 +186,7 @@ export default function Agent() {
               <button
                 type="button"
                 onClick={adopt}
-                className="press inline-flex min-h-control-compact items-center gap-1.5 rounded-full bg-accent-muted px-3 text-body-strong font-semibold text-fg-accent transition-colors duration-(--motion-duration-micro) hover:bg-accent-muted"
+                className="press inline-flex min-h-control-compact items-center gap-1.5 rounded-full bg-accent-muted px-3 text-body-strong font-semibold text-fg-accent transition-colors duration-(--motion-duration-micro) hover:bg-transparent-hover"
               >
                 이 예시 쓰기
                 <kbd className="hidden rounded-xs border border-current/30 px-1 font-sans text-caption md:inline">Tab</kbd>
@@ -193,7 +194,7 @@ export default function Agent() {
               <button
                 type="button"
                 onClick={() => setExample(null)}
-                className="press inline-flex min-h-control-compact items-center rounded-full px-3 text-body-strong font-medium text-fg-muted transition-colors duration-(--motion-duration-micro) hover:bg-accent-muted hover:text-fg"
+                className="press inline-flex min-h-control-compact items-center rounded-full px-3 text-body-strong font-medium text-fg-muted transition-colors duration-(--motion-duration-micro) hover:bg-transparent-hover hover:text-fg"
               >
                 예시 닫기
               </button>
@@ -260,7 +261,7 @@ export default function Agent() {
                   aria-pressed={example === index}
                   onClick={() => show(index)}
                   className={cx(
-                    "press inline-flex min-h-control items-center gap-2 rounded-full border px-4 text-body-strong font-medium shadow-resting backdrop-blur-[12px] transition-[border-color,background-color,translate] duration-(--motion-duration-micro) hover:-translate-y-0.5",
+                    "press inline-flex min-h-control items-center gap-2 rounded-full border px-4 text-body-strong font-medium shadow-resting backdrop-blur-glass transition-[border-color,background-color,translate] duration-(--motion-duration-micro) hover:-translate-y-0.5",
                     example === index ? "border-line-accent bg-accent-muted text-fg-accent" : "border-line bg-canvas/70 text-fg hover:border-line-accent",
                   )}
                 >

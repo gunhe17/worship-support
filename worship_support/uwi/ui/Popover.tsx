@@ -63,7 +63,7 @@ export default function Popover({
       role="region"
       aria-label={label}
       className={cx(
-        "absolute top-full z-40 mt-2 rounded-md border border-line bg-canvas shadow-floating",
+        "absolute top-full z-40 mt-1 rounded-sm bg-canvas py-2 shadow-floating-small",
         align === "end" ? "right-0" : "left-0",
         leaving ? "exit-fade" : "enter-fade",
         className,

@@ -7,7 +7,7 @@ import { say } from "@/lib/messages";
 import Button from "@/ui/Button";
 import Dialog from "@/ui/Dialog";
 import TextInput from "@/ui/TextInput";
-import { toast } from "@/ui/Toaster";
+import { announce } from "@/ui/Announcer";
 
 export default function NewDocumentDialog({
   open,
@@ -39,7 +39,7 @@ export default function NewDocumentDialog({
     setBusy(true);
     try {
       const made = await api.createDocument(workspace.id, name.trim());
-      toast(`‘${made.name}’ 문서를 만들었어요`);
+      announce(`‘${made.name}’ 문서를 만들었어요`);
       onCreated(made.id);
       onClose();
     } catch (failure) {
@@ -58,7 +58,7 @@ export default function NewDocumentDialog({
       description={`‘${workspace.name}’ 워크스페이스`}
       footer={
         <>
-          <Button variant="secondary" onClick={onClose} disabled={busy} className="w-full md:w-auto">
+          <Button variant="default" onClick={onClose} disabled={busy} className="w-full md:w-auto">
             취소
           </Button>
           <Button variant="primary" onClick={create} busy={busy} busyLabel="만드는 중" className="w-full md:w-auto">

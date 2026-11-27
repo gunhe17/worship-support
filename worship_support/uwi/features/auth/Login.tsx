@@ -54,9 +54,9 @@ export default function Login() {
       </section>
 
       <section className="flex items-center justify-center px-4 py-16">
-        <div className="w-full max-w-[400px]">
+        <div className="w-full max-w-100">
           <p className="text-title-small font-semibold tracking-tight text-fg lg:hidden">Worship</p>
-          <div className="mt-6 rounded-lg border border-line bg-canvas p-6 shadow-resting md:p-8 lg:mt-0">
+          <div className="mt-6 rounded-lg border border-line bg-canvas p-6 md:p-8 lg:mt-0">
             <h1 className="text-title-medium tracking-tight text-fg">시작하기</h1>
             <p className="mt-1.5 text-body text-fg-muted">Google 또는 카카오 계정으로 바로 시작해요</p>
 
@@ -64,7 +64,7 @@ export default function Login() {
               <button
                 type="button"
                 onClick={() => setPending("Google")}
-                className="press flex min-h-[46px] w-full items-center justify-center gap-2.5 rounded-full border border-line bg-canvas px-5 text-body-strong text-fg shadow-resting transition-[border-color] duration-(--motion-duration-micro) hover:border-line-emphasis"
+                className="press flex min-h-control w-full items-center justify-center gap-2.5 rounded-control border border-line bg-canvas px-5 text-body-strong text-fg transition-[border-color] duration-(--motion-duration-micro) hover:border-line-emphasis"
               >
                 <GoogleMark />
                 Google로 계속하기
@@ -72,7 +72,7 @@ export default function Login() {
               <button
                 type="button"
                 onClick={() => setPending("카카오")}
-                className="press flex min-h-[46px] w-full items-center justify-center gap-2.5 rounded-full bg-[#FEE500] px-5 text-body-strong text-black/85 transition-[filter] duration-(--motion-duration-micro) hover:brightness-95"
+                className="press flex min-h-control w-full items-center justify-center gap-2.5 rounded-control bg-kakao px-5 text-body-strong text-kakao-fg transition-[filter] duration-(--motion-duration-micro) hover:brightness-95"
               >
                 <KakaoMark />
                 카카오로 계속하기
@@ -103,15 +103,9 @@ export default function Login() {
                 <ul className="flex flex-wrap gap-1.5">
                   {demoPeople.map((person) => (
                     <li key={person.email}>
-                      <button
-                        type="button"
-                        disabled={busy}
-                        onClick={() => submit(person)}
-                        title={person.email}
-                        className="press min-h-8 rounded-full border border-line px-3 text-body text-fg transition-colors duration-(--motion-duration-micro) hover:border-line-emphasis hover:bg-accent-muted"
-                      >
+                      <Button size="small" disabled={busy} onClick={() => submit(person)} title={person.email}>
                         {person.name}
-                      </button>
+                      </Button>
                     </li>
                   ))}
                 </ul>
@@ -138,7 +132,7 @@ function GoogleMark() {
 function KakaoMark() {
   return (
     <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-      <path fill="#000000" d="M12 3C6.48 3 2 6.5 2 10.82c0 2.8 1.88 5.25 4.7 6.63-.2.76-.74 2.75-.85 3.18-.13.53.2.52.41.38.17-.11 2.67-1.81 3.75-2.55.65.1 1.31.15 1.99.15 5.52 0 10-3.5 10-7.79S17.52 3 12 3z" />
+      <path fill="currentColor" d="M12 3C6.48 3 2 6.5 2 10.82c0 2.8 1.88 5.25 4.7 6.63-.2.76-.74 2.75-.85 3.18-.13.53.2.52.41.38.17-.11 2.67-1.81 3.75-2.55.65.1 1.31.15 1.99.15 5.52 0 10-3.5 10-7.79S17.52 3 12 3z" />
     </svg>
   );
 }

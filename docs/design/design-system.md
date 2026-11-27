@@ -224,16 +224,88 @@ Primer와 다르게 할 수 있는 근거는 다섯뿐이다.
 - Checkbox: 개별 체크박스에 오류 표시를 따로 두지 않는다. 우리: 친구 초대 목록 선택. → 5단계 Check.
 - SegmentedControl(친구·이메일 전환): 2~5개, 명사 라벨, 고른 것을 다시 눌러도 풀리지 않음. 우리: 2개 명사 라벨. 같음.
 
-## 9. 토큰과 클래스 이름
+## 9. 토큰과 부품
 
-값은 `uwi/app/tokens.css` 한 곳에 Primer 이름으로 둔다. 화면 코드는 아래 Tailwind 클래스만 쓴다. 옛 이름은 모두 지웠고 `uwi/check/design_guard.py`가 다시 쓰이지 않는지 검사한다.
+값은 `uwi/app/tokens.css` 한 곳에 Primer 이름으로 둔다. 화면 코드는 아래 클래스와 `uwi/ui/` 부품만 쓴다. `uwi/check/design_guard.py`가 옛 이름, tokens.css 밖의 색 값, 숫자로 직접 쓴 새 크기, 토큰 밖의 글자 크기·모서리·그림자를 막고, 라이트·다크 대비를 계산한다.
 
-- 글자색: `text-fg`(옛 ink), `text-fg-muted`(옛 secondary·muted를 하나로), `text-fg-accent`(옛 accent-text), `text-fg-success` `text-fg-danger` `text-fg-attention`(옛 warning), `text-on-emphasis`(옛 on-accent)
-- 바탕: `bg-canvas`(옛 surface), `bg-canvas-muted`(옛 page), `bg-neutral-muted`(옛 canvas), `bg-accent` `bg-accent-hover` `bg-accent-active`, `bg-accent-muted`(옛 selected·accent-tint), `bg-success-muted` `bg-danger` `bg-danger-muted` `bg-attention-muted`, `bg-backdrop`(옛 overlay)
-- 선: `border-line`, `border-line-emphasis`(옛 line-strong), `border-line-accent`(옛 accent·selected-border)
-- 글자 단계: `text-caption`(12), `text-body`(14), `text-body-strong`(14 굵게, 옛 label 13), `text-body-large`(16), `text-title-small`(16, 옛 section), `text-title-medium`(20, 옛 page-title·panel-title·number), `text-title-large`(32, 옛 display), `text-display`(40). `font-bold`는 없애고 `font-semibold`.
-- 그림자: `shadow-resting`(놓인 판, 옛 soft), `shadow-floating`(떠 있는 판, 옛 overlay), `shadow-floating-small` `shadow-floating-large`
-- 모서리: `rounded-xs`~`rounded-xl`(결정 셋의 모서리에 따라 값이 바뀜), `rounded-control`(버튼·탭 같은 컨트롤), `rounded-full`(칩·아바타)
-- 움직임: `duration-(--motion-duration-micro)` 100ms(올림·누름), short 200ms(상태 바뀜·나감), medium 300ms(들어옴). 스켈레톤은 `--loading-delay`(1초) 뒤에 나타난다.
-- 고유 표현: `--brand-*` 토큰(커버, 오브, 밤 분위기, 홈 머리, 폭죽). 카드마다 색이 다른 커버와 오브는 `.cover`, `.orb` 요소에서 계산되도록 그 선택자 안에 둔다.
+### 9.1 클래스
+
+- 글자색: `text-fg`, `text-fg-muted`, `text-fg-accent`, `text-fg-success`, `text-fg-danger`, `text-fg-attention`, `text-fg-disabled`, `text-on-emphasis`
+- 바탕: `bg-canvas`(판), `bg-canvas-muted`(페이지), `bg-neutral-muted`, `bg-control`(컨트롤 바탕) `bg-control-hover` `bg-control-active`, `bg-transparent-hover` `bg-transparent-active`(목록·투명 버튼 올림), `bg-accent` `bg-accent-hover` `bg-accent-active`, `bg-accent-muted`(선택됨), `bg-success-muted` `bg-danger` `bg-danger-muted` `bg-attention-muted`, `bg-disabled`, `bg-backdrop`
+- 선: `border-line`(기본), `border-line-emphasis`, `border-line-accent`, `border-line-success` `border-line-attention` `border-line-danger`, `border-line-*-muted`(배너), `border-line-translucent`, `border-line-disabled`
+- 글자 단계: `text-caption`(12), `text-body`(14), `text-body-strong`(14 굵게), `text-body-large`(16), `text-title-small`(16), `text-title-medium`(20), `text-title-large`(32), `text-display`(40)
+- 그림자: 떠 있는 것만. `shadow-floating-small`(메뉴), `shadow-floating`(패널), `shadow-floating-large`(대화 상자), `shadow-button`(기본·위험 버튼의 아주 옅은 바닥 선). 놓인 판은 그림자 없이 `border-line`.
+- 모서리: `rounded-xs`~`rounded-xl`, `rounded-control`(버튼·탭·선택), `rounded-small`(체크박스 3px), `rounded-full`(칩·아바타)
+- 움직임: `duration-(--motion-duration-micro)` 100ms, short 200ms, medium 300ms. 스켈레톤은 `--loading-delay` 1초 뒤.
 - 결정 셋 전환: `<html data-density="primer" data-shape="primer" data-tint="primer">`. 속성이 없으면 지금 모양(B).
+
+### 9.2 부품과 Primer 대응
+
+- `Button`: Primer Button. 종류 `primary`(주 동작 하나), `default`, `invisible`, `danger`(평소 빨간 글자, 올리면 빨간 바탕), `link`. 크기 `medium` `small`(px는 밀도 결정). 처리 중에는 `aria-disabled`와 화면 낭독기 문장, 포커스 유지.
+- `IconButton`: Primer IconButton(invisible). `label` 필수.
+- `TextInput`: Primer TextInput + FormControl. 라벨 필수, 보조 글 12px, 오류는 보조 글 대신 12px 오류 문장.
+- `Check`: Primer Checkbox 16px.
+- `Tabs`: Primer SegmentedControl. 2~5개, 명사 라벨.
+- `Dialog`: Primer Dialog. 폭 480, 안쪽 16, 닫기 버튼 필수(확인 창 제외). 좁은 화면에서 입력이 있으면 전체 화면, 없으면 아래쪽 판.
+- `Popup`: Primer ConfirmationDialog. [취소][확인], 되돌릴 수 없는 일은 `danger`.
+- `Popover`: Primer Overlay·ActionMenu. 메뉴 안에 입력칸을 넣지 않는다.
+- `ListRow`: Primer ActionList 항목. 올리면 `bg-transparent-hover`, 선택은 왼쪽 2px 주 색 선 + `bg-accent-muted`.
+- `PeopleRows`: Primer BorderBox 목록. 테두리 상자 하나에 줄 구분선.
+- `Label`: Primer Label(테두리 + 색 글자, 12px). `neutral` `accent` `success` `attention`. `CounterLabel`: Primer CounterLabel(개수).
+- `Banner`: Primer Banner. 한 페이지에 하나, 동작 둘까지.
+- `InlineMessage`: Primer InlineMessage. 동작 바로 옆의 결과·오류.
+- `announce()`(`ui/Announcer`): 화면에 결과가 보일 때 화면 낭독기에만 알린다.
+- `flash()`(`lib/flash`) + `FlashBanner`: 동작 뒤 다른 페이지로 넘어가거나 대화 상자가 닫혀 결과가 안 보일 때, 도착한 페이지 위에 배너.
+- `State.Empty`: Primer Blankslate(가운데, 그림·제목·설명·주 동작 하나). `State.Failed`: 오류 Blankslate(경고 아이콘, 다시 시도).
+- `Skeleton`: Primer SkeletonBox. 1초 넘는 기다림에만 보인다.
+- `Avatar`: 16·20·24·28·32·40·48·64만.
+- `Surface`·`Panel`·`Page`·`PageHeader`·`SectionHead`: 테두리 판, 페이지 틀, 머리. 개수는 `CounterLabel`.
+- 버튼·아이콘 버튼은 손가락 화면에서 누르는 영역이 44px(`touch-target`, Primer control-minTarget-coarse).
+
+## 10. 우리 디자인 규칙
+
+Primer 위에 우리가 더한 규칙이다. 각 규칙의 근거 번호는 1절의 근거 다섯을 가리킨다. 새 화면을 만들 때 해당 로직을 여기서 먼저 찾고, 없으면 근거와 함께 이 절에 더한다.
+
+### 10.1 고유 표현 (근거 3·5)
+
+- 주 색 아이리스(#404BE2). 주 버튼·링크·선택·포커스·탭 밑줄에 쓴다. Primer 주 버튼의 초록과 UnderlineNav의 주황 밑줄을 이것으로 바꾼다.
+- 워크스페이스 커버 그라데이션, 홈 머리, AI Agent 화면의 밤 분위기와 오브, 빈 화면의 오브, 완료 폭죽. 이 자리의 유리 버튼·빛 효과는 Primer 부품 규격의 예외다.
+- 한글 글꼴 SUIT(근거 1).
+
+### 10.2 같은 로직은 같은 UI (근거 4, 성진 11/25~26)
+
+- 추가·만들기 버튼 앞에는 + 아이콘, 사람 추가는 사람+ 아이콘.
+- 페이지 대표 동작은 머리 오른쪽 `primary` 하나. 섹션 안 추가는 섹션 머리 오른쪽 `invisible` `small`.
+- 같은 동작 버튼은 한 화면에 한 번. 위에 있으면 빈 화면에는 넣지 않는다.
+- 받은 요청은 [거절·삭제 `default`][수락 `primary`]. 친구 요청 수락은 "수락", 워크스페이스 초대 수락은 "참여하기".
+- 보낸 요청·초대의 "다시 보내기"·"요청 취소"는 `invisible` `small`.
+- 다른 페이지로 가는 항목은 오른쪽 → 화살표, 올리면 화살표가 살짝 움직인다. 그 자리에서 열리는 항목은 화살표가 없다. ⌄는 접기·펼치기와 고르기 메뉴에만.
+- 사람(아바타+이름)을 누르면 어디서나 같은 프로필 대화 상자.
+- 다른 사람에게 영향이 가는 일(친구 요청·수락·삭제·취소, 초대 참여·거절, 끊기·차단, 내보내기)은 항상 확인 창(`Popup`). Primer는 되돌릴 수 없는 일에만 확인을 묻지만 성진 11/26 결정이 앞선다.
+- 정보(종류·시간·이메일·개수)는 작은 회색 글씨, 항목의 상태·결과는 `Label`. 초록=완료·긍정, 주 색=내가 답할 것, 주황=기다림, 회색=끝남·중립. 한 섹션의 모든 줄이 같은 상태면 칩을 두지 않는다.
+- 사이드바는 Home·Workspace·친구·AI Agent 넷으로 항상 같고, 워크스페이스 안 메뉴는 위쪽 탭.
+- 테마는 설정 화면에서만 바꾼다.
+
+### 10.3 피드백 (Primer 알림 지침 그대로, 성진 11/27 승인)
+
+- 결과가 화면에 보이면 화면에는 띄우지 않고 `announce()`.
+- 저장 버튼을 누르고 같은 페이지에 머물면 버튼 옆 `InlineMessage`.
+- 결과가 안 보이는 동작(복사, 메일 보내기)은 그 동작 옆 `InlineMessage`.
+- 다른 페이지로 넘어가거나 대화 상자가 닫혀 결과가 안 보이면 `flash()` 배너.
+- 화면 아래에 떴다 사라지는 토스트는 쓰지 않는다.
+- 저장·보내기 버튼은 비활성하지 않는다. 누르면 무엇이 부족한지 `InlineMessage`나 입력칸 오류로 알린다.
+- 처리 중 버튼은 원래 색 + 회전 표시 + "~하는 중". 화면 위 진행 막대는 쓰지 않는다.
+
+### 10.4 문구 (Primer 문구 지침 + 근거 5)
+
+- 버튼은 분명한 동사("만들기", "저장", "넘기기", "~하기"). "다음"처럼 무엇이 일어나는지 모르는 말은 쓰지 않는다.
+- 조작 문구는 구어체가 아니라 명사형·동사형으로 짧게(정렬: 참여순, 이름순).
+- 느낌표, 이모지, "쉽게·그냥" 같은 말, 농담을 쓰지 않는다.
+- 라벨은 짧게, 설명은 보조 글로.
+- 사이드바 전역 메뉴 이름은 영어 "Home / Workspace"(성진 11/25).
+
+### 10.5 Primer와 다른 값 (근거와 함께)
+
+- 포커스 링은 바깥 2px(Primer 버튼은 안쪽). 주 색으로 채운 버튼 위에서도 보이게 하기 위해서다(근거 4).
+- 결정 셋(밀도·모서리·색 범위)은 5절, 회의 뒤 결정 기록.
+- 화면 폭 기준점은 Tailwind 기본(4.2).

@@ -12,7 +12,7 @@ export default function WorkspaceTile({ space, highlight }: { space: Space; high
     <Link
       href={`/space?id=${space.id}`}
       className={cx(
-        "press group flex h-full items-center gap-3.5 rounded-md border border-line bg-canvas p-3 pr-4 shadow-resting transition-[border-color,box-shadow] duration-(--motion-duration-micro) hover:border-line-accent hover:shadow-floating",
+        "press group flex h-full items-center gap-3.5 rounded-md border border-line bg-canvas p-3 pr-4 transition-[border-color,box-shadow] duration-(--motion-duration-micro) hover:border-line-accent hover:shadow-floating",
         highlight && "celebrate border-line-accent",
       )}
     >

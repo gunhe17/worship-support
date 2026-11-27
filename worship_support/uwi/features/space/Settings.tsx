@@ -24,8 +24,10 @@ import { Blocked } from "@/ui/State";
 import { Empty } from "@/ui/State";
 import Surface from "@/ui/Surface";
 import TextInput from "@/ui/TextInput";
-import { toast } from "@/ui/Toaster";
 import useLoad from "@/ui/useLoad";
+import InlineMessage from "@/ui/InlineMessage";
+import { flash } from "@/lib/flash";
+import { announce } from "@/ui/Announcer";
 
 type Data = { space: SpaceDetail; groups: Group[]; members: Member[] };
 
@@ -50,6 +52,8 @@ export default function Settings() {
   const [closing, setClosing] = useState(false);
   const [confirm, setConfirm] = useState<Confirm | null>(null);
   const [saved, setSaved] = useState(false);
+  const [unchanged, setUnchanged] = useState(false);
+  const [transferError, setTransferError] = useState<string | null>(null);
 
   useEffect(() => {
     if (data) setName(data.space.name);
@@ -67,9 +71,9 @@ export default function Settings() {
     return (
       <Page form>
         <PageHeader title="워크스페이스 설정" />
-        <div role="alert" className="flex flex-col items-start gap-4 rounded-md border border-line bg-canvas shadow-resting px-6 py-6">
+        <div role="alert" className="flex flex-col items-start gap-4 rounded-md border border-line bg-canvas px-6 py-6">
           <p className="text-body text-fg">워크스페이스 관리자만 설정을 바꿀 수 있어요</p>
-          <Button variant="secondary" href={`/space/participation?id=${id}`}>
+          <Button variant="default" href={`/space/participation?id=${id}`}>
             내 참여 설정으로 가기
             <Icon name="arrowRight" size={18} />
           </Button>
@@ -85,6 +89,10 @@ export default function Settings() {
 
   const save = () => {
     if (!data) return;
+    if (!dirty) {
+      setUnchanged(true);
+      return;
+    }
     if (!name.trim()) {
       setNameError("워크스페이스 이름을 입력해 주세요");
       return;
@@ -104,7 +112,6 @@ export default function Settings() {
         setNameError(null);
         setSaved(true);
         emit("workspaces");
-        toast("변경사항을 저장했어요");
         await reload();
       },
     });
@@ -120,7 +127,7 @@ export default function Settings() {
     try {
       await api.createGroup(id, groupName.trim());
       setGroupOpen(false);
-      toast("그룹을 만들었어요");
+      announce("그룹을 만들었어요");
       await reload();
     } catch (failure) {
       setGroupError(say(failure));
@@ -130,7 +137,11 @@ export default function Settings() {
   };
 
   const transfer = () => {
-    if (!successor || !data) return;
+    if (!data) return;
+    if (!successor) {
+      setTransferError("새 관리자를 골라 주세요");
+      return;
+    }
     setTransferOpen(false);
     setConfirm({
       title: `${successor.person?.name ?? ""}님에게 관리자를 넘길까요?`,
@@ -141,7 +152,7 @@ export default function Settings() {
       run: async () => {
         await api.transfer(id, successor.id);
         emit("workspaces");
-        toast(`${successor.person?.name ?? ""}님이 관리자가 되었어요`);
+        flash(`${successor.person?.name ?? ""}님이 관리자가 되었어요`, "success", "/space");
         router.replace(`/space?id=${id}`);
       },
     });
@@ -160,7 +171,7 @@ export default function Settings() {
       window.localStorage.removeItem("worship:last-space");
       emit("workspaces");
       router.replace("/");
-      toast(`‘${data.space.name}’ 워크스페이스를 삭제했어요`);
+      flash(`‘${data.space.name}’ 워크스페이스를 삭제했어요`, "success", "/");
     } catch (failure) {
       setCloseError(say(failure));
     } finally {
@@ -184,6 +195,7 @@ export default function Settings() {
                   setName(value);
                   setNameError(null);
                   setSaved(false);
+                  setUnchanged(false);
                 }}
                 maxLength={20}
                 hint="20자까지 쓸 수 있어요"
@@ -206,13 +218,13 @@ export default function Settings() {
                 </div>
               </div>
               <div className="flex flex-col-reverse items-stretch gap-3 border-t border-line pt-6 md:flex-row md:items-center md:justify-end">
-                {dirty ? <p className="text-body text-fg-muted md:mr-auto">저장하지 않은 변경사항이 있어요</p> : saved ? <p className="text-body text-fg-success md:mr-auto">저장했어요</p> : null}
+                {dirty ? <p className="text-body text-fg-muted md:mr-auto">저장하지 않은 변경사항이 있어요</p> : saved ? <InlineMessage className="md:mr-auto">저장했어요</InlineMessage> : unchanged ? <InlineMessage tone="unavailable" className="md:mr-auto">바뀐 내용이 없어요</InlineMessage> : null}
                 {dirty ? (
-                  <Button variant="secondary" onClick={() => { setName(original); setNameError(null); }} className="w-full md:w-auto">
+                  <Button variant="default" onClick={() => { setName(original); setNameError(null); }} className="w-full md:w-auto">
                     되돌리기
                   </Button>
                 ) : null}
-                <Button variant="primary" onClick={save} disabled={!dirty} className="w-full md:w-auto">
+                <Button variant="primary" onClick={save} className="w-full md:w-auto">
                   변경사항 저장
                 </Button>
               </div>
@@ -225,7 +237,7 @@ export default function Settings() {
               title="그룹"
               count={data.groups.length}
               trailing={
-                <Button variant="quiet" size="compact" onClick={() => { setGroupName(""); setGroupError(null); setGroupOpen(true); }}>
+                <Button variant="invisible" size="small" onClick={() => { setGroupName(""); setGroupError(null); setGroupOpen(true); }}>
                   <Icon name="plus" size={20} />새 그룹
                 </Button>
               }
@@ -264,13 +276,13 @@ export default function Settings() {
             </h2>
             <p className="mt-1 text-body text-fg-muted">구성원 모두가 더 이상 이 워크스페이스를 볼 수 없게 돼요</p>
             <Button
-              variant="dangerQuiet"
+              variant="danger"
               onClick={() => {
                 setConfirmName("");
                 setCloseError(null);
                 setCloseOpen(true);
               }}
-              className="mt-3 -ml-4"
+              className="mt-3"
             >
               워크스페이스 삭제
             </Button>
@@ -288,7 +300,7 @@ export default function Settings() {
         description={data ? `‘${data.space.name}’ 워크스페이스` : undefined}
         footer={
           <>
-            <Button variant="secondary" onClick={() => setGroupOpen(false)} disabled={groupBusy} className="w-full md:w-auto">
+            <Button variant="default" onClick={() => setGroupOpen(false)} disabled={groupBusy} className="w-full md:w-auto">
               취소
             </Button>
             <Button variant="primary" onClick={createGroup} busy={groupBusy} busyLabel="만드는 중" className="w-full md:w-auto">
@@ -307,16 +319,17 @@ export default function Settings() {
         description="새 관리자를 골라 주세요"
         footer={
           <>
-            <Button variant="secondary" onClick={() => setTransferOpen(false)} className="w-full md:w-auto">
+            <Button variant="default" onClick={() => setTransferOpen(false)} className="w-full md:w-auto">
               취소
             </Button>
-            <Button variant="primary" disabled={!successor} onClick={transfer} className="w-full md:w-auto">
-              다음
+            <Button variant="primary" onClick={transfer} className="w-full md:w-auto">
+              넘기기
             </Button>
           </>
         }
       >
         {others.length === 0 ? <p className="text-body text-fg-muted">넘길 수 있는 구성원이 없어요</p> : null}
+        {transferError ? <InlineMessage tone="critical" className="mb-3">{transferError}</InlineMessage> : null}
         {others.length > 0 ? (
           <ul role="radiogroup" aria-label="새 관리자" className="overflow-hidden rounded-md border border-line divide-y divide-line">
             {others.map((member) => (
@@ -325,8 +338,11 @@ export default function Settings() {
                   type="button"
                   role="radio"
                   aria-checked={successor?.id === member.id}
-                  onClick={() => setSuccessor(member)}
-                  className="flex min-h-control w-full items-center gap-3 px-4 py-2 text-left transition-colors duration-(--motion-duration-micro) hover:bg-accent-muted"
+                  onClick={() => {
+                    setSuccessor(member);
+                    setTransferError(null);
+                  }}
+                  className="flex min-h-control w-full items-center gap-3 px-4 py-2 text-left transition-colors duration-(--motion-duration-micro) hover:bg-transparent-hover"
                 >
                   <span className="flex min-w-0 flex-1 items-center gap-2 text-body text-fg">
                     <Name name={member.person?.name ?? ""} email={member.person?.email} duplicate={dup.has(member.person?.name ?? "")} />
@@ -346,10 +362,10 @@ export default function Settings() {
         title={data ? `‘${data.space.name}’ 워크스페이스를 삭제할까요?` : "워크스페이스 삭제"}
         footer={
           <>
-            <Button variant="secondary" onClick={() => setCloseOpen(false)} disabled={closing} className="w-full md:w-auto">
+            <Button variant="default" onClick={() => setCloseOpen(false)} disabled={closing} className="w-full md:w-auto">
               취소
             </Button>
-            <Button variant="danger" onClick={close} busy={closing} busyLabel="삭제하는 중" disabled={!data || confirmName.trim() !== data.space.name} className="w-full md:w-auto">
+            <Button variant="danger" onClick={close} busy={closing} busyLabel="삭제하는 중" className="w-full md:w-auto">
               삭제
             </Button>
           </>

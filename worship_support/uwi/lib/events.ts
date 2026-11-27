@@ -1,4 +1,4 @@
-export type Signal = "notifications" | "workspaces" | "friends" | "fresh";
+export type Signal = "notifications" | "workspaces" | "friends" | "fresh" | "flash";
 
 export function emit(signal: Signal): void {
   window.dispatchEvent(new Event(`worship:${signal}`));

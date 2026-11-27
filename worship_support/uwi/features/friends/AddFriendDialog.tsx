@@ -14,7 +14,8 @@ import IconButton from "@/ui/IconButton";
 import { Name } from "@/ui/ListRow";
 import { RowSkeleton } from "@/ui/Skeleton";
 import { burst } from "@/ui/burst";
-import { toast } from "@/ui/Toaster";
+import InlineMessage, { type InlineTone } from "@/ui/InlineMessage";
+import { announce } from "@/ui/Announcer";
 
 type Candidate = { person: Person; spaces: string[] };
 
@@ -24,6 +25,7 @@ export default function AddFriendDialog({ open, onClose, onChanged }: { open: bo
   const [pending, setPending] = useState<Candidate | null>(null);
   const [busy, setBusy] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
+  const [copied, setCopied] = useState<{ tone: InlineTone; text: string } | null>(null);
 
   useEffect(() => {
     if (!open) return;
@@ -49,11 +51,14 @@ export default function AddFriendDialog({ open, onClose, onChanged }: { open: bo
   const copyLink = async (mode: "get" | "replace") => {
     try {
       const link = await api.friendLink(mode);
-      const copied = await copy(`${window.location.origin}/friend-link?token=${link.token}`);
-      if (copied) toast(mode === "replace" ? "새 링크를 복사했어요. 전에 보낸 링크는 쓸 수 없어요" : "친구 링크를 복사했어요");
-      else toast("복사하지 못했어요", "error");
+      const done = await copy(`${window.location.origin}/friend-link?token=${link.token}`);
+      setCopied(
+        done
+          ? { tone: "success", text: mode === "replace" ? "새 링크를 복사했어요. 전에 보낸 링크는 쓸 수 없어요" : "친구 링크를 복사했어요" }
+          : { tone: "critical", text: "복사하지 못했어요" },
+      );
     } catch (failure) {
-      toast(say(failure), "error");
+      setCopied({ tone: "critical", text: say(failure) });
     }
   };
 
@@ -63,7 +68,7 @@ export default function AddFriendDialog({ open, onClose, onChanged }: { open: bo
     setActionError(null);
     try {
       const result = await api.requestFriend(pending.person.id);
-      toast(result.result === "accepted" ? `${pending.person.name}님과 친구가 되었어요` : "친구 요청을 보냈어요");
+      announce(result.result === "accepted" ? `${pending.person.name}님과 친구가 되었어요` : "친구 요청을 보냈어요");
       if (result.result === "accepted") burst();
       setCandidates((current) => current?.filter((item) => item.person.id !== pending.person.id) ?? null);
       setPending(null);
@@ -93,7 +98,7 @@ export default function AddFriendDialog({ open, onClose, onChanged }: { open: bo
             </p>
           ) : null}
           <div className="flex flex-col-reverse gap-2 md:flex-row md:justify-end">
-            <Button variant="secondary" onClick={() => setPending(null)} disabled={busy} className="w-full md:w-auto">
+            <Button variant="default" onClick={() => setPending(null)} disabled={busy} className="w-full md:w-auto">
               돌아가기
             </Button>
             <Button variant="primary" onClick={request} busy={busy} busyLabel="보내는 중" className="w-full md:w-auto" autoFocus>
@@ -115,6 +120,7 @@ export default function AddFriendDialog({ open, onClose, onChanged }: { open: bo
               </Button>
               <IconButton icon="refresh" label="새 링크 만들기 (이전 링크는 더 쓸 수 없어요)" onClick={() => copyLink("replace")} />
             </div>
+            {copied ? <InlineMessage tone={copied.tone} className="mt-2">{copied.text}</InlineMessage> : null}
           </section>
           <section aria-labelledby="same-workspace-title">
             <h3 id="same-workspace-title" className="mb-3 text-body-strong text-fg">
@@ -135,7 +141,7 @@ export default function AddFriendDialog({ open, onClose, onChanged }: { open: bo
                         {candidate.spaces.length > 1 ? `${candidate.spaces[0]} 외 ${candidate.spaces.length - 1}곳` : candidate.spaces[0]}
                       </p>
                     </div>
-                    <Button variant="secondary" size="compact" onClick={() => setPending(candidate)}>
+                    <Button variant="default" size="small" onClick={() => setPending(candidate)}>
                       친구 요청 보내기
                     </Button>
                   </li>

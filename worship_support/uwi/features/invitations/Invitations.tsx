@@ -7,15 +7,16 @@ import { api, type ReceivedInvite } from "@/lib/api";
 import { emit, on } from "@/lib/events";
 import { day } from "@/lib/time";
 import Button from "@/ui/Button";
+import Label from "@/ui/Label";
 import Page from "@/ui/Page";
 import PageHeader from "@/ui/PageHeader";
 import Popup, { type Confirm } from "@/ui/Popup";
 import { RowSkeleton } from "@/ui/Skeleton";
 import { Empty, Failed } from "@/ui/State";
-import PeopleRows, { Chip, PersonRow } from "@/ui/PeopleRows";
+import PeopleRows, { PersonRow } from "@/ui/PeopleRows";
 import { burst } from "@/ui/burst";
-import { toast } from "@/ui/Toaster";
 import useLoad from "@/ui/useLoad";
+import { announce } from "@/ui/Announcer";
 
 export default function Invitations() {
   const { data, error, loading, reload } = useLoad<ReceivedInvite[]>(async () => (await api.workspaces()).received_invites);
@@ -31,7 +32,7 @@ export default function Invitations() {
       run: async () => {
         try {
           const answered = await api.answerInvite(invite.id, choice);
-          toast(choice === "accept" ? `‘${answered.workspace.name}’ 워크스페이스에 참여했어요` : "초대를 거절했어요");
+          announce(choice === "accept" ? `‘${answered.workspace.name}’ 워크스페이스에 참여했어요` : "초대를 거절했어요");
           if (choice === "accept") burst();
         } finally {
           await reload();
@@ -57,14 +58,14 @@ export default function Invitations() {
               name={<span className="truncate">{invite.workspace.name}</span>}
               sub={`${invite.workspace.manager?.name ?? ""}님이 초대했어요 · 구성원 ${invite.workspace.member_count}명`}
               detail={<span className="text-body text-fg-muted">{day(invite.expires_at)}까지</span>}
-              status={<Chip tone="accent">초대 받음</Chip>}
+              status={<Label tone="accent">초대 받음</Label>}
               buttons
               actions={
                 <>
-                  <Button variant="secondary" size="compact" onClick={() => answer(invite, "decline")}>
+                  <Button variant="default" size="small" onClick={() => answer(invite, "decline")}>
                     거절
                   </Button>
-                  <Button variant="primary" size="compact" onClick={() => answer(invite, "accept")}>
+                  <Button variant="primary" size="small" onClick={() => answer(invite, "accept")}>
                     참여하기
                   </Button>
                 </>

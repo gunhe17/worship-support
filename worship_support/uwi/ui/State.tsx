@@ -1,8 +1,10 @@
 import Button from "@/ui/Button";
 import Icon from "@/ui/Icon";
+import Label from "@/ui/Label";
 
 export function Empty({
   text,
+  description,
   action,
   icon,
   onAction,
@@ -10,6 +12,7 @@ export function Empty({
   children,
 }: {
   text: string;
+  description?: string;
   action?: string;
   icon?: "plus" | "userPlus";
   onAction?: () => void;
@@ -17,14 +20,15 @@ export function Empty({
   children?: React.ReactNode;
 }) {
   return (
-    <div className="enter-fade flex flex-col items-start gap-4 rounded-md border border-dashed border-line-emphasis px-6 py-8">
-      <p className="flex items-center gap-3 text-body text-fg-muted">
-        <span aria-hidden="true" className="orb size-8 shrink-0" />
-        {text}
-      </p>
+    <div className="enter-fade flex flex-col items-center gap-4 rounded-md border border-line px-6 py-8 text-center">
+      <span aria-hidden="true" className="orb size-10 shrink-0" />
+      <div className="max-w-md">
+        <p className="text-title-small text-fg">{text}</p>
+        {description ? <p className="mt-1 text-body text-fg-muted">{description}</p> : null}
+      </div>
       {action && (onAction || href) ? (
         <Button variant="primary" onClick={onAction} href={href}>
-          {icon ? <Icon name={icon} size={18} /> : null}
+          {icon ? <Icon name={icon} size={16} /> : null}
           {action}
         </Button>
       ) : null}
@@ -35,13 +39,11 @@ export function Empty({
 
 export function Failed({ message, onRetry }: { message: string; onRetry?: () => void }) {
   return (
-    <div role="alert" className="enter-fade flex flex-col items-start gap-4 rounded-md border border-line bg-canvas px-6 py-6">
-      <p className="flex items-start gap-2 text-body text-fg">
-        <Icon name="alert" size={20} className="shrink-0 text-fg-danger" />
-        {message}
-      </p>
+    <div role="alert" className="enter-fade flex flex-col items-center gap-4 rounded-md border border-line bg-canvas px-6 py-8 text-center">
+      <Icon name="alert" size={24} className="shrink-0 text-fg-danger" />
+      <p className="text-body text-fg">{message}</p>
       {onRetry ? (
-        <Button variant="secondary" onClick={onRetry}>
+        <Button variant="default" onClick={onRetry}>
           다시 시도
         </Button>
       ) : null}
@@ -52,7 +54,7 @@ export function Failed({ message, onRetry }: { message: string; onRetry?: () => 
 export function Blocked({ text }: { text: string }) {
   return (
     <p className="flex items-center gap-2 text-body text-fg-muted">
-      <span className="rounded-full border border-line px-2 text-caption text-fg-muted">준비 중</span>
+      <Label>준비 중</Label>
       {text}
     </p>
   );

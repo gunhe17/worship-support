@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 
 import Shell from "@/features/shell/Shell";
-import Toaster from "@/ui/Toaster";
+import Announcer from "@/ui/Announcer";
 
 import "./globals.css";
 
@@ -35,7 +35,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <Shell>{children}</Shell>
-        <Toaster />
+        <Announcer />
       </body>
     </html>
   );

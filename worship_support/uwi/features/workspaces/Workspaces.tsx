@@ -11,7 +11,7 @@ import { on } from "@/lib/events";
 import AdminBadge from "@/ui/AdminBadge";
 import Button from "@/ui/Button";
 import Icon from "@/ui/Icon";
-import Notice from "@/ui/Notice";
+import Banner from "@/ui/Banner";
 import Page from "@/ui/Page";
 import PageHeader from "@/ui/PageHeader";
 import { Empty, Failed } from "@/ui/State";
@@ -127,7 +127,7 @@ export default function Workspaces() {
           count={data ? `${spaces.length}개` : undefined}
           actions={
             <>
-              <Button variant="secondary" onClick={() => openCode()}>
+              <Button variant="default" onClick={() => openCode()}>
                 초대 코드로 참여
               </Button>
               <Button variant="primary" href="/new-space">
@@ -139,7 +139,7 @@ export default function Workspaces() {
 
         {data && data.received_invites.length > 0 ? (
           <div className="mb-8 md:max-w-form">
-            <Notice icon="inbox" title={`받은 초대 ${data.received_invites.length}건`} action="확인하기" href="/invitations" />
+            <Banner tone="info" icon="inbox" title={`받은 초대 ${data.received_invites.length}건`} actions={<Button size="small" href="/invitations">확인하기</Button>} />
           </div>
         ) : null}
 
@@ -149,7 +149,7 @@ export default function Workspaces() {
               <span>
                 ‘<strong className="font-semibold">{submitted}</strong>’ 검색 결과 {results.length}개
               </span>
-              <Button variant="inlineLink" onClick={clear}>
+              <Button variant="link" onClick={clear}>
                 검색 지우기
               </Button>
             </p>
@@ -161,7 +161,7 @@ export default function Workspaces() {
                 <select
                   value={order}
                   onChange={(event) => pickOrder(event.target.value as Order)}
-                  className="press min-h-control-compact cursor-pointer appearance-none rounded-full border border-line bg-canvas py-1 pr-8 pl-3 text-body-strong font-medium text-fg transition-colors duration-(--motion-duration-micro) hover:border-line-emphasis"
+                  className="press min-h-control-compact cursor-pointer appearance-none rounded-control border border-line bg-canvas py-1 pr-8 pl-3 text-body-strong font-medium text-fg transition-colors duration-(--motion-duration-micro) hover:border-line-emphasis"
                 >
                   {Object.entries(orders).map(([value, label]) => (
                     <option key={value} value={value}>
@@ -213,7 +213,7 @@ export default function Workspaces() {
                         aria-selected={index === active}
                         onMouseDown={(event) => event.preventDefault()}
                         onClick={() => router.push(`/space?id=${space.id}`)}
-                        className={cx("flex min-h-control cursor-pointer items-center gap-2 px-4 py-2", index === active ? "bg-accent-muted" : "hover:bg-accent-muted")}
+                        className={cx("flex min-h-control cursor-pointer items-center gap-2 px-4 py-2", index === active ? "bg-accent-muted" : "hover:bg-transparent-hover")}
                       >
                         <span className="truncate text-body text-fg">{space.name}</span>
                         {space.role === "MANAGER" ? <AdminBadge /> : null}

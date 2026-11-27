@@ -9,6 +9,7 @@ import { api, warm, type SpaceDetail } from "@/lib/api";
 import { cx } from "@/lib/cx";
 import { on } from "@/lib/events";
 import Icon from "@/ui/Icon";
+import Label, { CounterLabel } from "@/ui/Label";
 
 export default function WorkspaceTabs() {
   const path = usePathname() ?? "/space";
@@ -70,14 +71,14 @@ export default function WorkspaceTabs() {
                 >
                   <Icon name={tab.icon} size={18} />
                   {tab.label}
-                  {"count" in tab && tab.count !== undefined ? <span className="rounded-full bg-neutral-muted px-1.5 text-caption font-semibold text-fg-muted tabular-nums">{tab.count}</span> : null}
+                  {"count" in tab && tab.count !== undefined ? <CounterLabel>{tab.count}</CounterLabel> : null}
                   <span aria-hidden="true" className={cx("absolute inset-x-2 -bottom-px h-0.5 rounded-full bg-accent transition-opacity duration-(--motion-duration-micro)", tab.active ? "opacity-100" : "opacity-0")} />
                 </Link>
               ) : (
                 <span aria-disabled="true" className="flex min-h-control cursor-default items-center gap-2 px-3 text-body font-medium text-fg-muted">
                   <Icon name={tab.icon} size={18} />
                   {tab.label}
-                  <span className="rounded-full border border-line px-2 text-caption">준비 중</span>
+                  <Label>준비 중</Label>
                 </span>
               )}
             </li>

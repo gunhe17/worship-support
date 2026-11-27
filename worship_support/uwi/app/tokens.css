@@ -28,6 +28,26 @@
   --button-primary-bgColor-hover: hsl(var(--brand-h) var(--brand-s) calc(var(--brand-l) - 6%));
   --button-primary-bgColor-active: hsl(var(--brand-h) var(--brand-s) calc(var(--brand-l) - 12%));
 
+  --control-bgColor-rest: hsl(var(--brand-h) 33% 97.5%);
+  --control-bgColor-hover: hsl(var(--brand-h) 28% 94.5%);
+  --control-bgColor-active: hsl(var(--brand-h) 26% 91.5%);
+  --control-transparent-bgColor-hover: #818b981a;
+  --control-transparent-bgColor-active: #818b9826;
+  --bgColor-disabled: #eff2f5;
+  --fgColor-disabled: #818b98;
+  --borderColor-disabled: #818b981a;
+  --borderColor-translucent: #1f232826;
+  --borderColor-success-emphasis: #1a7f37;
+  --borderColor-attention-emphasis: #9a6700;
+  --borderColor-danger-emphasis: #cf222e;
+  --borderColor-accent-muted: hsl(var(--brand-h) 90% 66% / 0.4);
+  --borderColor-success-muted: #4ac26b66;
+  --borderColor-danger-muted: #ff818266;
+  --borderColor-attention-muted: #d4a72c66;
+  --button-default-shadow-resting: 0 1px 0 0 #1f23280a;
+  --button-danger-bgColor-hover: #cf222e;
+  --button-danger-fgColor-rest: var(--fgColor-danger);
+  --button-danger-bgColor-active: #a40e26;
   --focus-outlineColor: var(--borderColor-accent-emphasis);
   --focus-outline-width: 2px;
   --focus-outline-offset: 2px;
@@ -69,6 +89,9 @@
   --density-control-compact: var(--control-medium-size);
   --density-icon-button: var(--control-large-size);
   --density-row: 56px;
+  --density-control-padding: 16px;
+  --density-compact-padding: 12px;
+  --density-compact-text: 14px;
 
   --borderRadius-small: 3px;
   --borderRadius-medium: 6px;
@@ -122,6 +145,9 @@
   --brand-hero-glow: radial-gradient(50% 90% at 100% 0%, hsl(calc(var(--brand-h) + 50) 85% 62% / 0.45), transparent 70%), radial-gradient(45% 80% at 0% 100%, hsl(calc(var(--brand-h) - 40) 85% 55% / 0.35), transparent 70%);
   --brand-agent-glow: radial-gradient(closest-side, hsl(calc(var(--brand-h) + 40) 90% 62% / 0.55), hsl(var(--brand-h) 90% 60% / 0.25) 60%, transparent);
   --skeleton-shine: hsl(var(--brand-h) 60% 92%);
+  --brand-glass-blur: 12px;
+  --kakao-bgColor: #FEE500;
+  --kakao-fgColor: #000000d9;
   --brand-burst-1: hsl(var(--brand-h) 90% 66%);
   --brand-burst-2: hsl(calc(var(--brand-h) + 50) 90% 66%);
   --brand-burst-3: hsl(calc(var(--brand-h) - 40) 90% 66%);
@@ -153,6 +179,26 @@
   --button-primary-bgColor-hover: hsl(var(--brand-h) var(--brand-s) calc(var(--brand-l) + 6%));
   --button-primary-bgColor-active: hsl(var(--brand-h) var(--brand-s) calc(var(--brand-l) - 6%));
 
+  --control-bgColor-rest: hsl(var(--brand-h) 22% 15%);
+  --control-bgColor-hover: hsl(var(--brand-h) 22% 18%);
+  --control-bgColor-active: hsl(var(--brand-h) 22% 21%);
+  --control-transparent-bgColor-hover: #656c7633;
+  --control-transparent-bgColor-active: #656c7640;
+  --bgColor-disabled: #212830;
+  --fgColor-disabled: #656c76;
+  --borderColor-disabled: #656c761a;
+  --borderColor-translucent: #ffffff26;
+  --borderColor-success-emphasis: #238636;
+  --borderColor-attention-emphasis: #9e6a03;
+  --borderColor-danger-emphasis: #da3633;
+  --borderColor-accent-muted: hsl(var(--brand-h) 100% 70% / 0.4);
+  --borderColor-success-muted: #2ea04366;
+  --borderColor-danger-muted: #f8514966;
+  --borderColor-attention-muted: #bb800966;
+  --button-default-shadow-resting: 0 0 0 0 #00000000;
+  --button-danger-bgColor-hover: #b62324;
+  --button-danger-fgColor-rest: #fa5e55;
+  --button-danger-bgColor-active: #da3633;
   --focus-outlineColor: hsl(var(--brand-h) 100% 77%);
   --overlay-backdrop-bgColor: hsl(var(--brand-h) 40% 3% / 0.65);
 
@@ -179,6 +225,9 @@
   --borderColor-default: #d1d9e0;
   --borderColor-emphasis: #818b98;
   --overlay-backdrop-bgColor: #c8d1da66;
+  --control-bgColor-rest: #f6f8fa;
+  --control-bgColor-hover: #eff2f5;
+  --control-bgColor-active: #e6eaef;
 }
 
 :root[data-theme="dark"][data-tint="primer"] {
@@ -190,6 +239,9 @@
   --borderColor-default: #3d444d;
   --borderColor-emphasis: #656c76;
   --overlay-backdrop-bgColor: #21283066;
+  --control-bgColor-rest: #212830;
+  --control-bgColor-hover: #262c36;
+  --control-bgColor-active: #2a313c;
 }
 
 :root[data-shape="primer"] {
@@ -206,6 +258,9 @@
   --density-control-compact: var(--control-small-size);
   --density-icon-button: var(--control-medium-size);
   --density-row: var(--control-xlarge-size);
+  --density-control-padding: 12px;
+  --density-compact-padding: 8px;
+  --density-compact-text: 12px;
 }
 
 .night-scope,
