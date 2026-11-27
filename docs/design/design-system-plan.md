@@ -200,6 +200,7 @@
 - 11/27 1단계 완료: 캡처 72장(~/Downloads/Worship_DesignSystem/before/), 동작 점검 5개 PASS(before/checks.txt), 점검 스크립트는 tools/. /design-check는 스켈레톤 견본을 일부러 보여 줘 준비 판정만 실패, 캡처는 정상. 다음 할 일: 2단계 Primer 원문 대조.
 - 11/27 2단계 완료: design-system.md 7절(사용 지침 7개 + 우리 규칙 19개 판정), 8절(부품 규격 17개). 근거에 '성진 확정 결정'을 다섯째로 더함. 원본은 ~/Downloads/Worship_DesignSystem/primer-source/. 성진 확인 대기: 토스트 방식(7.3), 구성원 오른쪽 패널(8 side sheet), 문구 4건(다음→만들기, 느낌표, 나중에 할게요, 삭제 확인 라벨). 다음 할 일: 3단계 토큰 교체.
 - 11/27 3단계 완료: tokens.css를 Primer 이름으로 다시 씀, 클래스 716곳 일괄 변환(옛 이름 0), 색 값은 tokens.css에만(예외: 카카오·Google 규정 색, 주소창 메타), 점검 스크립트 uwi/check/design_guard.py(문제 0, 대괄호 값 경고 43은 6단계), A·B 전환은 html data 속성. 캡처 72장 stage3/와 비교(stage3-compare/): 의도한 차이만, 도중에 커버·오브 그라데이션이 사라진 문제를 찾아 고침. 동작 점검 5개 PASS. 다음 할 일: 4단계 A·B 비교 페이지(11/28 회의), 기다리는 동안 5단계.
+- 11/27 4단계 진행: A·B 비교 페이지 게시 https://claude.ai/artifact/T95JvtAjvqpRUR5efVEYWV (화면 4개 × 라이트·다크 × 밀도·모서리·색 범위·전부 A, 캡처 ~/Downloads/Worship_DesignSystem/variants/, 다시 찍기 tools/capture_variants.py, 게시 원본 uwi/.design-compare/는 커밋하지 않음, 결정 뒤 지움). 결정 대기(11/28 회의). 다음 할 일: 결정 기록 → 고르지 않은 쪽 토큰 삭제, 그 전까지 5단계 부품.
 
 ## 7. 나중 목록 (범위 밖에서 발견한 것)
 - 11/27 참여 링크 화면(/join) 버튼 "나중에 할게요": 구어체 조작 문구 규칙 위반. 7단계 사용 지침 대조에서 함께 판정(문구 변경은 성진 확인).
