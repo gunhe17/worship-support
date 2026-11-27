@@ -40,9 +40,11 @@ export default function WorkspaceSwitcher({ id }: { id: string }) {
         });
     void load();
     const off = on("workspaces", load);
+    const offFresh = on("fresh", load);
     return () => {
       alive = false;
       off();
+      offFresh();
     };
   }, [id]);
 

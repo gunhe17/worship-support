@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
+import { on } from "@/lib/events";
 import { say } from "@/lib/messages";
 
 export default function useLoad<T>(load: () => Promise<T>, deps: unknown[] = []) {
@@ -28,6 +29,8 @@ export default function useLoad<T>(load: () => Promise<T>, deps: unknown[] = [])
     void reload();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, deps);
+
+  useEffect(() => on("fresh", () => void reload()), [reload]);
 
   return { data, error, loading, reload, setData };
 }

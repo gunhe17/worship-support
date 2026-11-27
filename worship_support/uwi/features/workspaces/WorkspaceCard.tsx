@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import type { Space } from "@/lib/api";
+import { api, warm, type Space } from "@/lib/api";
 import { cx } from "@/lib/cx";
 import AdminBadge from "@/ui/AdminBadge";
 import Icon from "@/ui/Icon";
@@ -23,9 +23,12 @@ export function cover(id: string): React.CSSProperties {
 
 export default function WorkspaceCard({ space, highlight }: { space: Space; highlight?: boolean }) {
   const manager = space.role === "MANAGER";
+  const prepare = () => warm(api.workspace(space.id), api.documents(space.id));
   return (
     <Link
       href={`/space?id=${space.id}`}
+      onPointerEnter={prepare}
+      onFocus={prepare}
       style={cover(space.id)}
       className={cx(
         "ws-card cover night-scope press group relative flex h-full min-h-44 flex-col justify-between gap-6 overflow-hidden rounded-lg border border-line p-5 shadow-overlay transition-[translate,filter,border-color] duration-(--w-motion-micro) hover:-translate-y-0.5 hover:border-line-strong hover:brightness-110",

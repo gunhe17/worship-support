@@ -13,6 +13,9 @@ const config: NextConfig = {
       },
     },
   },
+  headers: async () => [
+    { source: "/fonts/:file", headers: [{ key: "Cache-Control", value: "public, max-age=2592000" }] },
+  ],
   rewrites: async () => [
     { source: "/api/:path*", destination: `${process.env.API_URL || "http://127.0.0.1:28300"}/api/:path*` },
   ],

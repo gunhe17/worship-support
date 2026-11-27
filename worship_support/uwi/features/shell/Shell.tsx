@@ -9,8 +9,9 @@ import GlobalHeader from "@/features/shell/GlobalHeader";
 import NotificationPanel from "@/features/shell/NotificationPanel";
 import { ShellContext, type ShellState } from "@/features/shell/ShellContext";
 import Sidebar from "@/features/shell/Sidebar";
-import { api, type Me } from "@/lib/api";
+import { api, warm, type Me } from "@/lib/api";
 import { cx } from "@/lib/cx";
+import { on } from "@/lib/events";
 
 const bare = ["/login"];
 const COLLAPSED_KEY = "worship:sidebar-collapsed";
@@ -49,11 +50,15 @@ function Frame({ children }: { children: React.ReactNode }) {
       setCollapsed(false);
     }
     api.developAvailable().then(setDevelop);
+    const later = window.setTimeout(() => warm(api.workspaces(), api.friends(), api.notifications(), api.devices()), 600);
+    return () => window.clearTimeout(later);
   }, []);
 
   useEffect(() => {
     setDrawer(false);
-    api.me().then(setMe).catch(() => undefined);
+    const load = () => api.me().then(setMe).catch(() => undefined);
+    void load();
+    return on("fresh", load);
   }, [path]);
 
   const toggle = useCallback(() => {

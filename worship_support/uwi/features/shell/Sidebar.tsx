@@ -30,7 +30,12 @@ export default function Sidebar({
         .then((friends) => setRequests(friends.received.length))
         .catch(() => setRequests(0));
     load();
-    return on("friends", load);
+    const off = on("friends", load);
+    const offFresh = on("fresh", load);
+    return () => {
+      off();
+      offFresh();
+    };
   }, []);
 
   return (

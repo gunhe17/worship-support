@@ -19,6 +19,8 @@ export const viewport: Viewport = {
   ],
 };
 
+const startup = ["/api/account/me", "/api/workspaces", "/api/friends", "/api/notifications"];
+
 const theme = `try{var t=localStorage.getItem("worship:theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="light"}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -26,6 +28,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="ko" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: theme }} />
+        {startup.map((href) => (
+          <link key={href} rel="preload" href={href} as="fetch" crossOrigin="anonymous" />
+        ))}
+        <link rel="preload" href="/fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossOrigin="" />
       </head>
       <body>
         <Shell>{children}</Shell>

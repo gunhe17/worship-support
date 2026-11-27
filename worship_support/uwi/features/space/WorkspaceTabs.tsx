@@ -5,7 +5,7 @@ import { usePathname, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 
 import WorkspaceSwitcher from "@/features/shell/WorkspaceSwitcher";
-import { api, type SpaceDetail } from "@/lib/api";
+import { api, warm, type SpaceDetail } from "@/lib/api";
 import { cx } from "@/lib/cx";
 import { on } from "@/lib/events";
 import Icon from "@/ui/Icon";
@@ -19,14 +19,23 @@ export default function WorkspaceTabs() {
     if (!id) return;
     api
       .workspace(id)
-      .then(setDetail)
+      .then((found) => {
+        setDetail(found);
+        warm(api.members(id), api.documents(id));
+        if (found.role === "MANAGER") warm(api.invites(id), api.groups(id));
+      })
       .catch(() => setDetail(null));
   }, [id]);
 
   useEffect(() => {
     setDetail((current) => (current && current.id === id ? current : null));
     load();
-    return on("workspaces", load);
+    const off = on("workspaces", load);
+    const offFresh = on("fresh", load);
+    return () => {
+      off();
+      offFresh();
+    };
   }, [id, load]);
 
   if (!id) return null;

@@ -34,9 +34,11 @@ export default function Bell() {
         .catch(() => undefined);
     void load();
     const off = on("notifications", load);
+    const offFresh = on("fresh", load);
     window.addEventListener("focus", load);
     return () => {
       off();
+      offFresh();
       window.removeEventListener("focus", load);
     };
   }, [path]);

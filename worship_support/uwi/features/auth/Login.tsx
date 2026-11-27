@@ -1,6 +1,6 @@
 "use client";
 
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 
 import { api } from "@/lib/api";
@@ -12,7 +12,6 @@ import Icon from "@/ui/Icon";
 import TextInput from "@/ui/TextInput";
 
 export default function Login() {
-  const router = useRouter();
   const params = useSearchParams();
   const next = safeNext(params.get("next"));
   const [develop, setDevelop] = useState<boolean | null>(null);
@@ -32,7 +31,7 @@ export default function Login() {
     setError(null);
     try {
       await api.developLogin(as?.email ?? email, as?.name ?? name);
-      router.replace(next);
+      window.location.replace(next);
     } catch (failure) {
       setError(say(failure, "로그인하지 못했어요"));
       setBusy(false);
