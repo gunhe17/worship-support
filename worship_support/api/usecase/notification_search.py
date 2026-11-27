@@ -46,26 +46,36 @@ async def search(*, session, input: Input, user_id: UUID) -> Output:
         user_ids=[notification.actor_user_id for notification in notifications if notification.actor_user_id],
     )
 
+    friendships = await FriendshipRepository.search_by_pairs_for_user(
+        session=session,
+        pair_ids=[
+            notification.target_id for notification in notifications if notification.kind.is_("FRIEND_REQUEST")
+        ],
+        user_id=user_id,
+    )
+    invites = {
+        invite.id: invite
+        for invite in await WorkspaceUserInviteRepository.find_by_ids(
+            session=session,
+            ids=[
+                notification.target_id for notification in notifications if notification.kind.is_("WORKSPACE_INVITE")
+            ],
+        )
+    }
+
     # state
     rows = []
     for notification in notifications:
         state = None
         if notification.kind.is_("FRIEND_REQUEST"):
-            friendship = await FriendshipRepository.find_by_pair_for_user(
-                session=session,
-                pair_id=notification.target_id,
-                user_id=user_id,
-            )
+            friendship = friendships.get(notification.target_id)
             state = (
                 "pending" if friendship is not None and friendship.is_received_request() else (
                     "accepted" if friendship is not None and friendship.accepted_at is not None else "closed"
                 )
             )
         elif notification.kind.is_("WORKSPACE_INVITE"):
-            invite = await WorkspaceUserInviteRepository.find_by_id(
-                session=session,
-                id=notification.target_id,
-            )
+            invite = invites.get(notification.target_id)
             state = invite.state(now=Moment.from_datetime(now)) if invite else "expired"
         rows.append(
             {

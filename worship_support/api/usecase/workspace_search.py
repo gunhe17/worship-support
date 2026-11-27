@@ -69,22 +69,25 @@ async def search(*, session, input: Input, user_id: UUID) -> Output:
         session=session,
         user_ids=list(managers.values()),
     )
+    managed = [
+        membership.workspace_id for membership in memberships if membership.is_manager()
+    ]
+    email_waiting = await WorkspaceInviteRepository.search_live_counts(
+        session=session,
+        workspace_ids=managed,
+        now=now,
+    )
+    friend_waiting = await WorkspaceUserInviteRepository.search_live_counts(
+        session=session,
+        workspace_ids=managed,
+        now=now,
+    )
 
     # search
     spaces = []
     for membership in memberships:
         workspace = workspaces[membership.workspace_id]
-        waiting = 0
-        if membership.is_manager():
-            waiting = await WorkspaceInviteRepository.tenanted_count_live(
-                session=session,
-                workspace_id=workspace.id,
-                now=now,
-            ) + await WorkspaceUserInviteRepository.tenanted_count_live(
-                session=session,
-                workspace_id=workspace.id,
-                now=now,
-            )
+        waiting = email_waiting.get(workspace.id, 0) + friend_waiting.get(workspace.id, 0)
         spaces.append(
             {
                 **workspace.to_dict(),

@@ -98,6 +98,21 @@ class FriendshipRepository(PostgresRepository[Friendship, FriendshipModel]):
         )
 
     @classmethod
+    async def search_by_pairs_for_user(cls, *, session, pair_ids: list[UUID], user_id: UUID) -> dict[UUID, Friendship]:
+        if not pair_ids:
+            return {}
+        found = await cls._filter(
+            session=session,
+            where=[
+                FriendshipModel.pair_id.in_(pair_ids),
+                FriendshipModel.user_id == user_id,
+            ],
+        )
+        return {
+            friendship.pair_id: friendship for friendship in found
+        }
+
+    @classmethod
     async def update_pair(cls, *, session, entity: Friendship) -> Friendship:
         values = {
             "accepted_at": (

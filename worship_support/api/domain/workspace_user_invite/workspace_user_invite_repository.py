@@ -114,12 +114,23 @@ class WorkspaceUserInviteRepository(PostgresRepository[WorkspaceUserInvite, Work
         )
 
     @classmethod
-    async def tenanted_count_live(cls, *, session, workspace_id: UUID, now: datetime) -> int:
-        return await cls._tenanted_count(
-            session=session,
-            workspace_id=workspace_id,
-            where=[WorkspaceUserInviteModel.expires_at > now],
+    async def search_live_counts(cls, *, session, workspace_ids: list[UUID], now: datetime) -> dict[UUID, int]:
+        if not workspace_ids:
+            return {}
+        statement = (
+            sa.select(WorkspaceUserInviteModel.workspace_id, sa.func.count())
+            .where(
+                WorkspaceUserInviteModel.workspace_id.in_(workspace_ids),
+                WorkspaceUserInviteModel.expires_at > now,
+            )
+            .group_by(WorkspaceUserInviteModel.workspace_id)
         )
+        rows = (
+            await session.execute(statement)
+        ).all()
+        return {
+            workspace_id: count for workspace_id, count in rows
+        }
 
     @classmethod
     async def tenanted_update(cls, *, session, entity: WorkspaceUserInvite) -> WorkspaceUserInvite:
