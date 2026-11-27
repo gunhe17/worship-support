@@ -17,9 +17,9 @@ export function toast(text: string, kind: Kind = "success") {
 }
 
 const icons: Record<Kind, { name: string; tone: string }> = {
-  success: { name: "checkCircle", tone: "text-success" },
-  error: { name: "alert", tone: "text-danger" },
-  info: { name: "info", tone: "text-accent-text" },
+  success: { name: "checkCircle", tone: "text-fg-success" },
+  error: { name: "alert", tone: "text-fg-danger" },
+  info: { name: "info", tone: "text-fg-accent" },
 };
 
 export default function Toaster() {
@@ -46,7 +46,7 @@ export default function Toaster() {
         <div
           key={item.id}
           className={cx(
-            "flex max-w-dialog items-start gap-2 rounded-md border border-line bg-surface px-4 py-3 text-body text-ink shadow-overlay",
+            "flex max-w-dialog items-start gap-2 rounded-md border border-line bg-canvas px-4 py-3 text-body text-fg shadow-floating",
             item.leaving ? "exit-fade" : "enter-rise",
           )}
         >

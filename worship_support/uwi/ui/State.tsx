@@ -17,8 +17,8 @@ export function Empty({
   children?: React.ReactNode;
 }) {
   return (
-    <div className="enter-fade flex flex-col items-start gap-4 rounded-md border border-dashed border-line-strong px-6 py-8">
-      <p className="flex items-center gap-3 text-body text-secondary">
+    <div className="enter-fade flex flex-col items-start gap-4 rounded-md border border-dashed border-line-emphasis px-6 py-8">
+      <p className="flex items-center gap-3 text-body text-fg-muted">
         <span aria-hidden="true" className="orb size-8 shrink-0" />
         {text}
       </p>
@@ -35,9 +35,9 @@ export function Empty({
 
 export function Failed({ message, onRetry }: { message: string; onRetry?: () => void }) {
   return (
-    <div role="alert" className="enter-fade flex flex-col items-start gap-4 rounded-md border border-line bg-surface px-6 py-6">
-      <p className="flex items-start gap-2 text-body text-ink">
-        <Icon name="alert" size={20} className="shrink-0 text-danger" />
+    <div role="alert" className="enter-fade flex flex-col items-start gap-4 rounded-md border border-line bg-canvas px-6 py-6">
+      <p className="flex items-start gap-2 text-body text-fg">
+        <Icon name="alert" size={20} className="shrink-0 text-fg-danger" />
         {message}
       </p>
       {onRetry ? (
@@ -51,8 +51,8 @@ export function Failed({ message, onRetry }: { message: string; onRetry?: () => 
 
 export function Blocked({ text }: { text: string }) {
   return (
-    <p className="flex items-center gap-2 text-label font-normal text-secondary">
-      <span className="rounded-full border border-line px-2 text-caption text-muted">준비 중</span>
+    <p className="flex items-center gap-2 text-body text-fg-muted">
+      <span className="rounded-full border border-line px-2 text-caption text-fg-muted">준비 중</span>
       {text}
     </p>
   );

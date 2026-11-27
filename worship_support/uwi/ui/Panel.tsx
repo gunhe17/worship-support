@@ -39,13 +39,13 @@ export default function Panel({
   }, [onClose]);
 
   return (
-    <aside aria-labelledby={titleId} className="enter-panel flex min-h-0 w-full flex-col bg-surface">
+    <aside aria-labelledby={titleId} className="enter-panel flex min-h-0 w-full flex-col bg-canvas">
       <div className="flex items-start gap-3 border-b border-line px-6 pt-5 pb-4">
         <div className="min-w-0 flex-1">
-          <h2 id={titleId} ref={heading} tabIndex={-1} className="text-panel-title break-words text-ink outline-none">
+          <h2 id={titleId} ref={heading} tabIndex={-1} className="text-title-medium break-words text-fg outline-none">
             {title}
           </h2>
-          {subtitle ? <div className="mt-1 text-label font-normal text-secondary">{subtitle}</div> : null}
+          {subtitle ? <div className="mt-1 text-body text-fg-muted">{subtitle}</div> : null}
         </div>
         {closable ? <IconButton icon="close" label={closeLabel} onClick={onClose} className="-mr-3" /> : null}
       </div>

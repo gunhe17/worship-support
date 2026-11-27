@@ -42,7 +42,7 @@ export default function Sidebar({
     <div className="sidebar-scope flex h-full w-full flex-col overflow-y-auto">
       <div className={cx("flex h-header shrink-0 items-center", collapsed ? "justify-center" : "justify-between pr-2 pl-5")}>
         {collapsed ? null : (
-          <Link href="/" className="press rounded-xs text-section font-bold tracking-tight text-ink">
+          <Link href="/" className="press rounded-xs text-title-small font-semibold tracking-tight text-fg">
             Worship
           </Link>
         )}
@@ -54,7 +54,7 @@ export default function Sidebar({
       </div>
 
       <nav aria-label="주요 메뉴" className="px-3 pt-2">
-        {collapsed ? null : <p className="mb-1 px-3 text-caption font-semibold tracking-wide text-muted">메뉴</p>}
+        {collapsed ? null : <p className="mb-1 px-3 text-caption font-semibold tracking-wide text-fg-muted">메뉴</p>}
         <ul className="flex flex-col gap-0.5">
           <NavItem href="/" icon="home" label="Home" active={path === "/"} collapsed={collapsed} />
           <NavItem href="/workspaces" icon="spaces" label="Workspace" active={workspaceList} collapsed={collapsed} />

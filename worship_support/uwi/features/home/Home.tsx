@@ -44,16 +44,16 @@ export default function Home() {
 
   return (
     <Page>
-      <section aria-labelledby="home-title" className="home-hero relative overflow-hidden rounded-xl p-6 text-on-accent shadow-overlay md:p-8">
+      <section aria-labelledby="home-title" className="home-hero relative overflow-hidden rounded-xl p-6 text-on-emphasis shadow-floating md:p-8">
         <div aria-hidden="true" className="home-hero-glow" />
         <div className="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
           <div className="min-w-0">
-            <p className="text-label font-medium text-on-accent/70">{today()}</p>
-            <h1 id="home-title" className="mt-2 text-page-title tracking-tight md:text-display">
+            <p className="text-body-strong font-medium text-on-emphasis/70">{today()}</p>
+            <h1 id="home-title" className="mt-2 text-title-medium tracking-tight md:text-title-large">
               {greeting()}
               {data?.me.name ?? me?.name ? <span className="enter-fade">, {data?.me.name ?? me?.name}님</span> : null}
             </h1>
-            <p className="mt-2 text-body text-on-accent/80">{sunday()}</p>
+            <p className="mt-2 text-body text-on-emphasis/80">{sunday()}</p>
             {data ? (
               <div className="mt-6 flex flex-wrap gap-2">
                 <Stat href="/workspaces" icon="spaces" label="워크스페이스" count={spaces.length} />
@@ -64,14 +64,14 @@ export default function Home() {
           </div>
           <Link
             href="/agent"
-            className="press group flex shrink-0 items-center gap-4 self-start rounded-xl border border-on-accent/20 bg-on-accent/10 p-3 pr-5 backdrop-blur-[12px] transition-[background-color,border-color] duration-(--w-motion-micro) hover:border-on-accent/40 hover:bg-on-accent/15 lg:self-auto"
+            className="press group flex shrink-0 items-center gap-4 self-start rounded-xl border border-on-emphasis/20 bg-on-emphasis/10 p-3 pr-5 backdrop-blur-[12px] transition-[background-color,border-color] duration-(--motion-duration-micro) hover:border-on-emphasis/40 hover:bg-on-emphasis/15 lg:self-auto"
           >
             <span aria-hidden="true" className="orb size-14 shrink-0" />
             <span className="min-w-0">
               <span className="block text-body-strong">이번 주 콘티, 같이 짜 볼까요?</span>
-              <span className="mt-0.5 flex items-center gap-1 text-label font-normal text-on-accent/75">
+              <span className="mt-0.5 flex items-center gap-1 text-body text-on-emphasis/75">
                 AI Agent에게 물어보기
-                <Icon name="arrowRight" size={16} className="transition-transform duration-(--w-motion-micro) group-hover:translate-x-1" />
+                <Icon name="arrowRight" size={16} className="transition-transform duration-(--motion-duration-micro) group-hover:translate-x-1" />
               </span>
             </span>
           </Link>
@@ -124,12 +124,12 @@ function Stat({ href, icon, label, count, alert }: { href: string; icon: string;
   return (
     <Link
       href={href}
-      className="press group inline-flex min-h-control items-center gap-2 rounded-full border border-on-accent/20 bg-on-accent/10 pr-4 pl-3 text-label font-medium backdrop-blur-[12px] transition-[background-color,border-color] duration-(--w-motion-micro) hover:border-on-accent/40 hover:bg-on-accent/15"
+      className="press group inline-flex min-h-control items-center gap-2 rounded-full border border-on-emphasis/20 bg-on-emphasis/10 pr-4 pl-3 text-body-strong font-medium backdrop-blur-[12px] transition-[background-color,border-color] duration-(--motion-duration-micro) hover:border-on-emphasis/40 hover:bg-on-emphasis/15"
     >
-      <Icon name={icon} size={16} className="text-on-accent/80" />
+      <Icon name={icon} size={16} className="text-on-emphasis/80" />
       {label}
-      <span className={alert ? "rounded-full bg-on-accent px-2 text-caption font-bold text-accent-text tabular-nums" : "font-bold tabular-nums"}>{count}</span>
-      <Icon name="arrowRight" size={14} className="text-on-accent/70 transition-transform duration-(--w-motion-micro) group-hover:translate-x-0.5" />
+      <span className={alert ? "rounded-full bg-on-emphasis px-2 text-caption font-semibold text-fg-accent tabular-nums" : "font-semibold tabular-nums"}>{count}</span>
+      <Icon name="arrowRight" size={14} className="text-on-emphasis/70 transition-transform duration-(--motion-duration-micro) group-hover:translate-x-0.5" />
     </Link>
   );
 }

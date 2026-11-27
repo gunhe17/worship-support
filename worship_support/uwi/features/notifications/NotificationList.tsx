@@ -125,7 +125,7 @@ export default function NotificationList({
 
   return (
     <>
-      <ul className={cx("divide-y divide-line", compact ? "" : "overflow-hidden rounded-md border border-line bg-surface shadow-soft")}>
+      <ul className={cx("divide-y divide-line", compact ? "" : "overflow-hidden rounded-md border border-line bg-canvas shadow-resting")}>
         {items.map((notice) => {
           const done = notice.action_state && notice.action_state !== "pending" ? result[notice.kind]?.[notice.action_state] : null;
           const fresh = unread.has(notice.id);
@@ -136,20 +136,20 @@ export default function NotificationList({
                   type="button"
                   aria-label={`${notice.actor.name}님 프로필 보기`}
                   onClick={() => setPerson(notice.actor)}
-                  className="press shrink-0 self-start rounded-full transition-opacity duration-(--w-motion-micro) hover:opacity-80"
+                  className="press shrink-0 self-start rounded-full transition-opacity duration-(--motion-duration-micro) hover:opacity-80"
                 >
                   <Avatar size={36} />
                 </button>
               ) : (
-                <span className="mt-0.5 shrink-0 text-secondary">
+                <span className="mt-0.5 shrink-0 text-fg-muted">
                   <Icon name={notice.kind.startsWith("FRIEND") ? "people" : notice.kind.startsWith("MANAGER") ? "settings" : "spaces"} size={20} />
                 </span>
               )}
               <div className="min-w-0 flex-1">
-                <p className="text-body text-ink">
+                <p className="text-body text-fg">
                   <Emphasis text={notice.text} name={notice.actor?.name} onOpen={notice.actor ? () => setPerson(notice.actor) : undefined} />
                 </p>
-                <p className="mt-1 text-label font-normal text-secondary">
+                <p className="mt-1 text-body text-fg-muted">
                   {category[notice.kind] ?? "알림"} · <time dateTime={notice.created_at}>{ago(notice.created_at)}</time>
                 </p>
                 {notice.action_state === "pending" && notice.kind === "FRIEND_REQUEST" ? (
@@ -209,7 +209,7 @@ function Emphasis({ text, name, onOpen }: { text: string; name?: string; onOpen?
         <button
           type="button"
           onClick={onOpen}
-          className="press rounded-xs font-semibold text-ink underline-offset-4 hover:text-accent-text hover:underline"
+          className="press rounded-xs font-semibold text-fg underline-offset-4 hover:text-fg-accent hover:underline"
         >
           {name}
         </button>

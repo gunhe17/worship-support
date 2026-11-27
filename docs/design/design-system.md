@@ -223,3 +223,17 @@ Primer와 다르게 할 수 있는 근거는 다섯뿐이다.
 - Avatar: 크기 16·20·24·28·32·40·48·64. 우리: 36, 56, 64 사용 → 36은 32 또는 40, 56은 48 또는 64로 따름.
 - Checkbox: 개별 체크박스에 오류 표시를 따로 두지 않는다. 우리: 친구 초대 목록 선택. → 5단계 Check.
 - SegmentedControl(친구·이메일 전환): 2~5개, 명사 라벨, 고른 것을 다시 눌러도 풀리지 않음. 우리: 2개 명사 라벨. 같음.
+
+## 9. 토큰과 클래스 이름
+
+값은 `uwi/app/tokens.css` 한 곳에 Primer 이름으로 둔다. 화면 코드는 아래 Tailwind 클래스만 쓴다. 옛 이름은 모두 지웠고 `uwi/check/design_guard.py`가 다시 쓰이지 않는지 검사한다.
+
+- 글자색: `text-fg`(옛 ink), `text-fg-muted`(옛 secondary·muted를 하나로), `text-fg-accent`(옛 accent-text), `text-fg-success` `text-fg-danger` `text-fg-attention`(옛 warning), `text-on-emphasis`(옛 on-accent)
+- 바탕: `bg-canvas`(옛 surface), `bg-canvas-muted`(옛 page), `bg-neutral-muted`(옛 canvas), `bg-accent` `bg-accent-hover` `bg-accent-active`, `bg-accent-muted`(옛 selected·accent-tint), `bg-success-muted` `bg-danger` `bg-danger-muted` `bg-attention-muted`, `bg-backdrop`(옛 overlay)
+- 선: `border-line`, `border-line-emphasis`(옛 line-strong), `border-line-accent`(옛 accent·selected-border)
+- 글자 단계: `text-caption`(12), `text-body`(14), `text-body-strong`(14 굵게, 옛 label 13), `text-body-large`(16), `text-title-small`(16, 옛 section), `text-title-medium`(20, 옛 page-title·panel-title·number), `text-title-large`(32, 옛 display), `text-display`(40). `font-bold`는 없애고 `font-semibold`.
+- 그림자: `shadow-resting`(놓인 판, 옛 soft), `shadow-floating`(떠 있는 판, 옛 overlay), `shadow-floating-small` `shadow-floating-large`
+- 모서리: `rounded-xs`~`rounded-xl`(결정 셋의 모서리에 따라 값이 바뀜), `rounded-control`(버튼·탭 같은 컨트롤), `rounded-full`(칩·아바타)
+- 움직임: `duration-(--motion-duration-micro)` 100ms(올림·누름), short 200ms(상태 바뀜·나감), medium 300ms(들어옴). 스켈레톤은 `--loading-delay`(1초) 뒤에 나타난다.
+- 고유 표현: `--brand-*` 토큰(커버, 오브, 밤 분위기, 홈 머리, 폭죽). 카드마다 색이 다른 커버와 오브는 `.cover`, `.orb` 요소에서 계산되도록 그 선택자 안에 둔다.
+- 결정 셋 전환: `<html data-density="primer" data-shape="primer" data-tint="primer">`. 속성이 없으면 지금 모양(B).

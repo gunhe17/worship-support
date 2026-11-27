@@ -168,20 +168,20 @@ export default function PersonDialog({ person, onClose }: { person: Person | nul
               <Avatar size={64} />
               <div className="min-w-0 flex-1">
                 <p className="flex min-w-0 items-center gap-2">
-                  <span className="truncate text-section text-ink">{shown.name}</span>
+                  <span className="truncate text-title-small text-fg">{shown.name}</span>
                   {found ? chips[found.state] : null}
                 </p>
-                {shown.email ? <p className="mt-0.5 truncate text-body text-secondary">{shown.email}</p> : null}
+                {shown.email ? <p className="mt-0.5 truncate text-body text-fg-muted">{shown.email}</p> : null}
               </div>
             </div>
             {!found && !failed ? <Skeleton className="h-5 w-40" /> : null}
-            {failed ? <p className="text-body text-secondary">관계 정보를 불러오지 못했어요</p> : null}
+            {failed ? <p className="text-body text-fg-muted">관계 정보를 불러오지 못했어요</p> : null}
             {found && "spaces" in found ? (
               <section aria-labelledby="person-spaces">
-                <h3 id="person-spaces" className="mb-2 text-label text-ink">
-                  함께 있는 워크스페이스 <span className="text-secondary">{found.spaces.length}</span>
+                <h3 id="person-spaces" className="mb-2 text-body-strong text-fg">
+                  함께 있는 워크스페이스 <span className="text-fg-muted">{found.spaces.length}</span>
                 </h3>
-                {found.spaces.length === 0 ? <p className="text-body text-secondary">함께 있는 워크스페이스가 없어요</p> : null}
+                {found.spaces.length === 0 ? <p className="text-body text-fg-muted">함께 있는 워크스페이스가 없어요</p> : null}
                 {found.spaces.length > 0 ? (
                   <ul className="flex flex-col gap-2">
                     {found.spaces.map((space) => (
@@ -189,11 +189,11 @@ export default function PersonDialog({ person, onClose }: { person: Person | nul
                         <Link
                           href={`/space?id=${space.id}`}
                           onClick={onClose}
-                          className="press group flex min-h-row items-center gap-3 rounded-md border border-line bg-surface px-3 py-2 shadow-soft transition-[border-color,box-shadow] duration-(--w-motion-micro) hover:border-selected-border hover:shadow-overlay"
+                          className="press group flex min-h-row items-center gap-3 rounded-md border border-line bg-canvas px-3 py-2 shadow-resting transition-[border-color,box-shadow] duration-(--motion-duration-micro) hover:border-line-accent hover:shadow-floating"
                         >
                           <span aria-hidden="true" className="cover size-9 shrink-0 rounded-sm" style={cover(space.id)} />
-                          <span className="min-w-0 flex-1 truncate text-body-strong text-ink">{space.name}</span>
-                          <Icon name="arrowRight" size={18} className="shrink-0 text-muted transition-transform duration-(--w-motion-micro) group-hover:translate-x-1 group-hover:text-ink" />
+                          <span className="min-w-0 flex-1 truncate text-body-strong text-fg">{space.name}</span>
+                          <Icon name="arrowRight" size={18} className="shrink-0 text-fg-muted transition-transform duration-(--motion-duration-micro) group-hover:translate-x-1 group-hover:text-fg" />
                         </Link>
                       </li>
                     ))}

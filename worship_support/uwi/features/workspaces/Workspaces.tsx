@@ -145,7 +145,7 @@ export default function Workspaces() {
 
         <div className="mb-4 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
           {submitted !== null ? (
-            <p className="flex flex-wrap items-center gap-x-3 text-body text-ink" aria-live="polite">
+            <p className="flex flex-wrap items-center gap-x-3 text-body text-fg" aria-live="polite">
               <span>
                 ‘<strong className="font-semibold">{submitted}</strong>’ 검색 결과 {results.length}개
               </span>
@@ -155,13 +155,13 @@ export default function Workspaces() {
             </p>
           ) : (
             <div className="flex items-center gap-3">
-              <h2 className="text-section text-ink">모든 워크스페이스</h2>
+              <h2 className="text-title-small text-fg">모든 워크스페이스</h2>
               <label className="relative inline-flex items-center">
                 <span className="sr-only">정렬</span>
                 <select
                   value={order}
                   onChange={(event) => pickOrder(event.target.value as Order)}
-                  className="press min-h-control-compact cursor-pointer appearance-none rounded-full border border-line bg-surface py-1 pr-8 pl-3 text-label font-medium text-ink transition-colors duration-(--w-motion-micro) hover:border-line-strong"
+                  className="press min-h-control-compact cursor-pointer appearance-none rounded-full border border-line bg-canvas py-1 pr-8 pl-3 text-body-strong font-medium text-fg transition-colors duration-(--motion-duration-micro) hover:border-line-emphasis"
                 >
                   {Object.entries(orders).map(([value, label]) => (
                     <option key={value} value={value}>
@@ -169,7 +169,7 @@ export default function Workspaces() {
                     </option>
                   ))}
                 </select>
-                <Icon name="chevronDown" size={16} className="pointer-events-none absolute right-2.5 text-secondary" />
+                <Icon name="chevronDown" size={16} className="pointer-events-none absolute right-2.5 text-fg-muted" />
               </label>
             </div>
           )}
@@ -200,9 +200,9 @@ export default function Workspaces() {
               ariaAutoComplete="list"
             />
             {listOpen ? (
-              <div className="absolute top-full right-0 left-0 z-30 mt-2 overflow-hidden rounded-md border border-line bg-surface shadow-overlay">
+              <div className="absolute top-full right-0 left-0 z-30 mt-2 overflow-hidden rounded-md border border-line bg-canvas shadow-floating">
                 {suggestions.length === 0 ? (
-                  <p className="px-4 py-3 text-body text-secondary">일치하는 워크스페이스가 없어요</p>
+                  <p className="px-4 py-3 text-body text-fg-muted">일치하는 워크스페이스가 없어요</p>
                 ) : (
                   <ul id="workspace-suggestions" role="listbox" aria-label="검색 후보">
                     {suggestions.map((space, index) => (
@@ -213,9 +213,9 @@ export default function Workspaces() {
                         aria-selected={index === active}
                         onMouseDown={(event) => event.preventDefault()}
                         onClick={() => router.push(`/space?id=${space.id}`)}
-                        className={cx("flex min-h-control cursor-pointer items-center gap-2 px-4 py-2", index === active ? "bg-selected" : "hover:bg-selected")}
+                        className={cx("flex min-h-control cursor-pointer items-center gap-2 px-4 py-2", index === active ? "bg-accent-muted" : "hover:bg-accent-muted")}
                       >
-                        <span className="truncate text-body text-ink">{space.name}</span>
+                        <span className="truncate text-body text-fg">{space.name}</span>
                         {space.role === "MANAGER" ? <AdminBadge /> : null}
                       </li>
                     ))}

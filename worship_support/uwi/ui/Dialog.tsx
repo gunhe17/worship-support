@@ -50,7 +50,7 @@ export default function Dialog({
   if (!mounted || typeof document === "undefined") return null;
   return createPortal(
     <div className="fixed inset-0 z-50 flex items-end justify-center p-4 md:items-center">
-      <div aria-hidden="true" onClick={close} className={cx("absolute inset-0 bg-overlay", leaving ? "exit-fade" : "enter-fade")} />
+      <div aria-hidden="true" onClick={close} className={cx("absolute inset-0 bg-backdrop", leaving ? "exit-fade" : "enter-fade")} />
       <div
         ref={panel}
         role={alert ? "alertdialog" : "dialog"}
@@ -59,17 +59,17 @@ export default function Dialog({
         aria-describedby={description ? descriptionId : undefined}
         tabIndex={-1}
         className={cx(
-          "relative flex max-h-[calc(100dvh-var(--w-space-s8))] w-full max-w-dialog flex-col rounded-lg bg-surface shadow-overlay outline-none",
+          "relative flex max-h-[calc(100dvh-calc(var(--spacing)*8))] w-full max-w-dialog flex-col rounded-lg bg-canvas shadow-floating outline-none",
           leaving ? "exit-pop" : "enter-pop",
         )}
       >
         <div className="flex items-start gap-3 px-6 pt-6">
           <div className="min-w-0 flex-1">
-            <h2 id={titleId} className="text-section text-ink">
+            <h2 id={titleId} className="text-title-small text-fg">
               {title}
             </h2>
             {description ? (
-              <div id={descriptionId} className="mt-2 text-body text-secondary">
+              <div id={descriptionId} className="mt-2 text-body text-fg-muted">
                 {description}
               </div>
             ) : null}

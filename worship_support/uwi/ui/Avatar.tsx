@@ -4,7 +4,7 @@ export default function Avatar({ size = 40, className }: { size?: number; classN
   return (
     <span
       aria-hidden="true"
-      className={cx("block shrink-0 overflow-hidden rounded-full bg-line-strong text-surface", className)}
+      className={cx("block shrink-0 overflow-hidden rounded-full bg-line-emphasis text-canvas", className)}
       style={{ width: size, height: size }}
     >
       <svg viewBox="0 0 24 24" width={size} height={size} fill="currentColor">

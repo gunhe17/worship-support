@@ -67,8 +67,8 @@ export default function Settings() {
     return (
       <Page form>
         <PageHeader title="워크스페이스 설정" />
-        <div role="alert" className="flex flex-col items-start gap-4 rounded-md border border-line bg-surface shadow-soft px-6 py-6">
-          <p className="text-body text-ink">워크스페이스 관리자만 설정을 바꿀 수 있어요</p>
+        <div role="alert" className="flex flex-col items-start gap-4 rounded-md border border-line bg-canvas shadow-resting px-6 py-6">
+          <p className="text-body text-fg">워크스페이스 관리자만 설정을 바꿀 수 있어요</p>
           <Button variant="secondary" href={`/space/participation?id=${id}`}>
             내 참여 설정으로 가기
             <Icon name="arrowRight" size={18} />
@@ -176,7 +176,7 @@ export default function Settings() {
         <div className="enter-fade flex flex-col gap-10">
           <section aria-labelledby="basic-info">
             <SectionHead id="basic-info" title="기본 정보" className="mb-3" />
-            <div className={cx("flex flex-col gap-6 rounded-md border bg-surface p-6 transition-colors duration-(--w-motion-micro)", dirty ? "border-selected-border" : "border-line")}>
+            <div className={cx("flex flex-col gap-6 rounded-md border bg-canvas p-6 transition-colors duration-(--motion-duration-micro)", dirty ? "border-line-accent" : "border-line")}>
               <TextInput
                 label="이름"
                 value={name}
@@ -191,7 +191,7 @@ export default function Settings() {
                 name="workspace-name"
               />
               <div>
-                <p className="mb-2 text-label text-ink">배너</p>
+                <p className="mb-2 text-body-strong text-fg">배너</p>
                 <div aria-hidden="true" className="relative h-banner-mobile overflow-hidden rounded-md border border-line bg-wash">
                   <div className="absolute inset-y-0 right-0 w-1/2 bg-vivid opacity-80 [mask-image:linear-gradient(to_left,black,transparent)]" />
                 </div>
@@ -206,7 +206,7 @@ export default function Settings() {
                 </div>
               </div>
               <div className="flex flex-col-reverse items-stretch gap-3 border-t border-line pt-6 md:flex-row md:items-center md:justify-end">
-                {dirty ? <p className="text-label font-normal text-secondary md:mr-auto">저장하지 않은 변경사항이 있어요</p> : saved ? <p className="text-label font-normal text-success md:mr-auto">저장했어요</p> : null}
+                {dirty ? <p className="text-body text-fg-muted md:mr-auto">저장하지 않은 변경사항이 있어요</p> : saved ? <p className="text-body text-fg-success md:mr-auto">저장했어요</p> : null}
                 {dirty ? (
                   <Button variant="secondary" onClick={() => { setName(original); setNameError(null); }} className="w-full md:w-auto">
                     되돌리기
@@ -259,10 +259,10 @@ export default function Settings() {
           </section>
 
           <section aria-labelledby="danger-zone" className="border-t border-line pt-8">
-            <h2 id="danger-zone" className="text-section text-ink">
+            <h2 id="danger-zone" className="text-title-small text-fg">
               워크스페이스 삭제
             </h2>
-            <p className="mt-1 text-body text-secondary">구성원 모두가 더 이상 이 워크스페이스를 볼 수 없게 돼요</p>
+            <p className="mt-1 text-body text-fg-muted">구성원 모두가 더 이상 이 워크스페이스를 볼 수 없게 돼요</p>
             <Button
               variant="dangerQuiet"
               onClick={() => {
@@ -316,7 +316,7 @@ export default function Settings() {
           </>
         }
       >
-        {others.length === 0 ? <p className="text-body text-secondary">넘길 수 있는 구성원이 없어요</p> : null}
+        {others.length === 0 ? <p className="text-body text-fg-muted">넘길 수 있는 구성원이 없어요</p> : null}
         {others.length > 0 ? (
           <ul role="radiogroup" aria-label="새 관리자" className="overflow-hidden rounded-md border border-line divide-y divide-line">
             {others.map((member) => (
@@ -326,9 +326,9 @@ export default function Settings() {
                   role="radio"
                   aria-checked={successor?.id === member.id}
                   onClick={() => setSuccessor(member)}
-                  className="flex min-h-control w-full items-center gap-3 px-4 py-2 text-left transition-colors duration-(--w-motion-micro) hover:bg-selected"
+                  className="flex min-h-control w-full items-center gap-3 px-4 py-2 text-left transition-colors duration-(--motion-duration-micro) hover:bg-accent-muted"
                 >
-                  <span className="flex min-w-0 flex-1 items-center gap-2 text-body text-ink">
+                  <span className="flex min-w-0 flex-1 items-center gap-2 text-body text-fg">
                     <Name name={member.person?.name ?? ""} email={member.person?.email} duplicate={dup.has(member.person?.name ?? "")} />
                   </span>
                   <Check checked={successor?.id === member.id} />
@@ -355,7 +355,7 @@ export default function Settings() {
           </>
         }
       >
-        <ul className="mb-4 flex list-disc flex-col gap-1 pl-5 text-body text-secondary">
+        <ul className="mb-4 flex list-disc flex-col gap-1 pl-5 text-body text-fg-muted">
           <li>구성원 {data?.space.member_count ?? 0}명이 더 이상 이 워크스페이스를 볼 수 없어요</li>
           <li>보낸 초대와 초대 링크는 쓸 수 없게 돼요</li>
           <li>구성원에게 삭제 알림이 가요</li>

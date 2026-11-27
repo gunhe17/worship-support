@@ -135,9 +135,9 @@ export default function Agent() {
   const composer = (
     <div className="relative w-full">
       <div aria-hidden="true" data-active={ready} className="agent-glow pointer-events-none absolute inset-x-8 -bottom-8 h-28" />
-      <div className="relative rounded-xl border border-line bg-surface p-2 shadow-overlay transition-colors duration-(--w-motion-micro) focus-within:border-selected-border">
+      <div className="relative rounded-xl border border-line bg-canvas p-2 shadow-floating transition-colors duration-(--motion-duration-micro) focus-within:border-line-accent">
         <div className="relative flex gap-3 px-3 pt-3">
-          <Icon name="sparkle" size={20} className="mt-0.5 shrink-0 text-accent-text" />
+          <Icon name="sparkle" size={20} className="mt-0.5 shrink-0 text-fg-accent" />
           <label htmlFor="agent-input" className="sr-only">
             AI Agent에게 보낼 메시지
           </label>
@@ -166,26 +166,26 @@ export default function Agent() {
                 send();
               }
             }}
-            className="block max-h-52 min-h-16 w-full resize-none bg-transparent text-body text-ink outline-none [field-sizing:content]"
+            className="block max-h-52 min-h-16 w-full resize-none bg-transparent text-body text-fg outline-none [field-sizing:content]"
           />
           {text ? null : preview ? (
-            <span id="agent-example" className="enter-fade pointer-events-none absolute top-3 right-3 left-11 text-body text-muted">
-              <span className="mr-2 inline-flex rounded-full border border-line px-2 text-caption text-secondary">예시</span>
+            <span id="agent-example" className="enter-fade pointer-events-none absolute top-3 right-3 left-11 text-body text-fg-muted">
+              <span className="mr-2 inline-flex rounded-full border border-line px-2 text-caption text-fg-muted">예시</span>
               {preview.prompt}
             </span>
           ) : (
-            <span aria-hidden="true" className="pointer-events-none absolute top-3 left-11 text-body text-muted/80">
-              콘티부터 곡, 예배 순서까지 <span className="text-muted/50">편하게 물어보세요</span>
+            <span aria-hidden="true" className="pointer-events-none absolute top-3 left-11 text-body text-fg-muted/80">
+              콘티부터 곡, 예배 순서까지 <span className="text-fg-muted/50">편하게 물어보세요</span>
             </span>
           )}
         </div>
-        <div className="mt-2 flex items-center justify-between gap-2 rounded-lg bg-canvas/60 p-1.5">
+        <div className="mt-2 flex items-center justify-between gap-2 rounded-lg bg-neutral-muted/60 p-1.5">
           {preview ? (
             <span className="enter-fade flex min-w-0 items-center gap-1.5">
               <button
                 type="button"
                 onClick={adopt}
-                className="press inline-flex min-h-control-compact items-center gap-1.5 rounded-full bg-accent-tint px-3 text-label font-semibold text-accent-text transition-colors duration-(--w-motion-micro) hover:bg-selected"
+                className="press inline-flex min-h-control-compact items-center gap-1.5 rounded-full bg-accent-muted px-3 text-body-strong font-semibold text-fg-accent transition-colors duration-(--motion-duration-micro) hover:bg-accent-muted"
               >
                 이 예시 쓰기
                 <kbd className="hidden rounded-xs border border-current/30 px-1 font-sans text-caption md:inline">Tab</kbd>
@@ -193,7 +193,7 @@ export default function Agent() {
               <button
                 type="button"
                 onClick={() => setExample(null)}
-                className="press inline-flex min-h-control-compact items-center rounded-full px-3 text-label font-medium text-secondary transition-colors duration-(--w-motion-micro) hover:bg-selected hover:text-ink"
+                className="press inline-flex min-h-control-compact items-center rounded-full px-3 text-body-strong font-medium text-fg-muted transition-colors duration-(--motion-duration-micro) hover:bg-accent-muted hover:text-fg"
               >
                 예시 닫기
               </button>
@@ -203,7 +203,7 @@ export default function Agent() {
               type="button"
               disabled
               title="준비 중"
-              className="inline-flex min-h-control-compact cursor-not-allowed items-center gap-1.5 rounded-full border border-line bg-surface px-3 text-label font-medium text-muted"
+              className="inline-flex min-h-control-compact cursor-not-allowed items-center gap-1.5 rounded-full border border-line bg-canvas px-3 text-body-strong font-medium text-fg-muted"
             >
               <Icon name="plus" size={16} />
               파일 첨부
@@ -215,15 +215,15 @@ export default function Agent() {
             disabled={!ready}
             onClick={send}
             className={cx(
-              "press grid size-icon-button shrink-0 place-items-center rounded-full transition-[background-color,box-shadow] duration-(--w-motion-micro)",
-              ready ? "bg-vivid text-on-accent shadow-overlay" : "cursor-not-allowed bg-surface text-muted",
+              "press grid size-icon-button shrink-0 place-items-center rounded-full transition-[background-color,box-shadow] duration-(--motion-duration-micro)",
+              ready ? "bg-vivid text-on-emphasis shadow-floating" : "cursor-not-allowed bg-canvas text-fg-muted",
             )}
           >
             <Icon name="arrowUp" size={20} />
           </button>
         </div>
       </div>
-      <p className="relative mt-3 text-center text-caption text-secondary">AI Agent는 준비 중이에요. 지금은 화면만 볼 수 있어요.</p>
+      <p className="relative mt-3 text-center text-caption text-fg-muted">AI Agent는 준비 중이에요. 지금은 화면만 볼 수 있어요.</p>
     </div>
   );
 
@@ -237,19 +237,19 @@ export default function Agent() {
               <span
                 key={line.key}
                 role="status"
-                className="enter-pop absolute bottom-full left-1/2 mb-3 -translate-x-1/2 rounded-lg bg-surface px-3.5 py-2 text-label font-medium whitespace-nowrap text-ink shadow-overlay"
+                className="enter-pop absolute bottom-full left-1/2 mb-3 -translate-x-1/2 rounded-lg bg-canvas px-3.5 py-2 text-body-strong font-medium whitespace-nowrap text-fg shadow-floating"
               >
                 {lines[line.index]}
               </span>
             ) : null}
             <button type="button" aria-label="AI Agent에게 인사하기" onClick={poke} className="orb-button press relative grid size-20 place-items-center rounded-full">
-              <span ref={ring} aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-full border-2 border-accent opacity-0" />
+              <span ref={ring} aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-full border-2 border-line-accent opacity-0" />
               <span ref={orb} aria-hidden="true" className="orb size-20" />
             </button>
           </div>
-          <h1 className="mb-9 text-center text-page-title tracking-tight md:text-display">
-            <span className="text-secondary">{me ? `${me.name}님, 오늘은 ` : "오늘은 "}</span>
-            <span className="text-ink">어떤 예배를 준비할까요?</span>
+          <h1 className="mb-9 text-center text-title-medium tracking-tight md:text-title-large">
+            <span className="text-fg-muted">{me ? `${me.name}님, 오늘은 ` : "오늘은 "}</span>
+            <span className="text-fg">어떤 예배를 준비할까요?</span>
           </h1>
           {composer}
           <ul aria-label="예시 질문" className="mt-8 flex flex-wrap justify-center gap-2">
@@ -260,11 +260,11 @@ export default function Agent() {
                   aria-pressed={example === index}
                   onClick={() => show(index)}
                   className={cx(
-                    "press inline-flex min-h-control items-center gap-2 rounded-full border px-4 text-label font-medium shadow-soft backdrop-blur-[12px] transition-[border-color,background-color,translate] duration-(--w-motion-micro) hover:-translate-y-0.5",
-                    example === index ? "border-selected-border bg-selected text-accent-text" : "border-line bg-surface/70 text-ink hover:border-selected-border",
+                    "press inline-flex min-h-control items-center gap-2 rounded-full border px-4 text-body-strong font-medium shadow-resting backdrop-blur-[12px] transition-[border-color,background-color,translate] duration-(--motion-duration-micro) hover:-translate-y-0.5",
+                    example === index ? "border-line-accent bg-accent-muted text-fg-accent" : "border-line bg-canvas/70 text-fg hover:border-line-accent",
                   )}
                 >
-                  <Icon name={item.icon} size={16} className="text-accent-text" />
+                  <Icon name={item.icon} size={16} className="text-fg-accent" />
                   {item.title}
                 </button>
               </li>
@@ -284,12 +284,12 @@ export default function Agent() {
           {messages.map((message) =>
             message.from === "me" ? (
               <li key={message.id} className="enter-fade flex justify-end">
-                <p className="max-w-[80%] rounded-lg bg-accent-tint px-4 py-2.5 text-body whitespace-pre-wrap text-ink">{message.text}</p>
+                <p className="max-w-[80%] rounded-lg bg-accent-muted px-4 py-2.5 text-body whitespace-pre-wrap text-fg">{message.text}</p>
               </li>
             ) : (
               <li key={message.id} className="enter-fade flex gap-3">
                 <span aria-hidden="true" className="orb size-8 shrink-0" />
-                <p className="pt-1.5 text-body text-ink">{message.text}</p>
+                <p className="pt-1.5 text-body text-fg">{message.text}</p>
               </li>
             ),
           )}

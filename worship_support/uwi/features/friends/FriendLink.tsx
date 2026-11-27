@@ -51,17 +51,17 @@ export default function FriendLink() {
   return (
     <Page form>
       {!data && !error ? (
-        <div className="rounded-lg border border-line bg-surface shadow-soft p-8">
+        <div className="rounded-lg border border-line bg-canvas shadow-resting p-8">
           <Skeleton className="h-9 w-64" />
           <Skeleton className="mt-3 h-4 w-48" />
         </div>
       ) : null}
       {error ? (
-        <div role="alert" className="enter-fade flex flex-col items-start gap-4 rounded-lg border border-line bg-surface shadow-soft p-8">
-          <Icon name="link" className="text-secondary" />
+        <div role="alert" className="enter-fade flex flex-col items-start gap-4 rounded-lg border border-line bg-canvas shadow-resting p-8">
+          <Icon name="link" className="text-fg-muted" />
           <div>
-            <h1 className="text-panel-title text-ink">쓸 수 없는 친구 링크예요</h1>
-            <p className="mt-2 text-body text-secondary">링크를 보낸 사람에게 새 링크를 받아 주세요</p>
+            <h1 className="text-title-medium text-fg">쓸 수 없는 친구 링크예요</h1>
+            <p className="mt-2 text-body text-fg-muted">링크를 보낸 사람에게 새 링크를 받아 주세요</p>
           </div>
           <Button variant="secondary" href="/friends">
             친구 목록으로 가기
@@ -70,15 +70,15 @@ export default function FriendLink() {
         </div>
       ) : null}
       {data ? (
-        <div className="enter-fade flex flex-col gap-6 rounded-lg border border-line bg-surface shadow-soft p-8">
+        <div className="enter-fade flex flex-col gap-6 rounded-lg border border-line bg-canvas shadow-resting p-8">
           <div>
             <Avatar size={56} className="mb-4" />
-            <p className="text-label text-secondary">친구 링크</p>
-            <h1 className="mt-2 text-page-title break-words text-ink">{data.me ? "내 친구 링크예요" : `${data.owner.name}님`}</h1>
-            <p className="mt-2 text-body text-secondary">{data.me ? "이 링크를 친구에게 보내 주세요" : states[relation] ?? "요청을 보내고 상대가 수락하면 서로 친구가 돼요"}</p>
+            <p className="text-body-strong text-fg-muted">친구 링크</p>
+            <h1 className="mt-2 text-title-medium break-words text-fg">{data.me ? "내 친구 링크예요" : `${data.owner.name}님`}</h1>
+            <p className="mt-2 text-body text-fg-muted">{data.me ? "이 링크를 친구에게 보내 주세요" : states[relation] ?? "요청을 보내고 상대가 수락하면 서로 친구가 돼요"}</p>
           </div>
           {failed ? (
-            <p role="alert" className="flex items-start gap-2 text-body text-danger">
+            <p role="alert" className="flex items-start gap-2 text-body text-fg-danger">
               <Icon name="alert" size={20} className="shrink-0" />
               {failed}
             </p>

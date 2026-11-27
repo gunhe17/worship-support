@@ -83,11 +83,11 @@ export default function AddFriendDialog({ open, onClose, onChanged }: { open: bo
       {pending ? (
         <div className="enter-fade flex flex-col gap-4" role="group" aria-label="보내기 전 확인">
           <div>
-            <p className="text-section text-ink">{pending.person.name}님에게 친구 요청을 보낼까요?</p>
-            <p className="mt-2 text-body text-secondary">수락하면 서로 친구가 돼요</p>
+            <p className="text-title-small text-fg">{pending.person.name}님에게 친구 요청을 보낼까요?</p>
+            <p className="mt-2 text-body text-fg-muted">수락하면 서로 친구가 돼요</p>
           </div>
           {actionError ? (
-            <p role="alert" className="flex items-start gap-2 text-body text-danger">
+            <p role="alert" className="flex items-start gap-2 text-body text-fg-danger">
               <Icon name="alert" size={20} className="shrink-0" />
               {actionError}
             </p>
@@ -104,10 +104,10 @@ export default function AddFriendDialog({ open, onClose, onChanged }: { open: bo
       ) : (
         <div className="flex flex-col gap-8">
           <section aria-labelledby="friend-link-title">
-            <h3 id="friend-link-title" className="text-body-strong text-ink">
+            <h3 id="friend-link-title" className="text-body-strong text-fg">
               내 친구 링크
             </h3>
-            <p className="mt-1 text-label font-normal text-secondary">링크를 연 사람이 나에게 친구 요청을 보낼 수 있어요</p>
+            <p className="mt-1 text-body text-fg-muted">링크를 연 사람이 나에게 친구 요청을 보낼 수 있어요</p>
             <div className="mt-3 flex flex-wrap gap-2">
               <Button variant="primary" onClick={() => copyLink("get")}>
                 <Icon name="copy" size={20} />
@@ -117,21 +117,21 @@ export default function AddFriendDialog({ open, onClose, onChanged }: { open: bo
             </div>
           </section>
           <section aria-labelledby="same-workspace-title">
-            <h3 id="same-workspace-title" className="mb-3 text-body-strong text-ink">
+            <h3 id="same-workspace-title" className="mb-3 text-body-strong text-fg">
               같은 워크스페이스 사람
             </h3>
-            {failed ? <p className="text-body text-secondary">{failed}</p> : null}
+            {failed ? <p className="text-body text-fg-muted">{failed}</p> : null}
             {!candidates && !failed ? <RowSkeleton rows={3} /> : null}
-            {candidates && candidates.length === 0 ? <p className="text-body text-secondary">요청을 보낼 수 있는 사람이 없어요</p> : null}
+            {candidates && candidates.length === 0 ? <p className="text-body text-fg-muted">요청을 보낼 수 있는 사람이 없어요</p> : null}
             {candidates && candidates.length > 0 ? (
               <ul className="overflow-hidden rounded-md border border-line divide-y divide-line">
                 {candidates.map((candidate) => (
                   <li key={candidate.person.id} className="flex items-center gap-3 px-4 py-3">
                     <div className="min-w-0 flex-1">
-                      <p className="flex min-w-0 items-center gap-2 text-body-strong text-ink">
+                      <p className="flex min-w-0 items-center gap-2 text-body-strong text-fg">
                         <Name name={candidate.person.name} email={candidate.person.email} duplicate={dup.has(candidate.person.name)} />
                       </p>
-                      <p className="truncate text-label font-normal text-secondary">
+                      <p className="truncate text-body text-fg-muted">
                         {candidate.spaces.length > 1 ? `${candidate.spaces[0]} 외 ${candidate.spaces.length - 1}곳` : candidate.spaces[0]}
                       </p>
                     </div>

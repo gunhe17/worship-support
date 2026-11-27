@@ -82,7 +82,7 @@ function Frame({ children }: { children: React.ReactNode }) {
     <ShellContext.Provider value={state}>
       <a
         href="#main"
-        className="sr-only z-[70] rounded-md bg-surface px-4 py-3 text-body-strong text-ink shadow-overlay focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
+        className="sr-only z-[70] rounded-md bg-canvas px-4 py-3 text-body-strong text-fg shadow-floating focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
       >
         본문으로 건너뛰기
       </a>
@@ -90,11 +90,11 @@ function Frame({ children }: { children: React.ReactNode }) {
         <aside
           aria-label="사이드바"
           className={cx(
-            "hidden shrink-0 py-3 pl-3 transition-[width] duration-(--w-motion-nav) lg:block",
+            "hidden shrink-0 py-3 pl-3 transition-[width] duration-(--motion-duration-short) lg:block",
             collapsed ? "w-sidebar-collapsed" : "w-sidebar",
           )}
         >
-          <div className="sticky top-3 flex h-[calc(100dvh-var(--w-space-s6))] overflow-hidden rounded-lg shadow-overlay">
+          <div className="sticky top-3 flex h-[calc(100dvh-calc(var(--spacing)*6))] overflow-hidden rounded-lg shadow-floating">
             <Sidebar collapsed={collapsed} onToggle={toggle} />
           </div>
         </aside>

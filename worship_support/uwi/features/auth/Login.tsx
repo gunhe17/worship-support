@@ -41,30 +41,30 @@ export default function Login() {
   return (
     <main className="grid min-h-dvh lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
       <section aria-hidden="true" className="sidebar-scope relative hidden overflow-hidden p-12 lg:flex lg:flex-col lg:justify-between">
-        <p className="text-section font-bold tracking-tight text-ink">Worship</p>
+        <p className="text-title-small font-semibold tracking-tight text-fg">Worship</p>
         <div className="max-w-md">
-          <p className="text-display font-bold tracking-tight text-ink">
+          <p className="text-title-large font-semibold tracking-tight text-fg">
             매주 예배 준비를
             <br />
             한곳에서 함께
           </p>
-          <p className="mt-4 text-body text-secondary">콘티, 악보, 참고 영상을 팀이 함께 만들고 나눠요.</p>
+          <p className="mt-4 text-body text-fg-muted">콘티, 악보, 참고 영상을 팀이 함께 만들고 나눠요.</p>
         </div>
         <span />
       </section>
 
       <section className="flex items-center justify-center px-4 py-16">
         <div className="w-full max-w-[400px]">
-          <p className="text-section font-bold tracking-tight text-ink lg:hidden">Worship</p>
-          <div className="mt-6 rounded-lg border border-line bg-surface p-6 shadow-soft md:p-8 lg:mt-0">
-            <h1 className="text-page-title tracking-tight text-ink">시작하기</h1>
-            <p className="mt-1.5 text-body text-secondary">Google 또는 카카오 계정으로 바로 시작해요</p>
+          <p className="text-title-small font-semibold tracking-tight text-fg lg:hidden">Worship</p>
+          <div className="mt-6 rounded-lg border border-line bg-canvas p-6 shadow-resting md:p-8 lg:mt-0">
+            <h1 className="text-title-medium tracking-tight text-fg">시작하기</h1>
+            <p className="mt-1.5 text-body text-fg-muted">Google 또는 카카오 계정으로 바로 시작해요</p>
 
             <div className="mt-7 flex flex-col gap-2.5">
               <button
                 type="button"
                 onClick={() => setPending("Google")}
-                className="press flex min-h-[46px] w-full items-center justify-center gap-2.5 rounded-full border border-line bg-surface px-5 text-body-strong text-ink shadow-soft transition-[border-color] duration-(--w-motion-micro) hover:border-line-strong"
+                className="press flex min-h-[46px] w-full items-center justify-center gap-2.5 rounded-full border border-line bg-canvas px-5 text-body-strong text-fg shadow-resting transition-[border-color] duration-(--motion-duration-micro) hover:border-line-emphasis"
               >
                 <GoogleMark />
                 Google로 계속하기
@@ -72,7 +72,7 @@ export default function Login() {
               <button
                 type="button"
                 onClick={() => setPending("카카오")}
-                className="press flex min-h-[46px] w-full items-center justify-center gap-2.5 rounded-full bg-[#FEE500] px-5 text-body-strong text-black/85 transition-[filter] duration-(--w-motion-micro) hover:brightness-95"
+                className="press flex min-h-[46px] w-full items-center justify-center gap-2.5 rounded-full bg-[#FEE500] px-5 text-body-strong text-black/85 transition-[filter] duration-(--motion-duration-micro) hover:brightness-95"
               >
                 <KakaoMark />
                 카카오로 계속하기
@@ -80,17 +80,17 @@ export default function Login() {
             </div>
 
             {pending ? (
-              <p role="status" className="enter-fade mt-4 flex items-start gap-2 rounded-sm bg-canvas px-3.5 py-3 text-label font-normal text-secondary">
-                <Icon name="info" size={18} className="mt-px shrink-0 text-accent-text" />
+              <p role="status" className="enter-fade mt-4 flex items-start gap-2 rounded-sm bg-neutral-muted px-3.5 py-3 text-body text-fg-muted">
+                <Icon name="info" size={18} className="mt-px shrink-0 text-fg-accent" />
                 {pending} 로그인은 준비 중이에요.{develop ? " 지금은 아래 개발용 로그인을 써 주세요." : ""}
               </p>
             ) : null}
 
             {develop ? (
               <details className="group mt-7 border-t border-line pt-5">
-                <summary className="flex min-h-touch list-none items-center justify-between text-label text-secondary [&::-webkit-details-marker]:hidden">
+                <summary className="flex min-h-touch list-none items-center justify-between text-body-strong text-fg-muted [&::-webkit-details-marker]:hidden">
                   개발용 로그인
-                  <Icon name="chevronDown" size={18} className="transition-transform duration-(--w-motion-micro) group-open:rotate-180" />
+                  <Icon name="chevronDown" size={18} className="transition-transform duration-(--motion-duration-micro) group-open:rotate-180" />
                 </summary>
                 <div className="mt-3 flex flex-col gap-4">
                   <TextInput label="이메일" value={email} onChange={setEmail} placeholder="name@example.com" type="email" name="email" autoComplete="email" />
@@ -99,7 +99,7 @@ export default function Login() {
                     들어가기
                   </Button>
                 </div>
-                <p className="mt-6 mb-2 text-caption text-muted">시연용 사용자</p>
+                <p className="mt-6 mb-2 text-caption text-fg-muted">시연용 사용자</p>
                 <ul className="flex flex-wrap gap-1.5">
                   {demoPeople.map((person) => (
                     <li key={person.email}>
@@ -108,7 +108,7 @@ export default function Login() {
                         disabled={busy}
                         onClick={() => submit(person)}
                         title={person.email}
-                        className="press min-h-8 rounded-full border border-line px-3 text-label font-normal text-ink transition-colors duration-(--w-motion-micro) hover:border-line-strong hover:bg-selected"
+                        className="press min-h-8 rounded-full border border-line px-3 text-body text-fg transition-colors duration-(--motion-duration-micro) hover:border-line-emphasis hover:bg-accent-muted"
                       >
                         {person.name}
                       </button>

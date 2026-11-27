@@ -54,11 +54,11 @@ export default function Bell() {
   const shown = badge(unread || waiting);
   const label = unread ? `알림, 안 읽은 알림 ${unread > 99 ? "99개 넘게" : `${unread}개`}` : waiting ? `알림, 답할 요청 ${waiting}개` : "알림";
   const dot = shown ? (
-    <span className="absolute top-1 right-1 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-accent px-1 text-caption font-bold text-on-accent">
+    <span className="absolute top-1 right-1 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-accent px-1 text-caption font-semibold text-on-emphasis">
       {shown}
     </span>
   ) : null;
-  const classes = "bell-ring press relative size-icon-button items-center justify-center rounded-full text-secondary transition-colors duration-(--w-motion-micro) hover:bg-selected hover:text-ink";
+  const classes = "bell-ring press relative size-icon-button items-center justify-center rounded-full text-fg-muted transition-colors duration-(--motion-duration-micro) hover:bg-accent-muted hover:text-fg";
 
   return (
     <>
@@ -74,7 +74,7 @@ export default function Bell() {
         aria-expanded={panel === "notifications"}
         aria-controls="notification-panel"
         onClick={() => setPanel(panel === "notifications" ? null : "notifications")}
-        className={cx(classes, "hidden lg:inline-flex", panel === "notifications" && "bg-selected text-ink")}
+        className={cx(classes, "hidden lg:inline-flex", panel === "notifications" && "bg-accent-muted text-fg")}
       >
         <Icon name="bell" />
         {dot}

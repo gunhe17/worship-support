@@ -64,17 +64,17 @@ export default function WorkspaceTabs() {
                   href={tab.href}
                   aria-current={tab.active ? "page" : undefined}
                   className={cx(
-                    "press relative flex min-h-control items-center gap-2 px-3 text-body transition-colors duration-(--w-motion-micro)",
-                    tab.active ? "font-semibold text-ink" : "font-medium text-secondary hover:text-ink",
+                    "press relative flex min-h-control items-center gap-2 px-3 text-body transition-colors duration-(--motion-duration-micro)",
+                    tab.active ? "font-semibold text-fg" : "font-medium text-fg-muted hover:text-fg",
                   )}
                 >
                   <Icon name={tab.icon} size={18} />
                   {tab.label}
-                  {"count" in tab && tab.count !== undefined ? <span className="rounded-full bg-canvas px-1.5 text-caption font-semibold text-secondary tabular-nums">{tab.count}</span> : null}
-                  <span aria-hidden="true" className={cx("absolute inset-x-2 -bottom-px h-0.5 rounded-full bg-accent transition-opacity duration-(--w-motion-micro)", tab.active ? "opacity-100" : "opacity-0")} />
+                  {"count" in tab && tab.count !== undefined ? <span className="rounded-full bg-neutral-muted px-1.5 text-caption font-semibold text-fg-muted tabular-nums">{tab.count}</span> : null}
+                  <span aria-hidden="true" className={cx("absolute inset-x-2 -bottom-px h-0.5 rounded-full bg-accent transition-opacity duration-(--motion-duration-micro)", tab.active ? "opacity-100" : "opacity-0")} />
                 </Link>
               ) : (
-                <span aria-disabled="true" className="flex min-h-control cursor-default items-center gap-2 px-3 text-body font-medium text-muted">
+                <span aria-disabled="true" className="flex min-h-control cursor-default items-center gap-2 px-3 text-body font-medium text-fg-muted">
                   <Icon name={tab.icon} size={18} />
                   {tab.label}
                   <span className="rounded-full border border-line px-2 text-caption">준비 중</span>

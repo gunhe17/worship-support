@@ -97,13 +97,13 @@ export default function Settings() {
             }
             className="mb-3"
           />
-          <div className="flex items-center gap-5 rounded-md border border-line bg-surface p-6 shadow-soft">
+          <div className="flex items-center gap-5 rounded-md border border-line bg-canvas p-6 shadow-resting">
           {data ? <Avatar size={56} /> : <Skeleton className="size-14 rounded-full" />}
           <dl className="grid min-w-0 flex-1 grid-cols-[auto_1fr] gap-x-6 gap-y-3 text-body">
-            <dt className="text-secondary">이름</dt>
-            <dd className="min-w-0 break-words text-ink">{loading && !data ? <Skeleton className="h-5 w-24" /> : data?.name}</dd>
-            <dt className="text-secondary">이메일</dt>
-            <dd className="min-w-0 break-all text-ink">{loading && !data ? <Skeleton className="h-5 w-40" /> : data?.email ?? "없음"}</dd>
+            <dt className="text-fg-muted">이름</dt>
+            <dd className="min-w-0 break-words text-fg">{loading && !data ? <Skeleton className="h-5 w-24" /> : data?.name}</dd>
+            <dt className="text-fg-muted">이메일</dt>
+            <dd className="min-w-0 break-all text-fg">{loading && !data ? <Skeleton className="h-5 w-40" /> : data?.email ?? "없음"}</dd>
           </dl>
           </div>
         </section>
@@ -114,8 +114,8 @@ export default function Settings() {
             <Surface list>
               {data.social_accounts.map((account) => (
                 <div key={account.id} className="flex min-h-row flex-col justify-center px-4 py-3">
-                  <p className="text-body-strong text-ink">{providers[account.provider] ?? account.provider}</p>
-                  <p className="text-label font-normal break-all text-secondary">{account.email ?? "이메일 없음"}</p>
+                  <p className="text-body-strong text-fg">{providers[account.provider] ?? account.provider}</p>
+                  <p className="text-body break-all text-fg-muted">{account.email ?? "이메일 없음"}</p>
                 </div>
               ))}
             </Surface>
@@ -129,17 +129,17 @@ export default function Settings() {
 
         <section aria-labelledby="devices">
           <SectionHead id="devices" title="로그인된 기기" count={devices.data?.length} className="mb-1" />
-          <p className="mb-3 text-label font-normal text-secondary">7일 동안 쓰지 않으면 로그아웃돼요</p>
+          <p className="mb-3 text-body text-fg-muted">7일 동안 쓰지 않으면 로그아웃돼요</p>
           {devices.loading && !devices.data ? <RowSkeleton rows={2} /> : null}
           {devices.error && !devices.data ? <Failed message={devices.error} onRetry={devices.reload} /> : null}
           {devices.data ? (
             <Surface list>
               {(allDevices ? devices.data : devices.data.slice(0, 5)).map((device) => (
                 <div key={device.id} className="flex items-center gap-4 px-4 py-3">
-                  <Icon name="phone" size={20} className="shrink-0 text-secondary" />
+                  <Icon name="phone" size={20} className="shrink-0 text-fg-muted" />
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-body-strong text-ink">{label(device.device_label)}</p>
-                    <p className="text-label font-normal text-secondary">{device.current ? "지금 이 기기" : `마지막 사용 ${ago(device.last_used_at)}`}</p>
+                    <p className="truncate text-body-strong text-fg">{label(device.device_label)}</p>
+                    <p className="text-body text-fg-muted">{device.current ? "지금 이 기기" : `마지막 사용 ${ago(device.last_used_at)}`}</p>
                   </div>
                   {device.current ? null : (
                     <Button variant="quiet" size="compact" onClick={() => revoke(device)}>
@@ -169,7 +169,7 @@ export default function Settings() {
         </section>
 
         <section aria-labelledby="account-danger" className="border-t border-line pt-8">
-          <h2 id="account-danger" className="text-section text-ink">
+          <h2 id="account-danger" className="text-title-small text-fg">
             로그아웃과 탈퇴
           </h2>
           <div className="mt-3 flex flex-col items-start gap-1">

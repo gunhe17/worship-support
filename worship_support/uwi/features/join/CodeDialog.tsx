@@ -85,9 +85,9 @@ export default function CodeDialog({ open, onClose, initial }: { open: boolean; 
           </>
         }
       >
-        <p className="text-label font-normal text-secondary">참여하면 내 이름과 이메일이 이 워크스페이스 사람들에게 보여요</p>
+        <p className="text-body text-fg-muted">참여하면 내 이름과 이메일이 이 워크스페이스 사람들에게 보여요</p>
         {error ? (
-          <p role="alert" className="mt-3 text-body text-danger">
+          <p role="alert" className="mt-3 text-body text-fg-danger">
             {error}
           </p>
         ) : null}

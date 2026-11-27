@@ -3,11 +3,11 @@ import Icon from "@/ui/Icon";
 
 export default function Unavailable({ message, onRetry }: { message: string; onRetry?: () => void }) {
   return (
-    <div role="alert" className="enter-fade flex flex-col items-start gap-4 rounded-md border border-line bg-surface shadow-soft px-6 py-8">
-      <Icon name="lock" className="text-secondary" />
+    <div role="alert" className="enter-fade flex flex-col items-start gap-4 rounded-md border border-line bg-canvas shadow-resting px-6 py-8">
+      <Icon name="lock" className="text-fg-muted" />
       <div>
-        <p className="text-section text-ink">이 워크스페이스를 볼 수 없어요</p>
-        <p className="mt-1 text-body text-secondary">{message}</p>
+        <p className="text-title-small text-fg">이 워크스페이스를 볼 수 없어요</p>
+        <p className="mt-1 text-body text-fg-muted">{message}</p>
       </div>
       <div className="flex flex-wrap gap-2">
         <Button variant="secondary" href="/workspaces">

@@ -27,19 +27,19 @@ const ListRow = forwardRef<HTMLElement, Props>(function ListRow(
   const interactive = Boolean(href || onClick);
   const body = (
     <>
-      {leading ? <span className="flex shrink-0 items-center text-secondary">{leading}</span> : null}
+      {leading ? <span className="flex shrink-0 items-center text-fg-muted">{leading}</span> : null}
       <span className="min-w-0 flex-1">
-        <span className="flex min-w-0 items-center gap-2 text-body-strong text-ink">{title}</span>
-        {meta ? <span className="block truncate text-label font-normal text-secondary">{meta}</span> : null}
+        <span className="flex min-w-0 items-center gap-2 text-body-strong text-fg">{title}</span>
+        {meta ? <span className="block truncate text-body text-fg-muted">{meta}</span> : null}
       </span>
       {trailing ? <span className="flex shrink-0 items-center gap-2">{trailing}</span> : null}
-      {href ? <Icon name="arrowRight" size={20} className="shrink-0 text-muted" /> : null}
+      {href ? <Icon name="arrowRight" size={20} className="shrink-0 text-fg-muted" /> : null}
     </>
   );
   const classes = cx(
     "flex min-h-row w-full items-center gap-4 border-l-2 px-4 py-3 text-left",
-    selected ? "border-l-accent bg-selected" : "border-l-transparent",
-    interactive && "transition-colors duration-(--w-motion-micro) hover:bg-selected focus-visible:-outline-offset-2",
+    selected ? "border-l-line-accent bg-accent-muted" : "border-l-transparent",
+    interactive && "transition-colors duration-(--motion-duration-micro) hover:bg-accent-muted focus-visible:-outline-offset-2",
     flash && "row-flash",
     className,
   );
@@ -78,7 +78,7 @@ export function Name({ name, email, duplicate }: { name: string; email?: string 
   return (
     <>
       <span className="truncate">{name}</span>
-      {duplicate && email ? <span className="min-w-0 truncate text-label font-normal text-secondary">{email}</span> : null}
+      {duplicate && email ? <span className="min-w-0 truncate text-body text-fg-muted">{email}</span> : null}
     </>
   );
 }

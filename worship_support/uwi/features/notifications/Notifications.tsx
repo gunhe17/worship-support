@@ -41,7 +41,7 @@ export default function Notifications() {
         {data && data.items.length > 0 ? (
           <div className="enter-fade">
             <NotificationList items={data.items} unread={unread} onSettle={settle} onReload={reload} />
-            <p className="mt-6 text-caption text-secondary">알림은 90일 동안 보관돼요</p>
+            <p className="mt-6 text-caption text-fg-muted">알림은 90일 동안 보관돼요</p>
           </div>
         ) : null}
       </div>

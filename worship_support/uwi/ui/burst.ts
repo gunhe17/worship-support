@@ -1,4 +1,4 @@
-const hues = [0, 50, -40, 24];
+const colors = [1, 2, 3, 4];
 
 export function burst(origin?: Element | null) {
   if (typeof window === "undefined" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -12,8 +12,8 @@ export function burst(origin?: Element | null) {
   const runs = Array.from({ length: 22 }, (_, index) => {
     const dot = document.createElement("span");
     const size = 5 + Math.random() * 6;
-    const hue = hues[index % hues.length];
-    dot.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:${size}px;height:${size}px;margin:${-size / 2}px 0 0 ${-size / 2}px;border-radius:9999px;background:hsl(calc(var(--w-brand-h) + ${hue}) 90% 66%);box-shadow:0 0 10px hsl(calc(var(--w-brand-h) + ${hue}) 90% 66% / 0.8)`;
+    const color = `var(--brand-burst-${colors[index % colors.length]})`;
+    dot.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:${size}px;height:${size}px;margin:${-size / 2}px 0 0 ${-size / 2}px;border-radius:9999px;background:${color};box-shadow:0 0 10px ${color}`;
     layer.appendChild(dot);
     const angle = (Math.PI * 2 * index) / 22 + Math.random() * 0.4;
     const distance = 60 + Math.random() * 70;

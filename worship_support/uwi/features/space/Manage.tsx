@@ -215,7 +215,7 @@ export default function Manage() {
                   {data.invites.sent.map((row) => (
                     <PersonRow
                       key={row.id}
-                      avatar={<span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-full bg-canvas text-secondary"><Icon name={row.kind === "email" ? "mail" : "people"} size={20} /></span>}
+                      avatar={<span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-full bg-neutral-muted text-fg-muted"><Icon name={row.kind === "email" ? "mail" : "people"} size={20} /></span>}
                       name={<span className="truncate">{row.email ?? row.person?.name ?? ""}</span>}
                       sub={`${row.kind === "email" ? "이메일 초대" : "친구 초대"} · ${day(row.expires_at)}까지`}
                       status={<Chip tone="warning">수락 대기</Chip>}
@@ -243,12 +243,12 @@ export default function Manage() {
                   aria-expanded={pastOpen}
                   aria-controls="past-invite-list"
                   onClick={() => setPastOpen((open) => !open)}
-                  className="press flex min-h-touch w-full items-center justify-between gap-4 rounded-sm text-left hover:bg-selected"
+                  className="press flex min-h-touch w-full items-center justify-between gap-4 rounded-sm text-left hover:bg-accent-muted"
                 >
-                  <span id="past-invites" className="text-section text-ink">
-                    지난 초대 <span className="ml-2 text-label font-semibold text-secondary">{data.invites.past.length}</span>
+                  <span id="past-invites" className="text-title-small text-fg">
+                    지난 초대 <span className="ml-2 text-body-strong font-semibold text-fg-muted">{data.invites.past.length}</span>
                   </span>
-                  <Icon name="chevronDown" size={20} className={cx("text-secondary transition-transform duration-(--w-motion-micro)", pastOpen && "rotate-180")} />
+                  <Icon name="chevronDown" size={20} className={cx("text-fg-muted transition-transform duration-(--motion-duration-micro)", pastOpen && "rotate-180")} />
                 </button>
                 {pastOpen ? (
                   <div id="past-invite-list" className="enter-fade mt-3">
@@ -256,7 +256,7 @@ export default function Manage() {
                       {data.invites.past.map((row) => (
                         <PersonRow
                           key={row.id}
-                          avatar={<span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-full bg-canvas text-secondary"><Icon name={row.kind === "email" ? "mail" : "people"} size={20} /></span>}
+                          avatar={<span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-full bg-neutral-muted text-fg-muted"><Icon name={row.kind === "email" ? "mail" : "people"} size={20} /></span>}
                           name={<span className="truncate">{row.email ?? row.person?.name ?? ""}</span>}
                           status={<Chip tone={row.state === "accepted" ? "success" : "neutral"}>{pastText[row.state]}</Chip>}
                           actions={
@@ -274,7 +274,7 @@ export default function Manage() {
           </div>
 
           {selected && panel !== "notifications" ? (
-            <div className="sticky top-[calc(var(--spacing-header)+var(--w-space-s6))] hidden max-h-[calc(100dvh-var(--spacing-header)-var(--w-space-s12))] w-panel shrink-0 overflow-hidden rounded-lg border border-line bg-surface shadow-soft xl:flex">
+            <div className="sticky top-[calc(var(--spacing-header)+calc(var(--spacing)*6))] hidden max-h-[calc(100dvh-var(--spacing-header)-calc(var(--spacing)*12))] w-panel shrink-0 overflow-hidden rounded-lg border border-line bg-canvas shadow-resting xl:flex">
               <Panel title={detailTitle} subtitle={detailSubtitle} onClose={closeDetail} closeLabel="구성원 상세 닫기" focusKey={selected.id}>
                 {detail}
               </Panel>
@@ -317,7 +317,7 @@ function MemberRow({ member, selected, onSelect }: { member: Member; selected: b
         </>
       }
       sub={member.person?.email}
-      detail={relation ? <Chip tone={relation.tone}>{relation.label}</Chip> : <span className="text-label font-normal text-muted">—</span>}
+      detail={relation ? <Chip tone={relation.tone}>{relation.label}</Chip> : <span className="text-body text-fg-muted">—</span>}
       status={member.role === "MANAGER" ? <Chip tone="accent">관리자</Chip> : <Chip>구성원</Chip>}
     />
   );

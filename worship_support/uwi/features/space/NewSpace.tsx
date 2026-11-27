@@ -35,7 +35,7 @@ function Stepper({ step }: { step: 1 | 2 }) {
   const steps = ["이름 정하기", "함께할 사람 초대"];
   return (
     <div className="mb-8">
-      <p className="mb-3 text-label text-secondary">
+      <p className="mb-3 text-body-strong text-fg-muted">
         {step}/2 · {steps[step - 1]}
       </p>
       <ol aria-label="만들기 단계" className="grid grid-cols-2 gap-2">
@@ -44,9 +44,9 @@ function Stepper({ step }: { step: 1 | 2 }) {
           const state = number < step ? "done" : number === step ? "current" : "next";
           return (
             <li key={label} aria-current={state === "current" ? "step" : undefined} className="flex flex-col gap-2">
-              <span className={cx("h-1 rounded-full transition-colors duration-(--w-motion-panel)", state === "next" ? "bg-line" : "bg-accent")} />
-              <span className={cx("flex items-center gap-1 text-label", state === "next" ? "font-normal text-secondary" : "text-ink")}>
-                {state === "done" ? <Icon name="check" size={16} className="text-accent-text" /> : null}
+              <span className={cx("h-1 rounded-full transition-colors duration-(--motion-duration-medium)", state === "next" ? "bg-line" : "bg-accent")} />
+              <span className={cx("flex items-center gap-1 text-body-strong", state === "next" ? "font-normal text-fg-muted" : "text-fg")}>
+                {state === "done" ? <Icon name="check" size={16} className="text-fg-accent" /> : null}
                 {label}
                 <span className="sr-only">{state === "done" ? " (완료)" : state === "current" ? " (지금 단계)" : ""}</span>
               </span>
@@ -84,7 +84,7 @@ function NameStep() {
   };
 
   return (
-    <div className="flex flex-col gap-6 rounded-md border border-line bg-surface shadow-soft p-6">
+    <div className="flex flex-col gap-6 rounded-md border border-line bg-canvas shadow-resting p-6">
       <TextInput
         label="워크스페이스 이름"
         value={name}
@@ -129,11 +129,11 @@ function InviteStep({ id }: { id: string }) {
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <h2 className="text-section text-ink">‘{data.space.name}’에 함께할 사람을 초대해요</h2>
-        <p className="mt-1 text-body text-secondary">지금 하지 않아도 돼요. 나중에 구성원 화면에서 언제든 초대할 수 있어요</p>
+        <h2 className="text-title-small text-fg">‘{data.space.name}’에 함께할 사람을 초대해요</h2>
+        <p className="mt-1 text-body text-fg-muted">지금 하지 않아도 돼요. 나중에 구성원 화면에서 언제든 초대할 수 있어요</p>
       </div>
 
-      <div className="rounded-md border border-line bg-surface shadow-soft p-6">
+      <div className="rounded-md border border-line bg-canvas shadow-resting p-6">
         <InvitePanel
           workspace={{ id, name: data.space.name }}
           members={data.members}
@@ -145,15 +145,15 @@ function InviteStep({ id }: { id: string }) {
 
       {data.invites.sent.length > 0 ? (
         <section aria-labelledby="sent-now">
-          <h2 id="sent-now" className="mb-3 text-section text-ink">
-            보낸 초대 <span className="ml-2 text-label font-semibold text-secondary">{data.invites.sent.length}</span>
+          <h2 id="sent-now" className="mb-3 text-title-small text-fg">
+            보낸 초대 <span className="ml-2 text-body-strong font-semibold text-fg-muted">{data.invites.sent.length}</span>
           </h2>
           <Surface list>
             {data.invites.sent.map((row) => (
               <div key={row.id} className="enter-rise flex items-center gap-3 px-4 py-3">
-                <Icon name={row.kind === "email" ? "mail" : "people"} size={20} className="shrink-0 text-secondary" />
-                <span className="min-w-0 flex-1 truncate text-body text-ink">{row.email ?? row.person?.name ?? ""}</span>
-                <span className="text-label font-normal text-secondary">{day(row.expires_at)}까지</span>
+                <Icon name={row.kind === "email" ? "mail" : "people"} size={20} className="shrink-0 text-fg-muted" />
+                <span className="min-w-0 flex-1 truncate text-body text-fg">{row.email ?? row.person?.name ?? ""}</span>
+                <span className="text-body text-fg-muted">{day(row.expires_at)}까지</span>
               </div>
             ))}
           </Surface>

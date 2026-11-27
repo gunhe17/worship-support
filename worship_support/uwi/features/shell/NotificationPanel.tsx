@@ -60,13 +60,13 @@ function Sheet({ onClose, leaving }: { onClose: () => void; leaving: boolean }) 
     setData((current) => (current ? { ...current, items: current.items.map((item) => (item.id === id ? { ...item, action_state: state } : item)) } : current));
 
   return (
-    <div id="notification-panel" className={cx("fixed top-header right-3 bottom-3 z-40 hidden w-panel overflow-hidden rounded-lg border border-line bg-surface shadow-overlay lg:flex", leaving ? "exit-slide" : "enter-slide")}>
+    <div id="notification-panel" className={cx("fixed top-header right-3 bottom-3 z-40 hidden w-panel overflow-hidden rounded-lg border border-line bg-canvas shadow-floating lg:flex", leaving ? "exit-slide" : "enter-slide")}>
       <Panel
         title="알림"
         subtitle={
           <span className="flex items-center gap-3">
             {data ? <span>안 읽은 알림 {data.unread}개 · 시간순</span> : null}
-            <Link href="/notifications" className="press inline-flex min-h-touch items-center rounded-full px-1 font-semibold text-accent-text underline underline-offset-4 hover:text-accent-text-hover">
+            <Link href="/notifications" className="press inline-flex min-h-touch items-center rounded-full px-1 font-semibold text-fg-accent underline underline-offset-4 hover:text-fg-accent">
               전체 보기
             </Link>
           </span>
@@ -77,7 +77,7 @@ function Sheet({ onClose, leaving }: { onClose: () => void; leaving: boolean }) 
       >
         {loading && !data ? <RowSkeleton rows={4} /> : null}
         {error && !data ? <Failed message={error} onRetry={reload} /> : null}
-        {data && data.items.length === 0 ? <p className="py-6 text-body text-secondary">새 알림이 없어요</p> : null}
+        {data && data.items.length === 0 ? <p className="py-6 text-body text-fg-muted">새 알림이 없어요</p> : null}
         {data && data.items.length > 0 ? (
           <NotificationList items={data.items.slice(0, 20)} unread={unread} onSettle={settle} onReload={reload} compact />
         ) : null}

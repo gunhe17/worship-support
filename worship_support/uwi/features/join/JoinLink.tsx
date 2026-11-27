@@ -42,18 +42,18 @@ export default function JoinLink() {
   return (
     <Page form>
       {loading && !data && !error ? (
-        <div className="rounded-lg border border-line bg-surface shadow-soft p-8">
+        <div className="rounded-lg border border-line bg-canvas shadow-resting p-8">
           <Skeleton className="h-4 w-24" />
           <Skeleton className="mt-4 h-9 w-64" />
           <Skeleton className="mt-3 h-4 w-48" />
         </div>
       ) : null}
       {error ? (
-        <div role="alert" className="enter-fade flex flex-col items-start gap-4 rounded-lg border border-line bg-surface shadow-soft p-8">
-          <Icon name="link" className="text-secondary" />
+        <div role="alert" className="enter-fade flex flex-col items-start gap-4 rounded-lg border border-line bg-canvas shadow-resting p-8">
+          <Icon name="link" className="text-fg-muted" />
           <div>
-            <h1 className="text-panel-title text-ink">들어갈 수 없는 링크예요</h1>
-            <p className="mt-2 text-body text-secondary">{error}</p>
+            <h1 className="text-title-medium text-fg">들어갈 수 없는 링크예요</h1>
+            <p className="mt-2 text-body text-fg-muted">{error}</p>
           </div>
           <Button variant="secondary" href="/">
             Home으로 가기
@@ -62,19 +62,19 @@ export default function JoinLink() {
         </div>
       ) : null}
       {data ? (
-        <div className="enter-fade overflow-hidden rounded-lg border border-line bg-surface shadow-soft">
+        <div className="enter-fade overflow-hidden rounded-lg border border-line bg-canvas shadow-resting">
           <div aria-hidden="true" className="cover h-20" style={cover(data.id)} />
           <div className="flex flex-col gap-6 p-8">
             <div>
-              <p className="text-label text-secondary">워크스페이스 초대</p>
-              <h1 className="mt-2 text-page-title break-words text-ink">‘{data.name}’ 워크스페이스</h1>
-              <p className="mt-2 text-body text-secondary">
+              <p className="text-body-strong text-fg-muted">워크스페이스 초대</p>
+              <h1 className="mt-2 text-title-medium break-words text-fg">‘{data.name}’ 워크스페이스</h1>
+              <p className="mt-2 text-body text-fg-muted">
                 관리자 {data.manager?.name ?? ""}님 · 구성원 {data.member_count}명
               </p>
             </div>
-            {data.already_member ? null : <p className="text-label font-normal text-secondary">참여하면 내 이름과 이메일이 이 워크스페이스 사람들에게 보여요</p>}
+            {data.already_member ? null : <p className="text-body text-fg-muted">참여하면 내 이름과 이메일이 이 워크스페이스 사람들에게 보여요</p>}
             {failed ? (
-              <p role="alert" className="flex items-start gap-2 text-body text-danger">
+              <p role="alert" className="flex items-start gap-2 text-body text-fg-danger">
                 <Icon name="alert" size={20} className="shrink-0" />
                 {failed}
               </p>

@@ -150,11 +150,11 @@ export default function InvitePanel({
     return (
       <div className="enter-fade flex flex-col gap-4" role="group" aria-label="보내기 전 확인">
         <div>
-          <p className="text-section text-ink">{pending.title}</p>
-          {pending.detail ? <p className="mt-2 text-body break-words text-secondary">{pending.detail}</p> : null}
+          <p className="text-title-small text-fg">{pending.title}</p>
+          {pending.detail ? <p className="mt-2 text-body break-words text-fg-muted">{pending.detail}</p> : null}
         </div>
         {actionError ? (
-          <p role="alert" className="flex items-start gap-2 text-body text-danger">
+          <p role="alert" className="flex items-start gap-2 text-body text-fg-danger">
             <Icon name="alert" size={20} className="shrink-0" />
             {actionError}
           </p>
@@ -188,10 +188,10 @@ export default function InvitePanel({
       {tab === "friend" ? (
         <div role="tabpanel" id="invite-panel-friend" aria-labelledby="invite-tab-friend" className="flex flex-col gap-3">
           <TextInput label="친구 찾기" labelHidden value={query} onChange={setQuery} search placeholder="이름이나 이메일로 찾기" name="friend-search" />
-          {failed ? <p className="text-body text-secondary">{failed}</p> : null}
+          {failed ? <p className="text-body text-fg-muted">{failed}</p> : null}
           {!friends && !failed ? <RowSkeleton rows={3} /> : null}
-          {friends && candidates.length === 0 ? <p className="py-2 text-body text-secondary">초대할 수 있는 친구가 없어요</p> : null}
-          {friends && candidates.length > 0 && shown.length === 0 ? <p className="py-2 text-body text-secondary">찾는 친구가 없어요</p> : null}
+          {friends && candidates.length === 0 ? <p className="py-2 text-body text-fg-muted">초대할 수 있는 친구가 없어요</p> : null}
+          {friends && candidates.length > 0 && shown.length === 0 ? <p className="py-2 text-body text-fg-muted">찾는 친구가 없어요</p> : null}
           {shown.length > 0 ? (
             <ul className="overflow-hidden rounded-md border border-line divide-y divide-line">
               {shown.map((friend) => {
@@ -206,14 +206,14 @@ export default function InvitePanel({
                       aria-disabled={invited || undefined}
                       onClick={() => (invited ? undefined : toggle(friend.user_id))}
                       className={cx(
-                        "flex min-h-control w-full items-center gap-3 px-4 py-2 text-left transition-colors duration-(--w-motion-micro)",
-                        invited ? "cursor-default" : "hover:bg-selected",
+                        "flex min-h-control w-full items-center gap-3 px-4 py-2 text-left transition-colors duration-(--motion-duration-micro)",
+                        invited ? "cursor-default" : "hover:bg-accent-muted",
                       )}
                     >
-                      <span className="flex min-w-0 flex-1 items-center gap-2 text-body text-ink">
+                      <span className="flex min-w-0 flex-1 items-center gap-2 text-body text-fg">
                         <Name name={person.name} email={person.email} duplicate={dup.has(person.name)} />
                       </span>
-                      {invited ? <span className="text-label font-normal text-secondary">초대를 보냈어요</span> : <Check checked={picked.has(friend.user_id)} />}
+                      {invited ? <span className="text-body text-fg-muted">초대를 보냈어요</span> : <Check checked={picked.has(friend.user_id)} />}
                     </button>
                   </li>
                 );
@@ -221,7 +221,7 @@ export default function InvitePanel({
             </ul>
           ) : null}
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <Link href="/friends?add=1" className="press inline-flex min-h-touch items-center gap-1 rounded-full px-1 text-label text-accent-text hover:underline">
+            <Link href="/friends?add=1" className="press inline-flex min-h-touch items-center gap-1 rounded-full px-1 text-body-strong text-fg-accent hover:underline">
               <Icon name="userPlus" size={16} />
               친구 추가
             </Link>
@@ -259,7 +259,7 @@ export default function InvitePanel({
 
       {tab === "link" ? (
         <div role="tabpanel" id="invite-panel-link" aria-labelledby="invite-tab-link" className="flex flex-col gap-3">
-          <p className="text-body text-ink">{linkEnabled ? "초대 링크가 켜져 있어요. 링크를 받은 사람은 바로 참여해요" : "링크를 처음 복사할 때 초대 링크가 만들어져요"}</p>
+          <p className="text-body text-fg">{linkEnabled ? "초대 링크가 켜져 있어요. 링크를 받은 사람은 바로 참여해요" : "링크를 처음 복사할 때 초대 링크가 만들어져요"}</p>
           <div className="flex flex-wrap items-center justify-between gap-2">
             {linkEnabled ? (
               <div className="flex flex-wrap gap-1">

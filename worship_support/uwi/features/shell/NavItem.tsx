@@ -25,13 +25,13 @@ export default function NavItem({
   quiet?: boolean;
 }) {
   const classes = cx(
-    "relative flex min-h-control w-full items-center gap-3 rounded-sm text-body transition-colors duration-(--w-motion-micro)",
+    "relative flex min-h-control w-full items-center gap-3 rounded-sm text-body transition-colors duration-(--motion-duration-micro)",
     collapsed ? "justify-center px-0" : "px-3",
     disabled
-      ? "cursor-default text-muted"
+      ? "cursor-default text-fg-muted"
       : active
-        ? "bg-accent-tint font-semibold text-accent-text"
-        : "font-medium text-secondary hover:bg-selected hover:text-ink",
+        ? "bg-accent-muted font-semibold text-fg-accent"
+        : "font-medium text-fg-muted hover:bg-accent-muted hover:text-fg",
   );
   if (disabled || !href) {
     return (
@@ -39,7 +39,7 @@ export default function NavItem({
         <span aria-disabled="true" title={collapsed ? `${label} · 준비 중` : undefined} className={classes}>
           <Icon name={icon} size={20} className="shrink-0" />
           <span className={cx("min-w-0 flex-1 truncate", collapsed && "sr-only")}>{label}</span>
-          <span className={cx("rounded-full border border-line px-2 text-caption text-muted", collapsed && "sr-only")}>준비 중</span>
+          <span className={cx("rounded-full border border-line px-2 text-caption text-fg-muted", collapsed && "sr-only")}>준비 중</span>
         </span>
       </li>
     );
@@ -55,7 +55,7 @@ export default function NavItem({
             aria-label={quiet ? `${count}명` : `새 요청 ${count}건`}
             className={cx(
               "grid min-w-6 place-items-center rounded-full px-1.5 text-caption font-semibold tabular-nums",
-              quiet ? "bg-canvas text-secondary" : "bg-accent text-on-accent",
+              quiet ? "bg-neutral-muted text-fg-muted" : "bg-accent text-on-emphasis",
               collapsed && "absolute top-1 right-1 min-w-4 px-1 text-[10px] leading-4",
             )}
           >

@@ -29,8 +29,8 @@ export default function MemberDetail({
   return (
     <div className="flex flex-col gap-8">
       <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 text-body">
-        <dt className="text-secondary">역할</dt>
-        <dd className="flex items-center gap-2 text-ink">
+        <dt className="text-fg-muted">역할</dt>
+        <dd className="flex items-center gap-2 text-fg">
           {member.role === "MANAGER" ? (
             <>
               <AdminBadge />
@@ -42,20 +42,20 @@ export default function MemberDetail({
         </dd>
         {member.person?.email ? (
           <>
-            <dt className="text-secondary">이메일</dt>
-            <dd className="min-w-0 break-all text-ink">{member.person.email}</dd>
+            <dt className="text-fg-muted">이메일</dt>
+            <dd className="min-w-0 break-all text-fg">{member.person.email}</dd>
           </>
         ) : null}
         {member.joined_at ? (
           <>
-            <dt className="text-secondary">참여</dt>
-            <dd className="text-ink">{day(member.joined_at)}</dd>
+            <dt className="text-fg-muted">참여</dt>
+            <dd className="text-fg">{day(member.joined_at)}</dd>
           </>
         ) : null}
         {member.me ? null : (
           <>
-            <dt className="text-secondary">관계</dt>
-            <dd className="text-ink">{relationText[member.relation]}</dd>
+            <dt className="text-fg-muted">관계</dt>
+            <dd className="text-fg">{relationText[member.relation]}</dd>
           </>
         )}
       </dl>

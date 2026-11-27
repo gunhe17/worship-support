@@ -171,12 +171,12 @@ export default function Friends() {
               aria-expanded={blockedOpen}
               aria-controls="blocked-list"
               onClick={() => setBlockedOpen((value) => !value)}
-              className="press flex min-h-touch w-full items-center justify-between gap-4 rounded-sm text-left hover:bg-selected"
+              className="press flex min-h-touch w-full items-center justify-between gap-4 rounded-sm text-left hover:bg-accent-muted"
             >
-              <span id="blocked-people" className="text-section text-ink">
-                차단한 사람 <span className="ml-2 text-label font-semibold text-secondary">{data.blocked.length}</span>
+              <span id="blocked-people" className="text-title-small text-fg">
+                차단한 사람 <span className="ml-2 text-body-strong font-semibold text-fg-muted">{data.blocked.length}</span>
               </span>
-              <Icon name="chevronDown" size={20} className={cx("text-secondary transition-transform duration-(--w-motion-micro)", blockedOpen && "rotate-180")} />
+              <Icon name="chevronDown" size={20} className={cx("text-fg-muted transition-transform duration-(--motion-duration-micro)", blockedOpen && "rotate-180")} />
             </button>
             {blockedOpen ? (
               <div id="blocked-list" className="enter-fade mt-3">
@@ -211,11 +211,11 @@ export default function Friends() {
 
 function Spaces({ row }: { row: Friendship }) {
   const spaces = row.shared_spaces ?? [];
-  if (spaces.length === 0) return <span className="text-label font-normal text-muted">함께하는 워크스페이스 없음</span>;
+  if (spaces.length === 0) return <span className="text-body text-fg-muted">함께하는 워크스페이스 없음</span>;
   return (
     <span className="flex min-w-0 items-center gap-2">
       <span className="truncate">{spaces[0].name}</span>
-      {spaces.length > 1 ? <span className="shrink-0 rounded-full bg-canvas px-2 text-label font-semibold text-secondary tabular-nums">+{spaces.length - 1}</span> : null}
+      {spaces.length > 1 ? <span className="shrink-0 rounded-full bg-neutral-muted px-2 text-body-strong font-semibold text-fg-muted tabular-nums">+{spaces.length - 1}</span> : null}
     </span>
   );
 }

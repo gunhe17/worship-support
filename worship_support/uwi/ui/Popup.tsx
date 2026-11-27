@@ -69,7 +69,7 @@ export default function Popup({ confirm, onClose }: { confirm: Confirm | null; o
       }
     >
       {error ? (
-        <p role="alert" className="flex items-start gap-2 text-body text-danger">
+        <p role="alert" className="flex items-start gap-2 text-body text-fg-danger">
           <Icon name="alert" size={20} className="shrink-0" />
           {error}
         </p>

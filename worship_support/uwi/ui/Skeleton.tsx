@@ -6,7 +6,7 @@ export default function Skeleton({ className }: { className?: string }) {
 
 export function RowSkeleton({ rows = 3 }: { rows?: number }) {
   return (
-    <div aria-busy="true" aria-label="불러오는 중" className="overflow-hidden rounded-md border border-line bg-surface divide-y divide-line">
+    <div aria-busy="true" aria-label="불러오는 중" className="overflow-hidden rounded-md border border-line bg-canvas divide-y divide-line">
       {Array.from({ length: rows }, (_, index) => (
         <div key={index} className="flex min-h-row flex-col justify-center gap-2 px-4 py-3">
           <Skeleton className="h-4 w-32" />

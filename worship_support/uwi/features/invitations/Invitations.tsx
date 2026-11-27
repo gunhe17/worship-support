@@ -56,7 +56,7 @@ export default function Invitations() {
               avatar={<span aria-hidden="true" className="cover size-10 shrink-0 rounded-sm" style={cover(invite.workspace.id)} />}
               name={<span className="truncate">{invite.workspace.name}</span>}
               sub={`${invite.workspace.manager?.name ?? ""}님이 초대했어요 · 구성원 ${invite.workspace.member_count}명`}
-              detail={<span className="text-label font-normal text-secondary">{day(invite.expires_at)}까지</span>}
+              detail={<span className="text-body text-fg-muted">{day(invite.expires_at)}까지</span>}
               status={<Chip tone="accent">초대 받음</Chip>}
               buttons
               actions={

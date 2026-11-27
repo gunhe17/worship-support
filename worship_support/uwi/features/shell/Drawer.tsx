@@ -24,7 +24,7 @@ export default function Drawer({ open, onClose }: { open: boolean; onClose: () =
   if (!mounted) return null;
   return (
     <div className="fixed inset-0 z-50 lg:hidden">
-      <div aria-hidden="true" onClick={onClose} className={cx("absolute inset-0 bg-overlay", leaving ? "exit-fade" : "enter-fade")} />
+      <div aria-hidden="true" onClick={onClose} className={cx("absolute inset-0 bg-backdrop", leaving ? "exit-fade" : "enter-fade")} />
       <div
         ref={panel}
         id="mobile-navigation"
@@ -32,7 +32,7 @@ export default function Drawer({ open, onClose }: { open: boolean; onClose: () =
         aria-modal="true"
         aria-label="메뉴"
         tabIndex={-1}
-        className={cx("relative h-full w-sidebar max-w-full bg-sidebar shadow-overlay outline-none", leaving ? "exit-drawer" : "enter-drawer")}
+        className={cx("relative h-full w-sidebar max-w-full bg-canvas shadow-floating outline-none", leaving ? "exit-drawer" : "enter-drawer")}
       >
         <Sidebar collapsed={false} onClose={onClose} />
       </div>

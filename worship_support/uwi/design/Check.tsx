@@ -56,7 +56,7 @@ export default function DesignCheck() {
         <section>
           <SectionHead title="목록 줄" className="mb-3" />
           <Surface list>
-            <ListRow title={<Name name="김도윤" email="b@example.test" duplicate />} meta="친구" trailing={<Icon name="chevronRight" size={20} className="text-muted" />} onClick={() => undefined} />
+            <ListRow title={<Name name="김도윤" email="b@example.test" duplicate />} meta="친구" trailing={<Icon name="chevronRight" size={20} className="text-fg-muted" />} onClick={() => undefined} />
             <ListRow title="최지우" meta="선택된 줄" selected onClick={() => undefined} />
             <ListRow title="이서연" onClick={() => setChecked(!checked)} trailing={<Check checked={checked} />} />
             <ListRow href="#" title={<><span>청년부 찬양팀</span><AdminBadge /></>} meta="내가 관리 · 구성원 8명" />

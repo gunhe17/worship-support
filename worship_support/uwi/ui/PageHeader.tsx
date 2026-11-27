@@ -20,7 +20,7 @@ export default function PageHeader({
       {back ? (
         <Link
           href={back.href}
-          className="press -ml-2 mb-3 inline-flex min-h-touch items-center gap-1 rounded-full px-2 text-label font-semibold text-secondary hover:bg-selected hover:text-ink"
+          className="press -ml-2 mb-3 inline-flex min-h-touch items-center gap-1 rounded-control px-2 text-body-strong font-semibold text-fg-muted hover:bg-accent-muted hover:text-fg"
         >
           <Icon name="chevronLeft" size={20} />
           {back.label}
@@ -28,11 +28,11 @@ export default function PageHeader({
       ) : null}
       <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div className="min-w-0">
-          <h1 className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-page-title tracking-tight break-words text-ink">
+          <h1 className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-title-medium tracking-tight break-words text-fg">
             <span className="min-w-0">{title}</span>
-            {count !== undefined ? <span className="text-section font-semibold text-secondary">{count}</span> : null}
+            {count !== undefined ? <span className="text-title-small font-semibold text-fg-muted">{count}</span> : null}
           </h1>
-          {description ? <div className="mt-2 text-body text-secondary">{description}</div> : null}
+          {description ? <div className="mt-2 text-body text-fg-muted">{description}</div> : null}
         </div>
         {actions ? <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div> : null}
       </div>

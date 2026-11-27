@@ -19,108 +19,104 @@
 
 @theme {
   --color-*: initial;
-  --color-page: var(--w-colors-page);
-  --color-canvas: var(--w-colors-canvas);
-  --color-surface: var(--w-colors-surface);
-  --color-sidebar: var(--w-colors-sidebar);
-  --color-selected: var(--w-colors-selected);
-  --color-selected-border: var(--w-colors-selectedBorder);
-  --color-ink: var(--w-colors-ink);
-  --color-secondary: var(--w-colors-textSecondary);
-  --color-muted: var(--w-colors-textMuted);
-  --color-line: var(--w-colors-line);
-  --color-line-strong: var(--w-colors-lineStrong);
-  --color-accent: var(--w-colors-accent);
-  --color-accent-hover: var(--w-colors-accentHover);
-  --color-accent-pressed: var(--w-colors-accentPressed);
-  --color-accent-tint: var(--w-colors-accentTint);
-  --color-accent-text: var(--w-colors-accentText);
-  --color-accent-text-hover: var(--w-colors-accentTextHover);
-  --color-on-accent: var(--w-colors-onAccent);
-  --color-success: var(--w-colors-success);
-  --color-success-tint: var(--w-colors-successTint);
-  --color-danger: var(--w-colors-danger);
-  --color-danger-tint: var(--w-colors-dangerTint);
-  --color-warning: var(--w-colors-warning);
-  --color-warning-tint: var(--w-colors-warningTint);
-  --color-focus: var(--w-colors-focus);
-  --color-overlay: var(--w-colors-overlay);
-  --color-banner: var(--w-colors-banner);
-  --color-banner-deep: var(--w-colors-bannerDeep);
-  --color-banner-ink: var(--w-colors-bannerInk);
+  --color-fg: var(--fgColor-default);
+  --color-fg-muted: var(--fgColor-muted);
+  --color-fg-accent: var(--fgColor-accent);
+  --color-fg-success: var(--fgColor-success);
+  --color-fg-danger: var(--fgColor-danger);
+  --color-fg-attention: var(--fgColor-attention);
+  --color-on-emphasis: var(--fgColor-onEmphasis);
+  --color-canvas: var(--bgColor-default);
+  --color-canvas-muted: var(--bgColor-muted);
+  --color-neutral-muted: var(--bgColor-neutral-muted);
+  --color-accent: var(--bgColor-accent-emphasis);
+  --color-accent-hover: var(--button-primary-bgColor-hover);
+  --color-accent-active: var(--button-primary-bgColor-active);
+  --color-accent-muted: var(--bgColor-accent-muted);
+  --color-success-muted: var(--bgColor-success-muted);
+  --color-danger: var(--bgColor-danger-emphasis);
+  --color-danger-muted: var(--bgColor-danger-muted);
+  --color-attention-muted: var(--bgColor-attention-muted);
+  --color-line: var(--borderColor-default);
+  --color-line-emphasis: var(--borderColor-emphasis);
+  --color-line-accent: var(--borderColor-accent-emphasis);
+  --color-focus: var(--focus-outlineColor);
+  --color-backdrop: var(--overlay-backdrop-bgColor);
+  --color-banner: var(--brand-banner);
+  --color-banner-deep: var(--brand-banner-deep);
+  --color-banner-fg: var(--brand-banner-fg);
 
   --font-*: initial;
-  --font-sans: var(--w-font-family);
+  --font-sans: var(--fontStack-sansSerif);
 
   --font-weight-*: initial;
-  --font-weight-normal: var(--w-font-weight-regular);
-  --font-weight-medium: var(--w-font-weight-medium);
-  --font-weight-semibold: var(--w-font-weight-semibold);
-  --font-weight-bold: var(--w-font-weight-bold);
+  --font-weight-normal: var(--base-text-weight-normal);
+  --font-weight-medium: var(--base-text-weight-medium);
+  --font-weight-semibold: var(--base-text-weight-semibold);
 
   --text-*: initial;
-  --text-caption: var(--w-type-caption-size);
-  --text-caption--line-height: var(--w-type-caption-line);
-  --text-caption--font-weight: var(--w-type-caption-weight);
-  --text-label: var(--w-type-label-size);
-  --text-label--line-height: var(--w-type-label-line);
-  --text-label--font-weight: var(--w-type-label-weight);
-  --text-body: var(--w-type-body-size);
-  --text-body--line-height: var(--w-type-body-line);
-  --text-body--font-weight: var(--w-type-body-weight);
-  --text-body-strong: var(--w-type-bodyStrong-size);
-  --text-body-strong--line-height: var(--w-type-bodyStrong-line);
-  --text-body-strong--font-weight: var(--w-type-bodyStrong-weight);
-  --text-section: var(--w-type-section-size);
-  --text-section--line-height: var(--w-type-section-line);
-  --text-section--font-weight: var(--w-type-section-weight);
-  --text-page-title: var(--w-type-pageTitle-size);
-  --text-page-title--line-height: var(--w-type-pageTitle-line);
-  --text-page-title--font-weight: var(--w-type-pageTitle-weight);
-  --text-panel-title: var(--w-type-panelTitle-size);
-  --text-panel-title--line-height: var(--w-type-panelTitle-line);
-  --text-panel-title--font-weight: var(--w-type-panelTitle-weight);
-  --text-number: var(--w-type-number-size);
-  --text-number--line-height: var(--w-type-number-line);
-  --text-number--font-weight: var(--w-type-number-weight);
-  --text-display: var(--w-type-display-size);
-  --text-display--line-height: var(--w-type-display-line);
-  --text-display--font-weight: var(--w-type-display-weight);
+  --text-caption: var(--text-caption-size);
+  --text-caption--line-height: var(--text-caption-lineHeight);
+  --text-caption--font-weight: var(--base-text-weight-normal);
+  --text-body: var(--text-body-size-medium);
+  --text-body--line-height: var(--text-body-lineHeight-medium);
+  --text-body--font-weight: var(--base-text-weight-normal);
+  --text-body-strong: var(--text-body-size-medium);
+  --text-body-strong--line-height: var(--text-body-lineHeight-medium);
+  --text-body-strong--font-weight: var(--base-text-weight-semibold);
+  --text-body-large: var(--text-body-size-large);
+  --text-body-large--line-height: var(--text-body-lineHeight-large);
+  --text-body-large--font-weight: var(--base-text-weight-normal);
+  --text-title-small: var(--text-title-size-small);
+  --text-title-small--line-height: var(--text-title-lineHeight-small);
+  --text-title-small--font-weight: var(--base-text-weight-semibold);
+  --text-title-medium: var(--text-title-size-medium);
+  --text-title-medium--line-height: var(--text-title-lineHeight-medium);
+  --text-title-medium--font-weight: var(--base-text-weight-semibold);
+  --text-title-large: var(--text-title-size-large);
+  --text-title-large--line-height: var(--text-title-lineHeight-large);
+  --text-title-large--font-weight: var(--base-text-weight-semibold);
+  --text-display: var(--text-display-size);
+  --text-display--line-height: var(--text-display-lineHeight);
+  --text-display--font-weight: var(--base-text-weight-medium);
 
   --radius-*: initial;
-  --radius-xs: var(--w-radius-xs);
-  --radius-sm: var(--w-radius-sm);
-  --radius-md: var(--w-radius-md);
-  --radius-lg: var(--w-radius-lg);
-  --radius-xl: var(--w-radius-xl);
+  --radius-xs: var(--shape-xs);
+  --radius-sm: var(--shape-sm);
+  --radius-md: var(--shape-md);
+  --radius-lg: var(--shape-lg);
+  --radius-xl: var(--shape-xl);
+  --radius-control: var(--shape-control);
 
   --shadow-*: initial;
-  --shadow-overlay: var(--w-shadows-overlay);
-  --shadow-soft: var(--w-shadows-soft);
+  --shadow-resting: var(--shadow-resting-small);
+  --shadow-floating-small: var(--shadow-floating-small);
+  --shadow-floating: var(--shadow-floating-medium);
+  --shadow-floating-large: var(--shadow-floating-large);
   --inset-shadow-*: initial;
   --drop-shadow-*: initial;
   --text-shadow-*: initial;
   --blur-*: initial;
   --animate-*: initial;
 
-  --spacing: var(--w-space-s1);
-  --spacing-control: var(--w-size-control);
-  --spacing-control-compact: var(--w-size-controlCompact);
-  --spacing-icon-button: var(--w-size-iconButton);
-  --spacing-row: var(--w-size-listRow);
-  --spacing-header: var(--w-size-header);
-  --spacing-sidebar: var(--w-size-sidebarExpanded);
-  --spacing-sidebar-collapsed: var(--w-size-sidebarCollapsed);
-  --spacing-panel: var(--w-size-detailPanel);
-  --spacing-banner: var(--w-size-bannerHeightDesktop);
-  --spacing-banner-mobile: var(--w-size-bannerHeightMobile);
-  --spacing-touch: var(--w-size-touchMin);
+  --spacing: var(--base-size-4);
+  --spacing-control: var(--density-control);
+  --spacing-control-compact: var(--density-control-compact);
+  --spacing-icon-button: var(--density-icon-button);
+  --spacing-row: var(--density-row);
+  --spacing-header: var(--layout-header);
+  --spacing-sidebar: var(--layout-sidebar);
+  --spacing-sidebar-collapsed: var(--layout-sidebar-collapsed);
+  --spacing-panel: var(--layout-panel);
+  --spacing-banner: var(--layout-banner);
+  --spacing-banner-mobile: var(--layout-banner-mobile);
+  --spacing-touch: var(--control-minTarget-coarse);
 
   --container-*: initial;
-  --container-page: var(--w-size-pageMax);
-  --container-form: var(--w-size-formMax);
-  --container-dialog: var(--w-size-dialogMax);
-  --container-panel: var(--w-size-detailPanel);
+  --container-page: var(--layout-page);
+  --container-form: var(--layout-form);
+  --container-dialog: var(--overlay-width-medium);
+  --container-panel: var(--layout-panel);
 
   --breakpoint-*: initial;
   --breakpoint-md: 768px;
@@ -131,8 +127,8 @@
 @layer base {
   html {
     color-scheme: light;
-    background: var(--color-page);
-    color: var(--color-ink);
+    background: var(--color-canvas-muted);
+    color: var(--color-fg);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -webkit-tap-highlight-color: transparent;
@@ -140,10 +136,10 @@
 
   body {
     min-height: 100dvh;
-    background: var(--w-glow), var(--color-page);
+    background: var(--brand-glow), var(--color-canvas-muted);
     background-attachment: fixed;
-    font-size: var(--w-type-body-size);
-    line-height: var(--w-type-body-line);
+    font-size: var(--text-body-size-medium);
+    line-height: var(--text-body-lineHeight-medium);
     word-break: keep-all;
     overflow-wrap: anywhere;
   }
@@ -154,44 +150,27 @@
   }
 
   :focus-visible {
-    outline: var(--w-size-focusStroke) solid var(--color-focus);
-    outline-offset: var(--w-size-focusOffset);
+    outline: var(--focus-outline-width) solid var(--color-focus);
+    outline-offset: var(--focus-outline-offset);
   }
 }
 
 @utility bg-wash {
-  background-image: var(--w-gradient-soft);
+  background-image: var(--brand-wash);
 }
 
 @utility bg-vivid {
-  background-image: var(--w-gradient-strong);
+  background-image: var(--brand-vivid);
 }
 
 .sidebar-scope {
-  --color-ink: hsl(var(--w-brand-h) 30% 97%);
-  --color-secondary: hsl(var(--w-brand-h) 22% 80%);
-  --color-muted: hsl(var(--w-brand-h) 16% 66%);
-  --color-line: hsl(var(--w-brand-h) 30% 100% / 0.1);
-  --color-line-strong: hsl(var(--w-brand-h) 30% 100% / 0.24);
-  --color-canvas: hsl(var(--w-brand-h) 30% 100% / 0.07);
-  --color-surface: hsl(var(--w-brand-h) 38% 16%);
-  --color-selected: hsl(var(--w-brand-h) 30% 100% / 0.07);
-  --color-accent-tint: hsl(var(--w-brand-h) 30% 100% / 0.13);
-  --color-accent-text: hsl(var(--w-brand-h) 30% 100%);
-  --color-accent-text-hover: hsl(var(--w-brand-h) 30% 100%);
-  --color-focus: hsl(var(--w-brand-h) 100% 80%);
-  --color-selected-border: hsl(var(--w-brand-h) 100% 80%);
-  color-scheme: dark;
-  color: var(--color-ink);
-  background:
-    radial-gradient(120% 60% at 0% 0%, hsl(calc(var(--w-brand-h) + 24) 70% 40% / 0.35), transparent 60%),
-    radial-gradient(120% 50% at 100% 100%, hsl(calc(var(--w-brand-h) - 22) 70% 40% / 0.25), transparent 60%),
-    linear-gradient(180deg, hsl(var(--w-brand-h) 40% 14%), hsl(var(--w-brand-h) 42% 9%));
+  color: var(--color-fg);
+  background: var(--brand-night);
 }
 
 @layer components {
   .press {
-    transition: transform var(--w-motion-press) ease-out;
+    transition: transform var(--motion-duration-micro) var(--motion-easing-enter);
   }
 
   .press:active:not(:disabled) {
@@ -200,26 +179,16 @@
 }
 
 .cover {
-  background-image:
-    radial-gradient(85% 140% at 100% 110%, hsl(var(--cover-a) 85% 62% / 0.9), transparent 68%),
-    radial-gradient(70% 130% at 5% 125%, hsl(var(--cover-b) 80% 58% / 0.7), transparent 68%),
-    linear-gradient(170deg, hsl(var(--w-brand-h) 32% 22%), hsl(var(--w-brand-h) 40% 14%));
-  box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.08);
+  background-image: var(--brand-cover);
+  box-shadow: var(--brand-cover-edge);
 }
 
 .orb {
   position: relative;
   overflow: hidden;
   border-radius: 9999px;
-  background:
-    radial-gradient(circle at var(--orb-x, 32%) var(--orb-y, 26%), hsl(0 0% 100% / 0.95) 0 5%, hsl(0 0% 100% / 0) 24%),
-    radial-gradient(circle at 74% 74%, hsl(292 92% 72% / 0.9), transparent 52%),
-    radial-gradient(circle at 22% 78%, hsl(192 95% 66% / 0.85), transparent 48%),
-    radial-gradient(circle at 50% 50%, hsl(var(--w-brand-h) 88% 60%), hsl(var(--w-brand-h) 80% 28%) 78%);
-  box-shadow:
-    inset -8px -10px 22px hsl(var(--w-brand-h) 80% 18% / 0.55),
-    inset 6px 8px 16px hsl(0 0% 100% / 0.35),
-    0 18px 44px -12px hsl(var(--w-brand-h) 88% 56% / 0.6);
+  background: var(--brand-orb);
+  box-shadow: var(--brand-orb-depth);
   animation: orb-float 6s ease-in-out infinite;
 }
 
@@ -228,7 +197,7 @@
   position: absolute;
   inset: 6%;
   border-radius: inherit;
-  background: conic-gradient(from 0deg, transparent, hsl(280 95% 78% / 0.6), transparent 38%, hsl(188 95% 72% / 0.55), transparent 72%);
+  background: var(--brand-orb-shine);
   filter: blur(5px);
   mix-blend-mode: screen;
   animation: orb-spin 9s linear infinite;
@@ -249,21 +218,7 @@
 }
 
 .night-scope {
-  --color-ink: hsl(var(--w-brand-h) 30% 97%);
-  --color-secondary: hsl(var(--w-brand-h) 22% 80%);
-  --color-muted: hsl(var(--w-brand-h) 16% 66%);
-  --color-line: hsl(var(--w-brand-h) 30% 100% / 0.1);
-  --color-line-strong: hsl(var(--w-brand-h) 30% 100% / 0.24);
-  --color-canvas: hsl(var(--w-brand-h) 30% 100% / 0.07);
-  --color-surface: hsl(var(--w-brand-h) 38% 12%);
-  --color-selected: hsl(var(--w-brand-h) 30% 100% / 0.07);
-  --color-accent-tint: hsl(var(--w-brand-h) 30% 100% / 0.13);
-  --color-accent-text: hsl(var(--w-brand-h) 100% 82%);
-  --color-accent-text-hover: hsl(var(--w-brand-h) 100% 90%);
-  --color-focus: hsl(var(--w-brand-h) 100% 80%);
-  --color-selected-border: hsl(var(--w-brand-h) 100% 80%);
-  color-scheme: dark;
-  color: var(--color-ink);
+  color: var(--color-fg);
 }
 
 .agent-aurora {
@@ -272,11 +227,11 @@
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
-  background: linear-gradient(180deg, hsl(var(--w-brand-h) 45% 4%), hsl(var(--w-brand-h) 50% 7%) 35%, hsl(var(--w-brand-h) 55% 12%));
+  background: var(--brand-aurora);
 }
 
 html.night-page body {
-  background: hsl(var(--w-brand-h) 45% 4%);
+  background: var(--brand-aurora-page);
 }
 
 .agent-aurora::before,
@@ -293,7 +248,7 @@ html.night-page body {
   right: -10%;
   bottom: -40%;
   height: 100%;
-  background: radial-gradient(closest-side, hsl(var(--w-brand-h) 92% 56% / 0.6), hsl(calc(var(--w-brand-h) + 30) 85% 50% / 0.25) 60%, transparent);
+  background: var(--brand-aurora-low);
   opacity: 0.5;
 }
 
@@ -302,7 +257,7 @@ html.night-page body {
   bottom: -28%;
   width: 60%;
   height: 85%;
-  background: radial-gradient(closest-side, hsl(calc(var(--w-brand-h) + 54) 88% 58% / 0.55), transparent);
+  background: var(--brand-aurora-side);
   opacity: 0.3;
 }
 
@@ -317,19 +272,7 @@ html.night-page body {
 
 .spaces-backdrop {
   mask-image: linear-gradient(180deg, transparent, black 72px);
-  background:
-    radial-gradient(hsl(var(--w-brand-h) 30% 40% / 0.09) 1px, transparent 1.5px) 0 0 / 22px 22px,
-    radial-gradient(80% 70% at 100% 0%, hsl(calc(var(--w-brand-h) + 40) 72% 72% / 0.7), transparent 70%),
-    radial-gradient(70% 70% at 0% 100%, hsl(calc(var(--w-brand-h) - 40) 65% 68% / 0.55), transparent 70%),
-    linear-gradient(180deg, transparent, hsl(var(--w-brand-h) 30% 89%) 160px, hsl(calc(var(--w-brand-h) + 18) 30% 84%));
-}
-
-:root[data-theme="dark"] .spaces-backdrop {
-  background:
-    radial-gradient(hsl(0 0% 100% / 0.05) 1px, transparent 1.5px) 0 0 / 22px 22px,
-    radial-gradient(80% 70% at 100% 0%, hsl(calc(var(--w-brand-h) + 40) 72% 48% / 0.5), transparent 70%),
-    radial-gradient(70% 70% at 0% 100%, hsl(calc(var(--w-brand-h) - 40) 72% 42% / 0.42), transparent 70%),
-    linear-gradient(180deg, transparent, hsl(var(--w-brand-h) 30% 16%) 160px, hsl(calc(var(--w-brand-h) + 18) 30% 12%));
+  background: var(--brand-spaces);
 }
 
 @keyframes aurora-drift {
@@ -385,21 +328,14 @@ html.night-page body {
 }
 
 .home-hero {
-  background:
-    radial-gradient(1px 1px at 18% 30%, hsl(0 0% 100% / 0.6), transparent),
-    radial-gradient(1px 1px at 72% 18%, hsl(0 0% 100% / 0.5), transparent),
-    radial-gradient(1.5px 1.5px at 58% 70%, hsl(0 0% 100% / 0.4), transparent),
-    radial-gradient(1px 1px at 90% 82%, hsl(0 0% 100% / 0.5), transparent),
-    linear-gradient(135deg, hsl(calc(var(--w-brand-h) + 22) 62% 22%), hsl(var(--w-brand-h) 58% 16%) 55%, hsl(calc(var(--w-brand-h) - 18) 60% 14%));
+  background: var(--brand-hero);
 }
 
 .home-hero-glow {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background:
-    radial-gradient(50% 90% at 100% 0%, hsl(calc(var(--w-brand-h) + 50) 85% 62% / 0.45), transparent 70%),
-    radial-gradient(45% 80% at 0% 100%, hsl(calc(var(--w-brand-h) - 40) 85% 55% / 0.35), transparent 70%);
+  background: var(--brand-hero-glow);
   animation: hero-breathe 9s ease-in-out infinite alternate;
 }
 
@@ -411,7 +347,7 @@ html.night-page body {
 }
 
 .agent-glow {
-  background: radial-gradient(closest-side, hsl(calc(var(--w-brand-h) + 40) 90% 62% / 0.55), hsl(var(--w-brand-h) 90% 60% / 0.25) 60%, transparent);
+  background: var(--brand-agent-glow);
   filter: blur(24px);
   opacity: 0.35;
   transition: opacity 600ms var(--ease-spring, ease);
@@ -458,18 +394,18 @@ html.night-page body {
 }
 
 @keyframes enter-panel {
-  from { opacity: 0; transform: translateX(var(--w-space-s3)); }
+  from { opacity: 0; transform: translateX(12px); }
   to { opacity: 1; transform: translateX(0); }
 }
 
 @keyframes enter-slide {
-  from { transform: translateX(calc(100% + var(--w-space-s4))); }
+  from { transform: translateX(calc(100% + 16px)); }
   to { transform: translateX(0); }
 }
 
 @keyframes exit-slide {
   from { transform: translateX(0); }
-  to { transform: translateX(calc(100% + var(--w-space-s4))); }
+  to { transform: translateX(calc(100% + 16px)); }
 }
 
 @keyframes enter-drawer {
@@ -483,12 +419,12 @@ html.night-page body {
 }
 
 @keyframes enter-rise {
-  from { opacity: 0; transform: translateY(var(--w-space-s2)); }
+  from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes row-flash {
-  from { background-color: var(--color-selected); }
+  from { background-color: var(--color-accent-muted); }
   to { background-color: transparent; }
 }
 
@@ -498,36 +434,28 @@ html.night-page body {
   100% { opacity: 1; transform: scale(1); }
 }
 
-.enter-fade { animation: enter-fade var(--w-motion-micro) ease-out both; }
-.exit-fade { animation: exit-fade var(--w-motion-micro) ease-in both; }
-.enter-pop { animation: enter-pop var(--w-motion-micro) ease-out both; }
-.exit-pop { animation: exit-pop var(--w-motion-micro) ease-in both; }
-.enter-panel { animation: enter-panel var(--w-motion-panel) ease-out both; }
-.enter-drawer { animation: enter-drawer var(--w-motion-panel) ease-out both; }
-.enter-slide { animation: enter-slide var(--w-motion-panel) cubic-bezier(0.22, 1, 0.36, 1) both; }
-.exit-slide { animation: exit-slide var(--w-motion-panel) cubic-bezier(0.64, 0, 0.78, 0) both; }
-.exit-drawer { animation: exit-drawer var(--w-motion-panel) ease-in both; }
-.enter-rise { animation: enter-rise var(--w-motion-panel) ease-out both; }
-.row-flash { animation: row-flash calc(var(--w-motion-panel) * 4) ease-out both; }
-.celebrate { animation: celebrate var(--w-motion-panel) ease-out both; }
+.enter-fade { animation: enter-fade var(--motion-duration-medium) var(--motion-easing-enter) both; }
+.exit-fade { animation: exit-fade var(--motion-duration-short) var(--motion-easing-exit) both; }
+.enter-pop { animation: enter-pop var(--motion-duration-medium) var(--motion-easing-enter) both; }
+.exit-pop { animation: exit-pop var(--motion-duration-short) var(--motion-easing-exit) both; }
+.enter-panel { animation: enter-panel var(--motion-duration-medium) var(--motion-easing-enter) both; }
+.enter-drawer { animation: enter-drawer var(--motion-duration-medium) var(--motion-easing-enter) both; }
+.enter-slide { animation: enter-slide var(--motion-duration-medium) var(--motion-easing-enter) both; }
+.exit-slide { animation: exit-slide var(--motion-duration-short) var(--motion-easing-exit) both; }
+.exit-drawer { animation: exit-drawer var(--motion-duration-short) var(--motion-easing-exit) both; }
+.enter-rise { animation: enter-rise var(--motion-duration-medium) var(--motion-easing-enter) both; }
+.row-flash { animation: row-flash calc(var(--motion-duration-short) * 4) var(--motion-easing-exit) both; }
+.celebrate { animation: celebrate var(--motion-duration-medium) var(--motion-easing-enter) both; }
 
 .skeleton {
-  background: linear-gradient(100deg, var(--color-canvas) 30%, hsl(var(--w-brand-h) 60% 92%) 50%, var(--color-canvas) 70%) 0 0 / 250% 100%;
+  background: linear-gradient(100deg, var(--skeleton-base, var(--color-neutral-muted)) 30%, var(--skeleton-shine) 50%, var(--skeleton-base, var(--color-neutral-muted)) 70%) 0 0 / 250% 100%;
   animation:
-    enter-fade var(--w-motion-micro) ease-out var(--w-motion-micro) both,
-    skeleton-wave 1.4s ease-in-out var(--w-motion-micro) infinite;
-}
-
-:root[data-theme="dark"] .skeleton {
-  background-image: linear-gradient(100deg, var(--color-canvas) 30%, hsl(var(--w-brand-h) 30% 26%) 50%, var(--color-canvas) 70%);
+    enter-fade var(--motion-duration-medium) var(--motion-easing-enter) var(--loading-delay) both,
+    skeleton-wave 1.4s ease-in-out var(--loading-delay) infinite;
 }
 
 .ws-skeleton {
-  background: linear-gradient(170deg, hsl(var(--w-brand-h) 32% 22%), hsl(var(--w-brand-h) 40% 14%));
-}
-
-.night-scope .skeleton {
-  background-image: linear-gradient(100deg, hsl(0 0% 100% / 0.07) 30%, hsl(0 0% 100% / 0.2) 50%, hsl(0 0% 100% / 0.07) 70%);
+  background: var(--brand-cover-skeleton);
 }
 
 @keyframes skeleton-wave {

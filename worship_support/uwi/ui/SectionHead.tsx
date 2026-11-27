@@ -15,9 +15,9 @@ export default function SectionHead({
 }) {
   return (
     <div className={cx("flex min-h-touch items-center justify-between gap-4", className)}>
-      <h2 id={id} className="text-section text-ink">
+      <h2 id={id} className="text-title-small text-fg">
         {title}
-        {count !== undefined ? <span className="ml-2 text-label font-semibold text-secondary">{count}</span> : null}
+        {count !== undefined ? <span className="ml-2 text-body-strong font-semibold text-fg-muted">{count}</span> : null}
       </h2>
       {trailing}
     </div>
