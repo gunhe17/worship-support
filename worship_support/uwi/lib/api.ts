@@ -109,7 +109,23 @@ export class ApiError extends Error {
   }
 }
 
-async function call<T>(method: string, path: string, body?: unknown): Promise<T> {
+const shared = new Map<string, { promise: Promise<unknown>; at: number }>();
+
+function call<T>(method: string, path: string, body?: unknown): Promise<T> {
+  if (method !== "GET") {
+    shared.clear();
+    return request<T>(method, path, body);
+  }
+  const now = Date.now();
+  const found = shared.get(path);
+  if (found && now - found.at < 800) return found.promise as Promise<T>;
+  const promise = request<T>(method, path, body);
+  shared.set(path, { promise, at: now });
+  promise.catch(() => shared.delete(path));
+  return promise;
+}
+
+async function request<T>(method: string, path: string, body?: unknown): Promise<T> {
   let response: Response;
   try {
     response = await fetch(`/api${path}`, {
