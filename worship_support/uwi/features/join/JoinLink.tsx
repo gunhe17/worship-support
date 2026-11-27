@@ -81,7 +81,7 @@ export default function JoinLink() {
             ) : null}
             <div className="flex flex-col-reverse gap-2 md:flex-row md:justify-end">
               <Button variant="secondary" href="/" className="w-full md:w-auto">
-                나중에 할게요
+                나중에 하기
               </Button>
               {data.already_member ? (
                 <Button variant="primary" href={`/space?id=${data.id}`} className="w-full md:w-auto">

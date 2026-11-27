@@ -361,7 +361,8 @@ export default function Settings() {
           <li>구성원에게 삭제 알림이 가요</li>
         </ul>
         <TextInput
-          label="확인을 위해 워크스페이스 이름을 입력해 주세요"
+          label="워크스페이스 이름"
+          hint="삭제를 확인하려면 이름을 그대로 입력해 주세요"
           value={confirmName}
           onChange={(value) => {
             setConfirmName(value);

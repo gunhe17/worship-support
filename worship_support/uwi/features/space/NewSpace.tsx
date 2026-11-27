@@ -105,7 +105,7 @@ function NameStep() {
           취소
         </Button>
         <Button variant="primary" onClick={submit} busy={busy} busyLabel="만드는 중" className="w-full md:w-auto">
-          다음
+          만들기
         </Button>
       </div>
     </div>
