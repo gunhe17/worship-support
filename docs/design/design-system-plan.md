@@ -124,44 +124,44 @@
 
 화면 파일에서 모양을 직접 짠 곳을 부품으로 바꾸고, 대괄호 직접 값은 토큰으로 바꾸거나 이유를 적어 예외 목록에 넣는다. 많은 순서로:
 
-- [ ] features/agent/Agent.tsx (모양 13, 직접 값 5)
-- [ ] features/workspaces/WorkspaceCard.tsx (7, 2)
-- [ ] features/auth/Login.tsx (5, 7)
-- [ ] features/home/Home.tsx (5, 5)
-- [ ] features/space/Space.tsx (5)
-- [ ] features/space/Settings.tsx (4)
-- [ ] features/space/Manage.tsx (4, 2)
-- [ ] features/notifications/NotificationList.tsx (4)
-- [ ] features/space/WorkspaceTabs.tsx (3)
-- [ ] features/space/NewSpace.tsx (3)
-- [ ] features/shell/NavItem.tsx (3)
-- [ ] features/join/JoinLink.tsx (3)
-- [ ] features/friends/FriendLink.tsx (3)
-- [ ] features/shell/Shell.tsx (2, 3)
-- [ ] features/shell/WorkspaceSwitcher.tsx (직접 값 2)
-- [ ] 그 밖에 모양 1~2곳인 파일 11개: Workspaces, WorkspaceTile, InvitePanel, NotificationPanel, Bell, settings/Settings, DevTools, PersonDialog, Friends, Unavailable, Participation
-- [ ] 나머지 화면 파일 전부를 점검 스크립트로 확인(위반 0)
+- [x] features/agent/Agent.tsx (모양 13, 직접 값 5)
+- [x] features/workspaces/WorkspaceCard.tsx (7, 2)
+- [x] features/auth/Login.tsx (5, 7)
+- [x] features/home/Home.tsx (5, 5)
+- [x] features/space/Space.tsx (5)
+- [x] features/space/Settings.tsx (4)
+- [x] features/space/Manage.tsx (4, 2)
+- [x] features/notifications/NotificationList.tsx (4)
+- [x] features/space/WorkspaceTabs.tsx (3)
+- [x] features/space/NewSpace.tsx (3)
+- [x] features/shell/NavItem.tsx (3)
+- [x] features/join/JoinLink.tsx (3)
+- [x] features/friends/FriendLink.tsx (3)
+- [x] features/shell/Shell.tsx (2, 3)
+- [x] features/shell/WorkspaceSwitcher.tsx (직접 값 2)
+- [x] 그 밖에 모양 1~2곳인 파일 11개: Workspaces, WorkspaceTile, InvitePanel, NotificationPanel, Bell, settings/Settings, DevTools, PersonDialog, Friends, Unavailable, Participation
+- [x] 나머지 화면 파일 전부를 점검 스크립트로 확인(위반 0)
 
 화면 18개 체크(라이트·다크 × 1440·390, 기준선과 나란히 비교):
 
-- [ ] /login
-- [ ] /
-- [ ] /workspaces
-- [ ] /new-space
-- [ ] /join
-- [ ] /invitations
-- [ ] /space
-- [ ] /space/documents
-- [ ] /space/manage
-- [ ] /space/settings
-- [ ] /space/participation
-- [ ] /friends
-- [ ] /friend-link
-- [ ] /notifications
-- [ ] /settings
-- [ ] /me(설정으로 넘어가는지)
-- [ ] /agent
-- [ ] /design-check
+- [x] /login
+- [x] /
+- [x] /workspaces
+- [x] /new-space
+- [x] /join
+- [x] /invitations
+- [x] /space
+- [x] /space/documents
+- [x] /space/manage
+- [x] /space/settings
+- [x] /space/participation
+- [x] /friends
+- [x] /friend-link
+- [x] /notifications
+- [x] /settings
+- [x] /me(설정으로 넘어가는지)
+- [x] /agent
+- [x] /design-check
 
 - 완료 기준: 점검 스크립트 위반 0(대괄호 값 포함), 72장 캡처 점검 완료, 동작 점검 셋 통과.
 
@@ -207,6 +207,7 @@
 - 11/27 성진: "토스트는 Primer 권장대로", "Primer를 제대로 적용하고 우리 규칙을 세워라". 5단계 완료: 부품 24개를 Primer 규격으로(버튼 종류 default·invisible·danger·link, 위험 버튼은 빨간 글자, 처리 중 aria-disabled, 입력칸 FormControl, 대화 상자 480·좁은 화면 전체 화면/아래쪽 판, 칩은 테두리형 Label, 목록은 테두리 상자+구분선, 빈 화면 Blankslate, 체크박스 16px, 아바타 Primer 크기, 터치 44px). 토스트 37곳을 Primer 알림 지침대로(announce 20, InlineMessage 9, 배너 8). 저장 버튼 비활성 3곳 제거. 놓인 판 그림자 22곳 제거. 직접 쓴 새 값 11곳을 토큰으로, 점검 스크립트를 엄격하게(위반 0). 우리 규칙을 design-system.md 10절로 세움(기억 파일에만 있던 것). 동작 점검 5개 PASS, 휴대폰 대화 상자 확인. 다음 할 일: 6단계 화면 18개 × 4 캡처 점검(남은 직접 짠 모양 판정), 7단계 남은 항목(빈 화면 보조 문장, 첫 오류 입력 포커스, 필수 표시, 구성원 줄 프로필 대화 상자 불일치), 결정 셋은 11/28 회의.
 - 11/28 성진: Primer를 공부하지 않고 맡겨 버렸다, 그대로 써도 되는지·놓친 것을 제대로 파악해야 한다. Primer 공부 노트 docs/design/primer-study.md 작성(커밋 7f1eaf9). 발견: 쓰는 방식(A 부품 그대로·B 토큰+지침+우리 부품·C 참고)을 팀이 정한 적 없음, 회의록은 '착안'과 '적용'이 섞임. 6단계 이후는 방식 결정(성진·팀) 뒤에 이어 감. 지금까지 만든 것은 B 기준.
 - 11/28 성진 확정: 쓰는 방식 B(Primer 토큰·지침 + 우리 부품), 팀 합의 없이 성진이 정함. 다음 할 일: 6단계 화면 18개 점검, 결정 셋은 회의.
+- 11/28 6단계 완료: 화면 18개 × 라이트·다크 × 1440·390 캡처 72장(~/Downloads/Worship_DesignSystem/stage6/, 점검판 stage6-sheets/) 확인, 깨진 배치 없음. 점검 스크립트 위반 0(숫자 직접 값 0). 남은 7단계: 페이지 폼 버튼 왼쪽 정렬(새 워크스페이스·워크스페이스 설정), 빈 화면 보조 문장, 첫 오류 입력 포커스, 필수 표시, 구성원 줄 프로필 대화 상자 불일치(성진 결정).
 
 ## 7. 나중 목록 (범위 밖에서 발견한 것)
 - 11/27 참여 링크 화면(/join) 버튼 "나중에 할게요": 구어체 조작 문구 규칙 위반. 7단계 사용 지침 대조에서 함께 판정(문구 변경은 성진 확인).
