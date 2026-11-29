@@ -251,6 +251,11 @@
   background: var(--brand-night);
 }
 
+.sidebar-scope {
+  color: var(--color-fg);
+  background: var(--brand-night);
+}
+
 .agent-aurora {
   position: absolute;
   inset: 0;

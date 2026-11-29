@@ -31,8 +31,8 @@ export default function NavItem({
     disabled
       ? "cursor-default text-fg-muted"
       : active
-        ? "bg-transparent-hover font-semibold text-fg before:absolute before:inset-y-1.5 before:-left-2 before:w-1 before:rounded-full before:bg-accent before:content-['']"
-        : "text-fg hover:bg-transparent-hover",
+        ? "bg-accent-muted font-semibold text-fg-accent"
+        : "font-medium text-fg-muted hover:bg-transparent-hover hover:text-fg",
   );
   if (disabled || !href) {
     return (
