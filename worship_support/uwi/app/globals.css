@@ -484,10 +484,6 @@ html.night-page body {
     skeleton-wave 1.4s ease-in-out var(--loading-delay) infinite;
 }
 
-.ws-skeleton {
-  background: var(--brand-cover-skeleton);
-}
-
 @keyframes skeleton-wave {
   from {
     background-position: 100% 0;
