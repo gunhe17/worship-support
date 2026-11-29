@@ -112,19 +112,12 @@ Primer와 다르게 할 수 있는 근거는 다섯뿐이다.
 
 지금 UI 일관성 규칙(확인 창, 처리 중 표시, 정보와 상태 구분, 이동 화살표 등)은 Primer 사용 지침(저장, 확인, 로딩, 빈 화면, 내비게이션)과 하나씩 대조해 겹치면 Primer 문장으로 바꾸고, 우리에게만 있는 것은 근거와 함께 남긴다.
 
-## 5. 결정할 것: 셋
+## 5. 결정 (성진 2026-11-29)
 
-나머지는 위 근거로 정해진다. 아래 셋만 겉모습의 성격을 정하는 선택이라 근거만으로 정할 수 없다. 고르는 방법은 같다. **같은 실제 화면(홈, 워크스페이스 목록, 구성원, 알림)을 A·B 두 벌로 만들어 라이트·다크로 나란히 캡처하고, 세 기준과 레퍼런스 키워드("깔끔", "agentic")로 비교해 고른다.**
-
-1. 밀도
-   - A: Primer 기본(컨트롤 32, 목록 줄 40 안팎). 한 화면에 더 많이 보이고 업무 도구처럼 차분하다.
-   - B: 지금(컨트롤 40, 줄 56). 휴대폰에서 누르기 편하고 여유 있다.
-2. 모서리
-   - A: Primer(6·12). 깔끔하고 단단하다. GitHub와 비슷해 보일 수 있다.
-   - B: 지금(버튼·칩 원형, 판 20~24). 부드럽고 "볼록볼록 생기" 레퍼런스에 가깝다.
-3. 색 범위
-   - A: Primer 회색 + 주 색은 강조 자리에만.
-   - B: 회색에도 주 색을 살짝 섞음(지금). 화면 전체가 한 색 계열로 보인다.
+- 밀도·모서리·색 범위: 셋 모두 Primer 값("다 primer에 맞춰"). 버튼 32px(작게 28), 모서리 6·12, Primer 회색. 지금 모양(B) 토큰과 `data-*` 전환 장치는 지웠다.
+- 색 범위를 Primer로 정한 결과로, 화면 전체에 주 색을 깔던 것도 뺐다: 페이지 바탕의 주 색 빛 번짐, 워크스페이스 목록 뒤 배경, 어두운 남색 사이드바(Primer NavList처럼 흰 판 + 경계선, 선택 항목은 회색 바탕 + 왼쪽 주 색 막대). 고유 표현 자리(3절)는 그대로다. 로그인 화면 왼쪽 소개 영역도 고유 표현으로 남긴다.
+- 구성원 목록에서 사람을 누르면 프로필 대화 상자(B). 대화 상자에 이 워크스페이스의 역할·참여일과, 관리자에게는 "워크스페이스에서 내보내기"가 더해진다. 나를 누르면 친구 관계 대신 "내 참여 설정으로 가기". 오른쪽 패널은 지웠다.
+- 워크스페이스 탭: "홈"을 빼고 문서·블록·구성원·설정(또는 내 참여) 4개로 고정. 휴대폰에서도 가로로 밀거나 접지 않고 4칸으로 나눈다. 좁은 화면에서는 아이콘과 "준비 중" 표시를 숨긴다(Primer UnderlineNav가 좁을 때 아이콘부터 숨기는 것과 같은 방향). 워크스페이스 홈은 이름 옆 전환 메뉴에서 그 워크스페이스를 눌러 간다.
 
 ## 6. 진행 순서
 
@@ -261,13 +254,12 @@ Primer와 다르게 할 수 있는 근거는 다섯뿐이다.
 - 선: `border-line`(기본), `border-line-emphasis`, `border-line-accent`, `border-line-success` `border-line-attention` `border-line-danger`, `border-line-*-muted`(배너), `border-line-translucent`, `border-line-disabled`
 - 글자 단계: `text-caption`(12), `text-body`(14), `text-body-strong`(14 굵게), `text-body-large`(16), `text-title-small`(16), `text-title-medium`(20), `text-title-large`(32), `text-display`(40)
 - 그림자: 떠 있는 것만. `shadow-floating-small`(메뉴), `shadow-floating`(패널), `shadow-floating-large`(대화 상자), `shadow-button`(기본·위험 버튼의 아주 옅은 바닥 선). 놓인 판은 그림자 없이 `border-line`.
-- 모서리: `rounded-xs`~`rounded-xl`, `rounded-control`(버튼·탭·선택), `rounded-small`(체크박스 3px), `rounded-full`(칩·아바타)
+- 모서리: `rounded-xs`(3) `rounded-sm` `rounded-md`(6) `rounded-lg` `rounded-xl`(12), `rounded-control`(6)(버튼·탭·선택), `rounded-small`(체크박스 3px), `rounded-full`(칩·아바타)
 - 움직임: `duration-(--motion-duration-micro)` 100ms, short 200ms, medium 300ms. 스켈레톤은 `--loading-delay` 1초 뒤.
-- 결정 셋 전환: `<html data-density="primer" data-shape="primer" data-tint="primer">`. 속성이 없으면 지금 모양(B).
 
 ### 9.2 부품과 Primer 대응
 
-- `Button`: Primer Button. 종류 `primary`(주 동작 하나), `default`, `invisible`, `danger`(평소 빨간 글자, 올리면 빨간 바탕), `link`. 크기 `medium` `small`(px는 밀도 결정). 처리 중에는 `aria-disabled`와 화면 낭독기 문장, 포커스 유지.
+- `Button`: Primer Button. 종류 `primary`(주 동작 하나), `default`, `invisible`, `danger`(평소 빨간 글자, 올리면 빨간 바탕), `link`. 크기 `medium`(32) `small`(28). 처리 중에는 `aria-disabled`와 화면 낭독기 문장, 포커스 유지.
 - `IconButton`: Primer IconButton(invisible). `label` 필수.
 - `TextInput`: Primer TextInput + FormControl. 라벨 필수, 보조 글 12px, 오류는 보조 글 대신 12px 오류 문장.
 - `Check`: Primer Checkbox 16px.

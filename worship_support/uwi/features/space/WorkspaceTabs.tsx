@@ -42,7 +42,6 @@ export default function WorkspaceTabs() {
   if (!id) return null;
   const manager = detail?.role === "MANAGER";
   const tabs = [
-    { href: `/space?id=${id}`, icon: "banner", label: "홈", active: path === "/space" },
     { href: `/space/documents?id=${id}`, icon: "doc", label: "문서", active: path === "/space/documents" },
     { href: null, icon: "blocks", label: "블록", active: false },
     { href: `/space/manage?id=${id}`, icon: "members", label: "구성원", count: detail?.member_count, active: path === "/space/manage" },
@@ -56,8 +55,8 @@ export default function WorkspaceTabs() {
       <div className="-mx-1 mb-3 w-fit max-w-full">
         <WorkspaceSwitcher id={id} />
       </div>
-      <nav aria-label="워크스페이스 메뉴" className="-mx-1 overflow-x-auto border-b border-line">
-        <ul className="flex w-max gap-1 px-1">
+      <nav aria-label="워크스페이스 메뉴" className="-mx-1 border-b border-line">
+        <ul className="grid grid-cols-4 gap-1 px-1 md:flex md:w-max">
           {tabs.map((tab) => (
             <li key={tab.label}>
               {tab.href ? (
@@ -65,20 +64,22 @@ export default function WorkspaceTabs() {
                   href={tab.href}
                   aria-current={tab.active ? "page" : undefined}
                   className={cx(
-                    "press relative flex min-h-control items-center gap-2 px-3 text-body transition-colors duration-(--motion-duration-micro)",
-                    tab.active ? "font-semibold text-fg" : "font-medium text-fg-muted hover:text-fg",
+                    "press relative flex min-h-control items-center justify-center gap-2 rounded-sm px-2 text-body whitespace-nowrap transition-colors duration-(--motion-duration-micro) hover:bg-transparent-hover md:justify-start md:px-3",
+                    tab.active ? "font-semibold text-fg" : "text-fg",
                   )}
                 >
-                  <Icon name={tab.icon} size={18} />
+                  <Icon name={tab.icon} size={18} className="hidden md:block" />
                   {tab.label}
                   {"count" in tab ? <CounterLabel className={tab.count === undefined ? "invisible" : undefined}>{tab.count ?? 0}</CounterLabel> : null}
                   <span aria-hidden="true" className={cx("absolute inset-x-2 -bottom-px h-0.5 rounded-full bg-accent transition-opacity duration-(--motion-duration-micro)", tab.active ? "opacity-100" : "opacity-0")} />
                 </Link>
               ) : (
-                <span aria-disabled="true" className="flex min-h-control cursor-default items-center gap-2 px-3 text-body font-medium text-fg-muted">
-                  <Icon name={tab.icon} size={18} />
+                <span aria-disabled="true" title={`${tab.label} · 준비 중`} className="flex min-h-control cursor-default items-center justify-center gap-2 px-2 text-body whitespace-nowrap text-fg-disabled md:justify-start md:px-3">
+                  <Icon name={tab.icon} size={18} className="hidden md:block" />
                   {tab.label}
-                  <Label>준비 중</Label>
+                  <span className="hidden md:inline-flex">
+                    <Label>준비 중</Label>
+                  </span>
                 </span>
               )}
             </li>

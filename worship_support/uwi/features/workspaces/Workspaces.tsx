@@ -119,8 +119,7 @@ export default function Workspaces() {
   };
 
   return (
-    <div className="stage min-h-[calc(100dvh-var(--spacing-header))]">
-      <div aria-hidden="true" className="backdrop spaces-backdrop" />
+    <div>
       <Page>
         <PageHeader
           title="전체 워크스페이스"

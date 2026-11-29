@@ -91,11 +91,11 @@ function Frame({ children }: { children: React.ReactNode }) {
         <aside
           aria-label="사이드바"
           className={cx(
-            "hidden shrink-0 py-3 pl-3 transition-[width] duration-(--motion-duration-short) lg:block",
+            "hidden shrink-0 border-r border-line bg-canvas transition-[width] duration-(--motion-duration-short) lg:block",
             collapsed ? "w-sidebar-collapsed" : "w-sidebar",
           )}
         >
-          <div className="sticky top-3 flex h-[calc(100dvh-calc(var(--spacing)*6))] overflow-hidden rounded-lg shadow-floating">
+          <div className="sticky top-0 flex h-dvh overflow-hidden">
             <Sidebar collapsed={collapsed} onToggle={toggle} />
           </div>
         </aside>

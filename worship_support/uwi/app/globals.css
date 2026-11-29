@@ -160,8 +160,7 @@
 
   body {
     min-height: 100dvh;
-    background: var(--brand-glow), var(--color-canvas-muted);
-    background-attachment: fixed;
+    background: var(--color-canvas-muted);
     font-size: var(--text-body-size-medium);
     line-height: var(--text-body-lineHeight-medium);
     word-break: keep-all;
@@ -185,11 +184,6 @@
 
 @utility bg-vivid {
   background-image: var(--brand-vivid);
-}
-
-.sidebar-scope {
-  color: var(--color-fg);
-  background: var(--brand-night);
 }
 
 @media (pointer: coarse) {
@@ -249,16 +243,12 @@
   overflow: hidden;
 }
 
-.backdrop {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  mask-image: linear-gradient(180deg, transparent, black 180px);
-}
-
 .night-scope {
   color: var(--color-fg);
+}
+
+.brand-night {
+  background: var(--brand-night);
 }
 
 .agent-aurora {
@@ -308,11 +298,6 @@ html.night-page body {
 
 [data-active="true"] > .agent-aurora::after {
   opacity: 0.95;
-}
-
-.spaces-backdrop {
-  mask-image: linear-gradient(180deg, transparent, black 72px);
-  background: var(--brand-spaces);
 }
 
 @keyframes aurora-drift {

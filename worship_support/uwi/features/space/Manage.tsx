@@ -1,11 +1,10 @@
 "use client";
 
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
-import { useShell } from "@/features/shell/ShellContext";
+import PersonDialog from "@/features/friends/PersonDialog";
 import InvitePanel from "@/features/space/InvitePanel";
-import MemberDetail from "@/features/space/MemberDetail";
 import Unavailable from "@/features/space/Unavailable";
 import { api, type InviteRow, type Invites, type Member, type SpaceDetail } from "@/lib/api";
 import { cx } from "@/lib/cx";
@@ -19,12 +18,10 @@ import Avatar from "@/ui/Avatar";
 import Label from "@/ui/Label";
 import Page from "@/ui/Page";
 import PageHeader from "@/ui/PageHeader";
-import Panel from "@/ui/Panel";
 import Popup, { type Confirm } from "@/ui/Popup";
 import PeopleRows, { PersonRow } from "@/ui/PeopleRows";
 import SectionHead from "@/ui/SectionHead";
 import { RowSkeleton } from "@/ui/Skeleton";
-import { burst } from "@/ui/burst";
 import useLoad from "@/ui/useLoad";
 import { flash } from "@/lib/flash";
 import { announce } from "@/ui/Announcer";
@@ -46,15 +43,12 @@ const relationMeta: Partial<Record<Member["relation"], { label: string; tone: "s
 };
 
 export default function Manage() {
-  const router = useRouter();
   const params = useSearchParams();
   const id = params.get("id") ?? "";
-  const selectedId = params.get("member");
-  const { panel } = useShell();
+  const [opened, setOpened] = useState<Member | null>(null);
   const [inviting, setInviting] = useState(false);
   const [pastOpen, setPastOpen] = useState(false);
   const [confirm, setConfirm] = useState<Confirm | null>(null);
-  const lastSelected = useRef<string | null>(null);
   const focusAfter = useRef<string | null>(null);
   const { data, error, loading, reload } = useLoad<Data>(async () => {
     const [space, members] = await Promise.all([api.workspace(id), api.members(id)]);
@@ -68,16 +62,11 @@ export default function Manage() {
   }, [params, data?.space.role]);
 
   useEffect(() => {
-    if (selectedId) {
-      lastSelected.current = selectedId;
-      return;
-    }
-    const target = focusAfter.current ?? lastSelected.current;
-    focusAfter.current = null;
-    lastSelected.current = null;
+    const target = focusAfter.current;
     if (!target) return;
+    focusAfter.current = null;
     window.requestAnimationFrame(() => document.querySelector<HTMLElement>(`[data-row="${target}"]`)?.focus());
-  }, [selectedId]);
+  }, [data]);
 
   if (error && !data) {
     return (
@@ -90,31 +79,6 @@ export default function Manage() {
   const space = data?.space;
   const manager = space?.role === "MANAGER";
   const members = data?.members ?? [];
-  const selected = members.find((member) => member.id === selectedId) ?? null;
-  const base = `/space/manage?id=${id}`;
-
-  const select = (member: Member) => {
-    const href = `${base}&member=${member.id}`;
-    if (window.matchMedia("(min-width: 1280px)").matches) router.replace(href, { scroll: false });
-    else router.push(href);
-  };
-  const closeDetail = () => router.replace(base, { scroll: false });
-
-  const requestFriend = (member: Member) =>
-    setConfirm({
-      title: `${member.person?.name ?? ""}님에게 친구 요청을 보낼까요?`,
-      detail: "수락하면 서로 친구가 돼요",
-      action: "요청 보내기",
-      busyAction: "보내는 중",
-      run: async () => {
-        const result = await api.requestFriend(member.user_id);
-        announce(result.result === "accepted" ? `${member.person?.name ?? ""}님과 친구가 되었어요` : "친구 요청을 보냈어요");
-        if (result.result === "accepted") burst();
-        emit("friends");
-        await reload();
-      },
-    });
-
   const remove = (member: Member) => {
     const index = members.findIndex((row) => row.id === member.id);
     const next = members[index + 1] ?? members[index - 1] ?? null;
@@ -130,7 +94,6 @@ export default function Manage() {
         focusAfter.current = next && next.id !== member.id ? next.id : null;
         await reload();
         emit("workspaces");
-        router.replace(base, { scroll: false });
       },
     });
   };
@@ -163,27 +126,9 @@ export default function Manage() {
       },
     });
 
-  const detail = selected ? (
-    <MemberDetail member={selected} workspaceId={id} manager={Boolean(manager)} onRequestFriend={requestFriend} onRemove={remove} />
-  ) : null;
-  const detailTitle = selected ? (
-    <span className="flex items-center gap-2">
-      <span className="min-w-0 break-words">{selected.person?.name ?? ""}</span>
-      {selected.role === "MANAGER" ? <AdminBadge /> : null}
-    </span>
-  ) : null;
-  const detailSubtitle = selected ? (selected.me ? "나" : selected.role === "MANAGER" ? "관리자" : "구성원") : null;
-
   return (
     <Page>
-      {selected ? (
-        <div className="xl:hidden">
-          <PageHeader title={detailTitle} description={detailSubtitle} back={{ href: base, label: "구성원" }} />
-          {detail}
-        </div>
-      ) : null}
-
-      <div className={cx(selected && "hidden xl:block")}>
+      <div>
         <PageHeader
           title="구성원"
           count={data ? `${members.length}명` : undefined}
@@ -196,7 +141,7 @@ export default function Manage() {
             ) : null
           }
         />
-        <div className="xl:flex xl:items-start xl:gap-6">
+        <div>
           <div className="flex min-w-0 flex-1 flex-col gap-10">
             {loading && !data ? <RowSkeleton rows={5} /> : null}
 
@@ -204,7 +149,7 @@ export default function Manage() {
               <section aria-label="구성원 목록">
                 <PeopleRows columns={["이름", "나와의 관계", "역할", ""]} className="enter-fade">
                   {members.map((member) => (
-                    <MemberRow key={member.id} member={member} selected={member.id === selectedId} onSelect={select} />
+                    <MemberRow key={member.id} member={member} onSelect={setOpened} />
                   ))}
                 </PeopleRows>
               </section>
@@ -275,13 +220,6 @@ export default function Manage() {
             ) : null}
           </div>
 
-          {selected && panel !== "notifications" ? (
-            <div className="sticky top-[calc(var(--spacing-header)+calc(var(--spacing)*6))] hidden max-h-[calc(100dvh-var(--spacing-header)-calc(var(--spacing)*12))] w-panel shrink-0 overflow-hidden rounded-lg border border-line bg-canvas xl:flex">
-              <Panel title={detailTitle} subtitle={detailSubtitle} onClose={closeDetail} closeLabel="구성원 상세 닫기" focusKey={selected.id}>
-                {detail}
-              </Panel>
-            </div>
-          ) : null}
         </div>
       </div>
 
@@ -296,20 +234,34 @@ export default function Manage() {
           />
         </Dialog>
       ) : null}
+      <PersonDialog
+        person={opened?.person ?? null}
+        member={
+          opened
+            ? {
+                role: opened.role,
+                joinedAt: opened.joined_at,
+                me: opened.me,
+                participationHref: opened.me && opened.role !== "MANAGER" ? `/space/participation?id=${id}` : undefined,
+                onRemove: manager && !opened.me && opened.role !== "MANAGER" ? () => remove(opened) : undefined,
+              }
+            : null
+        }
+        onClose={() => setOpened(null)}
+      />
       <Popup confirm={confirm} onClose={() => setConfirm(null)} />
     </Page>
   );
 }
 
-function MemberRow({ member, selected, onSelect }: { member: Member; selected: boolean; onSelect: (member: Member) => void }) {
+function MemberRow({ member, onSelect }: { member: Member; onSelect: (member: Member) => void }) {
   const name = member.person?.name ?? "";
   const relation = member.me ? null : relationMeta[member.relation];
   return (
     <PersonRow
       onOpen={() => onSelect(member)}
-      selected={selected}
       rowKey={member.id}
-      label={`${name}${member.role === "MANAGER" ? ", 관리자" : ""}${member.me ? ", 나" : ""} 상세 보기`}
+      label={`${name}${member.role === "MANAGER" ? ", 관리자" : ""}${member.me ? ", 나" : ""} 프로필 보기`}
       avatar={<Avatar />}
       name={
         <>

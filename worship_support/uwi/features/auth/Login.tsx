@@ -40,7 +40,7 @@ export default function Login() {
 
   return (
     <main className="grid min-h-dvh lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-      <section aria-hidden="true" className="sidebar-scope relative hidden overflow-hidden p-12 lg:flex lg:flex-col lg:justify-between">
+      <section aria-hidden="true" className="night-scope brand-night relative hidden overflow-hidden p-12 lg:flex lg:flex-col lg:justify-between">
         <p className="text-title-small font-semibold tracking-tight text-fg">Worship</p>
         <div className="max-w-md">
           <p className="text-title-large font-semibold tracking-tight text-fg">

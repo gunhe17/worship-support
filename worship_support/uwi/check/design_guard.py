@@ -91,7 +91,7 @@ LINE_MIN = {"light": 1.4, "dark": 1.85}
 SCOPE_PAIRS = [("--color-fg", "--color-canvas"), ("--color-fg-muted", "--color-canvas"), ("--color-fg-accent", "--color-canvas")]
 
 PAGE = """<!doctype html><html><head><link rel="stylesheet" href="TOKENS"></head><body>
-<div id="probe"></div><div class="night-scope" id="night"><div id="nightprobe"></div></div><div class="sidebar-scope" id="side"><div id="sideprobe"></div></div></body></html>"""
+<div id="probe"></div><div class="night-scope" id="night"><div id="nightprobe"></div></div></body></html>"""
 RESOLVE = """([pairs, scope]) => {
   const parse = (value) => { const m = value.match(/rgba?\\(([^)]+)\\)/); const p = m[1].split(/[ ,\\/]+/).filter(Boolean).map(Number); return [p[0], p[1], p[2], p.length > 3 ? p[3] : 1]; };
   const probe = document.getElementById(scope);
@@ -108,9 +108,9 @@ with sync_playwright() as playwright:
     html.write_text(PAGE.replace("TOKENS", (ROOT / "app" / "tokens.css").as_uri()))
     page.goto(html.as_uri())
     for theme in ["light", "dark"]:
-        for tint in ["ours", "primer"]:
-            page.evaluate("([theme, tint]) => { const r = document.documentElement; r.dataset.theme = theme; if (tint === 'primer') r.dataset.tint = 'primer'; else delete r.dataset.tint; }", [theme, tint])
-            label = f"{theme}/{tint}"
+        for tint in ["primer"]:
+            page.evaluate("(theme) => { document.documentElement.dataset.theme = theme; }", theme)
+            label = theme
             for fg, bg, ratio in page.evaluate(RESOLVE, [TEXT_PAIRS, "probe"]):
                 if ratio < 4.5:
                     problems.append(f"contrast {label} {fg} on {bg} {ratio:.2f} < 4.5")
@@ -121,7 +121,7 @@ with sync_playwright() as playwright:
             ratio = page.evaluate(RESOLVE, [[["--borderColor-default", "--bgColor-default"]], "probe"])[0][2]
             if ratio < LINE_MIN[theme]:
                 problems.append(f"contrast {label} --borderColor-default on --bgColor-default {ratio:.2f} < {LINE_MIN[theme]}")
-            for scope in ["nightprobe", "sideprobe"]:
+            for scope in ["nightprobe"]:
                 for fg, bg, ratio in page.evaluate(RESOLVE, [SCOPE_PAIRS, scope]):
                     if ratio < 4.5:
                         problems.append(f"contrast {label} {scope} {fg} on {bg} {ratio:.2f} < 4.5")

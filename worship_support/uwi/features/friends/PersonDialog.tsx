@@ -4,8 +4,10 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 
 import { cover } from "@/features/workspaces/WorkspaceCard";
-import { api, type Friends, type Person } from "@/lib/api";
+import { api, type Friends, type Member, type Person } from "@/lib/api";
 import { emit } from "@/lib/events";
+import { day } from "@/lib/time";
+import AdminBadge from "@/ui/AdminBadge";
 import Avatar from "@/ui/Avatar";
 import Button from "@/ui/Button";
 import Dialog from "@/ui/Dialog";
@@ -40,17 +42,29 @@ const chips = {
   none: null,
 };
 
-export default function PersonDialog({ person, onClose }: { person: Person | null; onClose: () => void }) {
+export type MemberContext = {
+  role: Member["role"];
+  joinedAt: string | null;
+  me: boolean;
+  participationHref?: string;
+  onRemove?: () => void;
+};
+
+export default function PersonDialog({ person, member, onClose }: { person: Person | null; member?: MemberContext | null; onClose: () => void }) {
   const [shown, setShown] = useState<Person | null>(person);
   const [found, setFound] = useState<Found | null>(null);
   const [failed, setFailed] = useState(false);
   const [confirm, setConfirm] = useState<Confirm | null>(null);
 
+  const [context, setContext] = useState<MemberContext | null>(member ?? null);
+
   useEffect(() => {
     if (!person) return;
     setShown(person);
+    setContext(member ?? null);
     setFound(null);
     setFailed(false);
+    if (member?.me) return;
     let live = true;
     api
       .friends()
@@ -59,7 +73,7 @@ export default function PersonDialog({ person, onClose }: { person: Person | nul
     return () => {
       live = false;
     };
-  }, [person]);
+  }, [person, member]);
 
   const name = shown?.name ?? "";
 
@@ -135,7 +149,19 @@ export default function PersonDialog({ person, onClose }: { person: Person | nul
       },
     });
 
-  const footer = !found ? undefined : found.state === "received" ? (
+  const remove = () => {
+    onClose();
+    context?.onRemove?.();
+  };
+
+  const footer = context?.me ? (
+    context.participationHref ? (
+      <Button variant="default" href={context.participationHref}>
+        내 참여 설정으로 가기
+        <Icon name="arrowRight" size={18} />
+      </Button>
+    ) : undefined
+  ) : !found ? undefined : found.state === "received" ? (
     <>
       <Button variant="default" onClick={() => respond(found.pairId, "delete")}>
         삭제
@@ -169,12 +195,33 @@ export default function PersonDialog({ person, onClose }: { person: Person | nul
               <div className="min-w-0 flex-1">
                 <p className="flex min-w-0 items-center gap-2">
                   <span className="truncate text-title-small text-fg">{shown.name}</span>
-                  {found ? chips[found.state] : null}
+                  {context?.me ? <Label>나</Label> : found ? chips[found.state] : null}
                 </p>
                 {shown.email ? <p className="mt-0.5 truncate text-body text-fg-muted">{shown.email}</p> : null}
               </div>
             </div>
-            {!found && !failed ? <Skeleton className="h-5 w-40" /> : null}
+            {context ? (
+              <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 rounded-md border border-line px-4 py-3 text-body">
+                <dt className="text-fg-muted">역할</dt>
+                <dd className="flex items-center gap-2 text-fg">
+                  {context.role === "MANAGER" ? (
+                    <>
+                      <AdminBadge />
+                      관리자
+                    </>
+                  ) : (
+                    "구성원"
+                  )}
+                </dd>
+                {context.joinedAt ? (
+                  <>
+                    <dt className="text-fg-muted">참여</dt>
+                    <dd className="text-fg">{day(context.joinedAt)}</dd>
+                  </>
+                ) : null}
+              </dl>
+            ) : null}
+            {!context?.me && !found && !failed ? <Skeleton className="h-5 w-40" /> : null}
             {failed ? <p className="text-body text-fg-muted">관계 정보를 불러오지 못했어요</p> : null}
             {found && "spaces" in found ? (
               <section aria-labelledby="person-spaces">
@@ -201,14 +248,23 @@ export default function PersonDialog({ person, onClose }: { person: Person | nul
                 ) : null}
               </section>
             ) : null}
-            {found?.state === "friend" ? (
+            {found?.state === "friend" || context?.onRemove ? (
               <div className="flex flex-wrap gap-1 border-t border-line pt-4">
-                <Button variant="danger" size="small" onClick={() => end(found.pairId)} >
-                  친구 끊기
-                </Button>
-                <Button variant="danger" size="small" onClick={block}>
-                  차단하기
-                </Button>
+                {found?.state === "friend" ? (
+                  <>
+                    <Button variant="danger" size="small" onClick={() => end(found.pairId)}>
+                      친구 끊기
+                    </Button>
+                    <Button variant="danger" size="small" onClick={block}>
+                      차단하기
+                    </Button>
+                  </>
+                ) : null}
+                {context?.onRemove ? (
+                  <Button variant="danger" size="small" onClick={remove}>
+                    워크스페이스에서 내보내기
+                  </Button>
+                ) : null}
               </div>
             ) : null}
           </div>
