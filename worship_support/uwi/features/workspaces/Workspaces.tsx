@@ -235,7 +235,7 @@ export default function Workspaces() {
         ) : null}
         {error && !data ? <Failed message={error} onRetry={reload} /> : null}
         {data && spaces.length === 0 ? <Empty text="아직 참여한 워크스페이스가 없어요" /> : null}
-        {data && spaces.length > 0 && results.length === 0 ? <Empty text={`‘${submitted}’와 일치하는 워크스페이스가 없어요`} /> : null}
+        {data && spaces.length > 0 && results.length === 0 ? <Empty text={`‘${submitted}’와 일치하는 워크스페이스가 없어요`} description="다른 이름으로 찾아 보세요" /> : null}
         {data && results.length > 0 ? (
           <ul className="enter-fade grid auto-rows-fr gap-4 md:grid-cols-2 xl:grid-cols-3">
             {results.map((space) => (

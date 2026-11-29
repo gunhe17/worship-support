@@ -1,6 +1,6 @@
 "use client";
 
-import { forwardRef, useId } from "react";
+import { forwardRef, useEffect, useId } from "react";
 
 import { cx } from "@/lib/cx";
 import Icon from "@/ui/Icon";
@@ -20,6 +20,7 @@ type Props = {
   type?: string;
   autoFocus?: boolean;
   disabled?: boolean;
+  required?: boolean;
   onEnter?: () => void;
   onKeyDown?: (event: React.KeyboardEvent<HTMLInputElement>) => void;
   name?: string;
@@ -47,6 +48,7 @@ const TextInput = forwardRef<HTMLInputElement, Props>(function TextInput(
     type = "text",
     autoFocus,
     disabled,
+    required,
     onEnter,
     onKeyDown,
     name,
@@ -61,6 +63,12 @@ const TextInput = forwardRef<HTMLInputElement, Props>(function TextInput(
 ) {
   const id = useId();
   const messageId = `${id}-message`;
+
+  useEffect(() => {
+    if (!error) return;
+    const field = document.getElementById(id);
+    if (field && document.activeElement !== field) field.focus();
+  }, [error, id]);
   const field = cx(
     "w-full rounded-sm border bg-canvas px-3 text-body text-fg transition-[border-color,box-shadow] duration-(--motion-duration-micro) placeholder:text-fg-muted focus-visible:outline-none focus:ring-1 focus:ring-inset",
     error ? "border-line-danger focus:ring-line-danger" : "border-line focus:border-line-accent focus:ring-line-accent",
@@ -71,6 +79,11 @@ const TextInput = forwardRef<HTMLInputElement, Props>(function TextInput(
       {label ? (
         <label htmlFor={id} className={cx("mb-1 block text-body-strong text-fg", labelHidden && "sr-only")}>
           {label}
+          {required ? (
+            <span aria-hidden="true" className="ml-1 text-fg-danger">
+              *
+            </span>
+          ) : null}
         </label>
       ) : null}
       {multiline ? (
@@ -79,6 +92,7 @@ const TextInput = forwardRef<HTMLInputElement, Props>(function TextInput(
           name={name}
           value={value}
           disabled={disabled}
+          required={required}
           maxLength={maxLength}
           placeholder={placeholder}
           rows={4}
@@ -99,6 +113,7 @@ const TextInput = forwardRef<HTMLInputElement, Props>(function TextInput(
             role={role}
             autoFocus={autoFocus}
             disabled={disabled}
+            required={required}
             maxLength={maxLength}
             placeholder={placeholder}
             inputMode={code ? "numeric" : undefined}

@@ -240,6 +240,7 @@ export default function InvitePanel({
         <div role="tabpanel" id="invite-panel-email" aria-labelledby="invite-tab-email" className="flex flex-col gap-3">
           <TextInput
             label="이메일 주소"
+            required
             value={email}
             onChange={(value) => {
               setEmail(value);

@@ -93,7 +93,7 @@ export default function Login() {
                   <Icon name="chevronDown" size={18} className="transition-transform duration-(--motion-duration-micro) group-open:rotate-180" />
                 </summary>
                 <div className="mt-3 flex flex-col gap-4">
-                  <TextInput label="이메일" value={email} onChange={setEmail} placeholder="name@example.com" type="email" name="email" autoComplete="email" />
+                  <TextInput required label="이메일" value={email} onChange={setEmail} placeholder="name@example.com" type="email" name="email" autoComplete="email" />
                   <TextInput label="이름" value={name} onChange={setName} placeholder="처음 들어올 때만 써요" maxLength={30} name="name" error={error} onEnter={() => submit()} />
                   <Button variant="primary" onClick={() => submit()} busy={busy} busyLabel="들어가는 중" disabled={!email.includes("@")} full>
                     들어가기

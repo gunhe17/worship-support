@@ -190,6 +190,7 @@ export default function Settings() {
             <div className={cx("flex flex-col gap-6 rounded-md border bg-canvas p-6 transition-colors duration-(--motion-duration-micro)", dirty ? "border-line-accent" : "border-line")}>
               <TextInput
                 label="이름"
+                required
                 value={name}
                 onChange={(value) => {
                   setName(value);
@@ -217,16 +218,16 @@ export default function Settings() {
                   <Blocked text="소개글 저장" />
                 </div>
               </div>
-              <div className="flex flex-col-reverse items-stretch gap-3 border-t border-line pt-6 md:flex-row md:items-center md:justify-end">
-                {dirty ? <p className="text-body text-fg-muted md:mr-auto">저장하지 않은 변경사항이 있어요</p> : saved ? <InlineMessage className="md:mr-auto">저장했어요</InlineMessage> : unchanged ? <InlineMessage tone="unavailable" className="md:mr-auto">바뀐 내용이 없어요</InlineMessage> : null}
+              <div className="flex flex-col items-stretch gap-3 border-t border-line pt-6 md:flex-row md:items-center">
+                <Button variant="primary" onClick={save} className="w-full md:w-auto">
+                  변경사항 저장
+                </Button>
                 {dirty ? (
                   <Button variant="default" onClick={() => { setName(original); setNameError(null); }} className="w-full md:w-auto">
                     되돌리기
                   </Button>
                 ) : null}
-                <Button variant="primary" onClick={save} className="w-full md:w-auto">
-                  변경사항 저장
-                </Button>
+{dirty ? <p className="text-body text-fg-muted md:ml-2">저장하지 않은 변경사항이 있어요</p> : saved ? <InlineMessage className="md:ml-2">저장했어요</InlineMessage> : unchanged ? <InlineMessage tone="unavailable" className="md:ml-2">바뀐 내용이 없어요</InlineMessage> : null}
               </div>
             </div>
           </section>
@@ -309,7 +310,7 @@ export default function Settings() {
           </>
         }
       >
-        <TextInput label="그룹 이름" value={groupName} onChange={(value) => { setGroupName(value); setGroupError(null); }} placeholder="예: 보컬" maxLength={50} error={groupError} autoFocus onEnter={createGroup} name="group-name" />
+        <TextInput required label="그룹 이름" value={groupName} onChange={(value) => { setGroupName(value); setGroupError(null); }} placeholder="예: 보컬" maxLength={50} error={groupError} autoFocus onEnter={createGroup} name="group-name" />
       </Dialog>
 
       <Dialog
@@ -378,6 +379,7 @@ export default function Settings() {
         </ul>
         <TextInput
           label="워크스페이스 이름"
+          required
           hint="삭제를 확인하려면 이름을 그대로 입력해 주세요"
           value={confirmName}
           onChange={(value) => {

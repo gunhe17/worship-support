@@ -69,6 +69,7 @@ export default function NewDocumentDialog({
     >
       <TextInput
         label="문서 이름"
+        required
         value={name}
         onChange={(value) => {
           setName(value);

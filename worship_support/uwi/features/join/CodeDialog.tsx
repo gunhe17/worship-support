@@ -113,7 +113,7 @@ export default function CodeDialog({ open, onClose, initial }: { open: boolean; 
         </>
       }
     >
-      <TextInput label="초대 코드" labelHidden value={code} onChange={(value) => { setCode(value); setError(null); }} code placeholder="000000" error={error} autoFocus onEnter={check} name="code" />
+      <TextInput required label="초대 코드" labelHidden value={code} onChange={(value) => { setCode(value); setError(null); }} code placeholder="000000" error={error} autoFocus onEnter={check} name="code" />
     </Dialog>
   );
 }

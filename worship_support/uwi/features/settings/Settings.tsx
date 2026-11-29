@@ -233,7 +233,7 @@ export default function Settings() {
           </>
         }
       >
-        <TextInput label="이름" value={name} onChange={(value) => { setName(value); setNameError(null); }} maxLength={30} error={nameError} autoFocus onEnter={saveName} name="person-name" />
+        <TextInput required label="이름" value={name} onChange={(value) => { setName(value); setNameError(null); }} maxLength={30} error={nameError} autoFocus onEnter={saveName} name="person-name" />
       </Dialog>
       <Popup confirm={confirm} onClose={() => setConfirm(null)} />
     </Page>

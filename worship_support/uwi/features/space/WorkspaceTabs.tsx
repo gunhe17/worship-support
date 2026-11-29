@@ -71,7 +71,7 @@ export default function WorkspaceTabs() {
                 >
                   <Icon name={tab.icon} size={18} />
                   {tab.label}
-                  {"count" in tab && tab.count !== undefined ? <CounterLabel>{tab.count}</CounterLabel> : null}
+                  {"count" in tab ? <CounterLabel className={tab.count === undefined ? "invisible" : undefined}>{tab.count ?? 0}</CounterLabel> : null}
                   <span aria-hidden="true" className={cx("absolute inset-x-2 -bottom-px h-0.5 rounded-full bg-accent transition-opacity duration-(--motion-duration-micro)", tab.active ? "opacity-100" : "opacity-0")} />
                 </Link>
               ) : (

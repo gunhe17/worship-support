@@ -87,6 +87,7 @@ function NameStep() {
     <div className="flex flex-col gap-6 rounded-md border border-line bg-canvas p-6">
       <TextInput
         label="워크스페이스 이름"
+        required
         value={name}
         onChange={(value) => {
           setName(value);
@@ -100,12 +101,12 @@ function NameStep() {
         onEnter={submit}
         name="space-name"
       />
-      <div className="flex flex-col-reverse gap-2 border-t border-line pt-6 md:flex-row md:justify-end">
-        <Button variant="default" href="/" className="w-full md:w-auto">
-          취소
-        </Button>
+      <div className="flex flex-col gap-2 border-t border-line pt-6 md:flex-row">
         <Button variant="primary" onClick={submit} busy={busy} busyLabel="만드는 중" className="w-full md:w-auto">
           만들기
+        </Button>
+        <Button variant="default" href="/" className="w-full md:w-auto">
+          취소
         </Button>
       </div>
     </div>
