@@ -54,7 +54,7 @@ export default function Bell() {
   const shown = badge(unread || waiting);
   const label = unread ? `알림, 안 읽은 알림 ${unread > 99 ? "99개 넘게" : `${unread}개`}` : waiting ? `알림, 답할 요청 ${waiting}개` : "알림";
   const dot = shown ? (
-    <span className="absolute top-1 right-1 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-accent px-1 text-caption font-semibold text-on-emphasis">
+    <span className="absolute -top-1 -right-1 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-accent px-1 text-caption leading-none font-semibold text-on-emphasis ring-2 ring-canvas-muted">
       {shown}
     </span>
   ) : null;
