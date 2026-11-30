@@ -204,7 +204,7 @@
 - [x] State
 - [x] Skeleton
 - [x] Page·PageHeader·Surface·SectionHead
-- [ ] Panel(알림 판 폭, 성진 결정 대기)
+- [x] Panel(알림 판 폭 480 = overlay-width-medium, 성진 11/30 C 선택)
 - [ ] 누름 효과 press(성진 결정 대기)
 
 ## 4. 일정 (예상)

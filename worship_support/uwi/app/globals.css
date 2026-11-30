@@ -158,6 +158,7 @@
   --container-dialog: var(--overlay-width-medium);
   --container-dialog-small: var(--overlay-width-small);
   --container-overlay-xsmall: var(--overlay-width-xsmall);
+  --container-overlay-medium: var(--overlay-width-medium);
   --container-banner: var(--banner-width-wide);
   --container-blankslate: var(--blankslate-width-narrow);
   --container-panel: var(--layout-panel);

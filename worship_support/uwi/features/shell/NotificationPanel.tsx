@@ -60,7 +60,7 @@ function Sheet({ onClose, leaving }: { onClose: () => void; leaving: boolean }) 
     setData((current) => (current ? { ...current, items: current.items.map((item) => (item.id === id ? { ...item, action_state: state } : item)) } : current));
 
   return (
-    <div id="notification-panel" className={cx("fixed top-header right-3 bottom-3 z-40 hidden w-panel overflow-hidden rounded-lg border border-line bg-canvas shadow-floating lg:flex", leaving ? "exit-slide" : "enter-slide")}>
+    <div id="notification-panel" className={cx("fixed top-header right-3 bottom-3 z-40 hidden w-overlay-medium overflow-hidden rounded-lg border border-line bg-canvas shadow-floating lg:flex", leaving ? "exit-slide" : "enter-slide")}>
       <Panel
         title="알림"
         subtitle={
