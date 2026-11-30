@@ -64,6 +64,7 @@ export default function WorkspaceSwitcher({ id }: { id: string }) {
       <button
         ref={trigger}
         type="button"
+        aria-haspopup="menu"
         aria-expanded={open}
         aria-controls="workspace-switcher"
         onClick={() => setOpen((value) => !value)}
@@ -75,16 +76,19 @@ export default function WorkspaceSwitcher({ id }: { id: string }) {
         <Icon name="chevronDown" size={20} className={cx("shrink-0 text-fg-muted transition-transform duration-(--motion-duration-micro)", open && "rotate-180")} />
       </button>
       <Popover open={open} onClose={() => setOpen(false)} wrapper={wrapper} trigger={trigger} id="workspace-switcher" label="워크스페이스 바꾸기" className="w-panel max-w-[calc(100vw-calc(var(--spacing)*8))]">
-        <p className="px-4 pt-3 pb-2 text-caption text-fg-muted">내 워크스페이스</p>
-        <ul className="max-h-[50dvh] overflow-y-auto pb-2">
+        <p id="workspace-switcher-mine" className="px-4 pt-3 pb-2 text-caption text-fg-muted">
+          내 워크스페이스
+        </p>
+        <ul role="group" aria-labelledby="workspace-switcher-mine" className="max-h-[50dvh] overflow-y-auto pb-2">
           {spaces === null ? (
-            <li className="px-4 py-3">
+            <li role="none" className="px-4 py-3">
               <Skeleton className="h-4 w-40" />
             </li>
           ) : (
             spaces.map((space) => (
-              <li key={space.id}>
+              <li key={space.id} role="none">
                 <Link
+                  role="menuitem"
                   href={`/space?id=${space.id}`}
                   aria-current={space.id === id ? "page" : undefined}
                   className={cx(
@@ -102,9 +106,10 @@ export default function WorkspaceSwitcher({ id }: { id: string }) {
             ))
           )}
         </ul>
-        <div className="flex flex-col border-t border-line py-2">
+        <div role="group" className="flex flex-col border-t border-line py-2">
           <button
             type="button"
+            role="menuitem"
             onClick={() => {
               setOpen(false);
               openCode();
@@ -114,7 +119,7 @@ export default function WorkspaceSwitcher({ id }: { id: string }) {
             <Icon name="mail" size={20} className="text-fg-muted" />
             초대 코드로 참여
           </button>
-          <Link href="/workspaces" className="flex min-h-control items-center gap-3 px-4 text-body text-fg hover:bg-transparent-hover">
+          <Link role="menuitem" href="/workspaces" className="flex min-h-control items-center gap-3 px-4 text-body text-fg hover:bg-transparent-hover">
             <Icon name="spaces" size={20} className="text-fg-muted" />
             전체 워크스페이스
           </Link>

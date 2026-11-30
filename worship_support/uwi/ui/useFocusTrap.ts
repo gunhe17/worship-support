@@ -3,16 +3,35 @@
 import { useEffect, useRef } from "react";
 
 const focusable = [
-  "a[href]",
-  "button:not([disabled])",
-  "input:not([disabled]):not([type='hidden'])",
-  "select:not([disabled])",
-  "textarea:not([disabled])",
+  "a[href]:not([tabindex='-1'])",
+  "button:not([disabled]):not([tabindex='-1'])",
+  "input:not([disabled]):not([type='hidden']):not([tabindex='-1'])",
+  "select:not([disabled]):not([tabindex='-1'])",
+  "textarea:not([disabled]):not([tabindex='-1'])",
   "[tabindex]:not([tabindex='-1'])",
 ].join(",");
 
+const layers: symbol[] = [];
+
+export function openLayer(): symbol {
+  const layer = Symbol();
+  layers.push(layer);
+  return layer;
+}
+
+export function closeLayer(layer: symbol) {
+  const index = layers.indexOf(layer);
+  if (index >= 0) layers.splice(index, 1);
+}
+
+export function isTopLayer(layer: symbol): boolean {
+  return layers[layers.length - 1] === layer;
+}
+
 export function focusables(root: HTMLElement): HTMLElement[] {
-  return Array.from(root.querySelectorAll<HTMLElement>(focusable)).filter((element) => element.offsetParent !== null || element === document.activeElement);
+  return Array.from(root.querySelectorAll<HTMLElement>(focusable)).filter(
+    (element) => element.getClientRects().length > 0 && getComputedStyle(element).visibility !== "hidden",
+  );
 }
 
 export default function useFocusTrap(active: boolean, root: React.RefObject<HTMLElement | null>, onEscape?: () => void) {
@@ -21,17 +40,20 @@ export default function useFocusTrap(active: boolean, root: React.RefObject<HTML
 
   useEffect(() => {
     if (!active) return;
+    const layer = openLayer();
     const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    const frame = window.requestAnimationFrame(() => {
+    const start = () => {
       const element = root.current;
       if (!element || element.contains(document.activeElement)) return;
       const preferred = element.querySelector<HTMLElement>("[data-autofocus]");
       (preferred ?? focusables(element)[0] ?? element).focus();
-    });
-    const handler = (event: KeyboardEvent) => {
+    };
+    start();
+    const key = (event: KeyboardEvent) => {
       const element = root.current;
-      if (!element) return;
+      if (!element || !isTopLayer(layer)) return;
       if (event.key === "Escape") {
+        event.preventDefault();
         event.stopPropagation();
         escape.current?.();
         return;
@@ -53,10 +75,17 @@ export default function useFocusTrap(active: boolean, root: React.RefObject<HTML
         first.focus();
       }
     };
-    document.addEventListener("keydown", handler, true);
+    const enter = (event: FocusEvent) => {
+      const element = root.current;
+      if (!element || !isTopLayer(layer) || element.contains(event.target as Node)) return;
+      start();
+    };
+    document.addEventListener("keydown", key, true);
+    document.addEventListener("focusin", enter, true);
     return () => {
-      window.cancelAnimationFrame(frame);
-      document.removeEventListener("keydown", handler, true);
+      closeLayer(layer);
+      document.removeEventListener("keydown", key, true);
+      document.removeEventListener("focusin", enter, true);
       if (opener && opener.isConnected) opener.focus();
     };
   }, [active, root]);

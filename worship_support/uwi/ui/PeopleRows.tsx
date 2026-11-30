@@ -4,15 +4,15 @@ const grid = "md:grid md:grid-cols-[minmax(0,1.4fr)_minmax(0,1.2fr)_calc(var(--s
 
 export default function PeopleRows({ columns, children, className }: { columns?: string[]; children: React.ReactNode; className?: string }) {
   return (
-    <div className={className}>
+    <div className={cx("overflow-hidden rounded-md border border-line bg-canvas", className)}>
       {columns ? (
-        <div aria-hidden="true" className={cx("hidden px-4 pb-2 text-body-strong text-fg-muted", grid)}>
+        <div aria-hidden="true" className={cx("hidden border-b border-line bg-canvas-muted px-4 py-2 text-body-strong text-fg", grid)}>
           {columns.map((column, index) => (
             <span key={index}>{column}</span>
           ))}
         </div>
       ) : null}
-      <ul className="overflow-hidden rounded-md border border-line bg-canvas divide-y divide-line">{children}</ul>
+      <ul className="divide-y divide-line-muted">{children}</ul>
     </div>
   );
 }
@@ -73,7 +73,7 @@ export function PersonRow({
     </>
   );
   const classes = cx(
-    "flex min-h-row w-full flex-wrap items-center gap-x-3 gap-y-2 px-4 py-2 text-left transition-colors duration-(--motion-duration-micro)",
+    "flex w-full flex-wrap items-center gap-x-3 gap-y-2 px-4 py-2 text-left transition-colors duration-(--motion-duration-micro)",
     grid,
     selected ? "border-l-2 border-l-line-accent bg-accent-muted" : cx("border-l-2 border-l-transparent", onOpen && "hover:bg-transparent-hover"),
   );

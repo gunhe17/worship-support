@@ -18,6 +18,7 @@ export default function Dialog({
   busy,
   alert,
   closeLabel = "닫기",
+  small,
 }: {
   open: boolean;
   onClose: () => void;
@@ -28,16 +29,20 @@ export default function Dialog({
   busy?: boolean;
   alert?: boolean;
   closeLabel?: string;
+  small?: boolean;
 }) {
   const { mounted, leaving } = usePresence(open, null);
   const panel = useRef<HTMLDivElement>(null);
   const titleId = useId();
   const descriptionId = useId();
+  const body = useRef<HTMLDivElement>(null);
+  const pressed = useRef(false);
   const [form, setForm] = useState(false);
+  const [scrolls, setScrolls] = useState(false);
   const close = () => {
     if (!busy) onClose();
   };
-  useFocusTrap(open, panel, close);
+  useFocusTrap(open && mounted, panel, close);
 
   useEffect(() => {
     if (!open) return;
@@ -49,13 +54,25 @@ export default function Dialog({
   }, [open]);
 
   useLayoutEffect(() => {
-    if (mounted) setForm(Boolean(panel.current?.querySelector("input, textarea, [role='radiogroup']")));
+    if (!mounted) return;
+    setForm(Boolean(panel.current?.querySelector("input, textarea, [role='radiogroup']")));
+    setScrolls(Boolean(body.current && body.current.scrollHeight > body.current.clientHeight));
   });
 
   if (!mounted || typeof document === "undefined") return null;
   return createPortal(
-    <div className="fixed inset-0 z-50 flex items-end justify-center md:items-center md:p-4">
-      <div aria-hidden="true" onClick={close} className={cx("absolute inset-0 bg-backdrop", leaving ? "exit-fade" : "enter-fade")} />
+    <div className="fixed inset-0 z-50 flex items-end justify-center md:items-center md:p-8">
+      <div
+        aria-hidden="true"
+        onMouseDown={(event) => {
+          pressed.current = event.target === event.currentTarget;
+        }}
+        onClick={(event) => {
+          if (pressed.current && event.target === event.currentTarget) close();
+          pressed.current = false;
+        }}
+        className={cx("absolute inset-0 bg-backdrop", leaving ? "exit-fade" : "enter-backdrop")}
+      />
       <div
         ref={panel}
         role={alert ? "alertdialog" : "dialog"}
@@ -64,26 +81,31 @@ export default function Dialog({
         aria-describedby={description ? descriptionId : undefined}
         tabIndex={-1}
         className={cx(
-          "relative flex w-full flex-col bg-canvas shadow-floating-large outline-none md:max-h-[calc(100dvh-calc(var(--spacing)*8))] md:max-w-dialog md:rounded-lg",
-          form ? "h-dvh md:h-auto" : "max-h-[85dvh] rounded-t-lg",
-          leaving ? "exit-pop" : "enter-pop",
+          "relative flex w-full flex-col bg-canvas-overlay shadow-floating-small outline-none md:max-h-[calc(100dvh-calc(var(--spacing)*16))] md:rounded-lg",
+          small ? "md:max-w-dialog-small" : "md:max-w-dialog",
+          form ? "h-dvh md:h-auto" : "max-h-[calc(100dvh-calc(var(--spacing)*16))] rounded-t-lg",
+          leaving ? "exit-pop" : form ? "enter-dialog" : "enter-sheet md:enter-dialog",
         )}
       >
-        <div className="flex items-start gap-2 pt-2 pr-2 pb-2 pl-4">
-          <div className="min-w-0 flex-1">
-            <h2 id={titleId} className="pt-2 text-title-small text-fg">
+        <div className="flex max-h-[35vh] shrink-0 items-start overflow-y-auto border-b border-line p-2">
+          <div className="flex min-w-0 flex-1 flex-col px-2 py-1.5">
+            <h2 id={titleId} className="text-body-strong text-fg">
               {title}
             </h2>
             {description ? (
-              <div id={descriptionId} className="mt-1 text-body text-fg-muted">
+              <div id={descriptionId} className="mt-1 text-caption text-fg-muted">
                 {description}
               </div>
             ) : null}
           </div>
-          {alert ? null : <IconButton icon="close" label={closeLabel} onClick={close} disabled={busy} />}
+          <IconButton icon="close" label={closeLabel} onClick={close} disabled={busy} />
         </div>
-        {children ? <div className="min-h-0 flex-1 overflow-y-auto px-4 pt-2 pb-4">{children}</div> : null}
-        {footer ? <div className="flex flex-col-reverse gap-2 border-t border-line p-4 pb-[max(calc(var(--spacing)*4),env(safe-area-inset-bottom))] md:flex-row md:justify-end md:pb-4">{footer}</div> : <div className="h-4" />}
+        {children ? (
+          <div ref={body} className={cx("min-h-0 flex-1 overflow-y-auto p-4", Boolean(footer) && scrolls && "border-b border-line")}>
+            {children}
+          </div>
+        ) : null}
+        {footer ? <div className="flex shrink-0 flex-wrap justify-end gap-2 p-4 pb-[max(calc(var(--spacing)*4),env(safe-area-inset-bottom))] md:pb-4">{footer}</div> : null}
       </div>
     </div>,
     document.body,

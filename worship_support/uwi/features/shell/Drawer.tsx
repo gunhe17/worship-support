@@ -10,7 +10,7 @@ import usePresence from "@/ui/usePresence";
 export default function Drawer({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { mounted, leaving } = usePresence(open, null, 220);
   const panel = useRef<HTMLDivElement>(null);
-  useFocusTrap(open, panel, onClose);
+  useFocusTrap(open && mounted, panel, onClose);
 
   useEffect(() => {
     if (!open) return;

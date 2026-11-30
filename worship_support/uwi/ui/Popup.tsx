@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 import { say } from "@/lib/messages";
+import { cx } from "@/lib/cx";
 import Button from "@/ui/Button";
 import Dialog from "@/ui/Dialog";
 import Icon from "@/ui/Icon";
@@ -47,20 +48,19 @@ export default function Popup({ confirm, onClose }: { confirm: Confirm | null; o
       open={confirm !== null}
       onClose={onClose}
       title={content?.title ?? ""}
-      description={content?.detail}
       busy={busy}
       alert
+      small
       footer={
         <>
-          <Button variant="default" onClick={onClose} disabled={busy} className="w-full md:w-auto" autoFocus={content?.danger}>
+          <Button variant="default" onClick={onClose} disabled={busy} autoFocus={content?.danger}>
             {content?.cancel ?? "취소"}
           </Button>
           <Button
-            variant={content?.danger ? "danger" : "primary"}
+            variant={content?.danger ? "danger" : "default"}
             onClick={run}
             busy={busy}
             busyLabel={content?.busyAction ?? "처리하는 중"}
-            className="w-full md:w-auto"
             autoFocus={!content?.danger}
           >
             {content?.action}
@@ -68,9 +68,10 @@ export default function Popup({ confirm, onClose }: { confirm: Confirm | null; o
         </>
       }
     >
+      {content?.detail ? <p className="text-body text-fg">{content.detail}</p> : null}
       {error ? (
-        <p role="alert" className="flex items-start gap-2 text-body text-fg-danger">
-          <Icon name="alert" size={20} className="shrink-0" />
+        <p role="alert" className={cx("flex items-start gap-2 text-body text-fg-danger", content?.detail && "mt-3")}>
+          <Icon name="alert" size={16} className="mt-0.5 shrink-0" />
           {error}
         </p>
       ) : null}

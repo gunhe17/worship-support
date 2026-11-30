@@ -13,6 +13,7 @@
 
   --bgColor-default: #ffffff;
   --bgColor-inset: #f6f8fa;
+  --bgColor-muted: #f6f8fa;
   --bgColor-neutral-muted: #818b981f;
   --bgColor-accent-emphasis: hsl(var(--brand-h) var(--brand-s) var(--brand-l));
   --bgColor-accent-muted: hsl(var(--brand-h) 90% 96%);
@@ -23,6 +24,7 @@
   --bgColor-attention-muted: #fff8c5;
 
   --borderColor-default: #d1d9e0;
+  --borderColor-muted: #d1d9e0b3;
   --borderColor-emphasis: #818b98;
   --borderColor-accent-emphasis: hsl(var(--brand-h) var(--brand-s) var(--brand-l));
 
@@ -64,6 +66,7 @@
   --focus-outline-width: 2px;
   --focus-outline-offset: 2px;
   --overlay-backdrop-bgColor: #c8d1da66;
+  --overlay-bgColor: #ffffff;
 
   --shadow-resting-small: 0 1px 1px 0 #1f23280a, 0 1px 2px 0 #1f232808;
   --shadow-floating-small: 0 0 0 1px #d1d9e040, 0 6px 12px -3px #25292e0a, 0 6px 18px 0 #25292e1f;
@@ -123,6 +126,8 @@
   --layout-panel: 352px;
   --layout-page: 1200px;
   --layout-form: 680px;
+  --overlay-width-xsmall: 192px;
+  --overlay-width-small: 320px;
   --overlay-width-medium: 480px;
   --layout-banner: 168px;
   --layout-banner-mobile: 136px;
@@ -166,6 +171,7 @@
 
   --bgColor-default: #0d1117;
   --bgColor-inset: #010409;
+  --bgColor-muted: #151b23;
   --bgColor-neutral-muted: #656c7633;
   --bgColor-accent-muted: hsl(var(--brand-h) 45% 18%);
   --bgColor-success-muted: #2ea04326;
@@ -175,6 +181,7 @@
   --bgColor-attention-muted: #bb800926;
 
   --borderColor-default: #3d444d;
+  --borderColor-muted: #3d444db3;
   --borderColor-emphasis: #656c76;
   --borderColor-accent-emphasis: hsl(var(--brand-h) 100% 70%);
 
@@ -214,6 +221,7 @@
   --button-danger-bgColor-active: #da3633;
   --focus-outlineColor: hsl(var(--brand-h) 100% 77%);
   --overlay-backdrop-bgColor: #21283066;
+  --overlay-bgColor: #010409;
 
   --shadow-resting-small: 0 1px 1px 0 #01040999, 0 1px 3px 0 #01040999;
   --shadow-floating-small: 0 0 0 1px #3d444d, 0 6px 12px -3px #01040966, 0 6px 18px 0 #01040966;

@@ -28,6 +28,8 @@
   --color-on-emphasis: var(--fgColor-onEmphasis);
   --color-canvas: var(--bgColor-default);
   --color-canvas-inset: var(--bgColor-inset);
+  --color-canvas-muted: var(--bgColor-muted);
+  --color-line-muted: var(--borderColor-muted);
   --color-neutral-muted: var(--bgColor-neutral-muted);
   --color-accent: var(--bgColor-accent-emphasis);
   --color-accent-hover: var(--button-primary-bgColor-hover);
@@ -63,6 +65,7 @@
   --color-track-hover: var(--controlTrack-bgColor-hover);
   --color-track-active: var(--controlTrack-bgColor-active);
   --color-knob: var(--controlKnob-bgColor-rest);
+  --color-canvas-overlay: var(--overlay-bgColor);
   --color-primary-disabled: var(--button-primary-bgColor-disabled);
   --color-primary-fg-disabled: var(--button-primary-fgColor-disabled);
   --color-line-accent-muted: var(--borderColor-accent-muted);
@@ -153,6 +156,8 @@
   --container-page: var(--layout-page);
   --container-form: var(--layout-form);
   --container-dialog: var(--overlay-width-medium);
+  --container-dialog-small: var(--overlay-width-small);
+  --container-overlay-xsmall: var(--overlay-width-xsmall);
   --container-panel: var(--layout-panel);
 
   --breakpoint-*: initial;
@@ -189,6 +194,14 @@
     outline: var(--focus-outline-width) solid var(--color-focus);
     outline-offset: var(--focus-outline-offset);
   }
+}
+
+@utility enter-dialog {
+  animation: enter-dialog var(--motion-duration-short) var(--motion-easing-enter) both;
+}
+
+@utility enter-sheet {
+  animation: enter-sheet var(--motion-duration-medium) var(--motion-easing-enter) both;
 }
 
 @utility bg-wash {
@@ -431,6 +444,15 @@ html.night-page body {
   to { opacity: 1; transform: scale(1); }
 }
 
+@keyframes enter-dialog {
+  from { opacity: 0; transform: scale(0.5); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes enter-sheet {
+  from { transform: translateY(100%); }
+}
+
 @keyframes exit-pop {
   from { opacity: 1; transform: scale(1); }
   to { opacity: 0; transform: scale(0.97); }
@@ -480,6 +502,8 @@ html.night-page body {
 .enter-fade { animation: enter-fade var(--motion-duration-medium) var(--motion-easing-enter) both; }
 .exit-fade { animation: exit-fade var(--motion-duration-short) var(--motion-easing-exit) both; }
 .enter-pop { animation: enter-pop var(--motion-duration-medium) var(--motion-easing-enter) both; }
+.enter-overlay { animation: enter-fade var(--motion-duration-short) var(--motion-easing-enter) both; }
+.enter-backdrop { animation: enter-fade var(--motion-duration-short) var(--motion-easing-enter) both; }
 .exit-pop { animation: exit-pop var(--motion-duration-short) var(--motion-easing-exit) both; }
 .enter-panel { animation: enter-panel var(--motion-duration-medium) var(--motion-easing-enter) both; }
 .enter-drawer { animation: enter-drawer var(--motion-duration-medium) var(--motion-easing-enter) both; }
