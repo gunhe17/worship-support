@@ -136,7 +136,7 @@ Primer와 다르게 할 수 있는 근거는 다섯뿐이다.
 - Primer: 로딩 표시는 그 내용이 올 자리에 두고, 도착할 때 자리가 흔들리지 않게 한다. 우리: 스켈레톤이 실제 내용 모양을 흉내 낸다. **같음**.
 - Primer: 붙어 있는 여러 로딩 표시는 하나로 합친다. 우리: 화면별로 다르다. **따름**: 6단계 화면 점검에서 확인한다.
 - Primer: 실패하면 무엇이 잘못됐는지와 다음 할 일(다시 시도 버튼)을 보인다. 우리: `Failed`가 문장과 "다시 시도"를 보인다. **같음**.
-- Primer: 움직임 줄이기 설정에서도 로딩 움직임은 끄지 않되 은은하게. 우리: 움직임 줄이기면 모든 움직임 0ms. **따름**: 스켈레톤 물결만 남긴다.
+- Primer: 움직임 줄이기 설정에서도 로딩 움직임은 끄지 않되 은은하게. **같음**(11/30): 반짝임을 켜 두고 두 배로 느리게.
 
 ### 7.2 빈 화면 (empty-states, Blankslate)
 
@@ -262,26 +262,29 @@ Primer와 다르게 할 수 있는 근거는 다섯뿐이다.
 
 ### 9.2 부품과 Primer 대응
 
-- `Button`: Primer Button. 종류 `primary`(주 동작 하나), `default`, `invisible`, `danger`(평소 빨간 글자, 올리면 빨간 바탕), `link`. 크기 `medium`(32) `small`(28). 처리 중에는 `aria-disabled`와 화면 낭독기 문장, 포커스 유지.
-- `IconButton`: Primer IconButton(invisible). `label` 필수.
-- `TextInput`: Primer TextInput + FormControl. 라벨 필수, 보조 글 12px, 오류는 보조 글 대신 12px 오류 문장.
-- `Check`: Primer Checkbox 16px.
-- `Tabs`: Primer SegmentedControl. 2~5개, 명사 라벨.
-- `Dialog`: Primer Dialog. 폭 480, 안쪽 16, 닫기 버튼 필수(확인 창 제외). 좁은 화면에서 입력이 있으면 전체 화면, 없으면 아래쪽 판.
-- `Popup`: Primer ConfirmationDialog. [취소][확인], 되돌릴 수 없는 일은 `danger`.
-- `Popover`: Primer Overlay·ActionMenu. 메뉴 안에 입력칸을 넣지 않는다.
-- `ListRow`: Primer ActionList 항목. 올리면 `bg-transparent-hover`, 선택은 왼쪽 2px 주 색 선 + `bg-accent-muted`.
-- `PeopleRows`: Primer BorderBox 목록. 테두리 상자 하나에 줄 구분선.
-- `Label`: Primer Label(테두리 + 색 글자, 12px). `neutral` `accent` `success` `attention`. `CounterLabel`: Primer CounterLabel(개수).
-- `Banner`: Primer Banner. 한 페이지에 하나, 동작 둘까지.
-- `InlineMessage`: Primer InlineMessage. 동작 바로 옆의 결과·오류.
-- `announce()`(`ui/Announcer`): 화면에 결과가 보일 때 화면 낭독기에만 알린다.
-- `flash()`(`lib/flash`) + `FlashBanner`: 동작 뒤 다른 페이지로 넘어가거나 대화 상자가 닫혀 결과가 안 보일 때, 도착한 페이지 위에 배너.
-- `State.Empty`: Primer Blankslate(가운데, 그림·제목·설명·주 동작 하나). `State.Failed`: 오류 Blankslate(경고 아이콘, 다시 시도).
-- `Skeleton`: Primer SkeletonBox. 1초 넘는 기다림에만 보인다.
-- `Avatar`: 16·20·24·28·32·40·48·64만.
-- `Surface`·`Panel`·`Page`·`PageHeader`·`SectionHead`: 테두리 판, 페이지 틀, 머리. 개수는 `CounterLabel`.
-- 버튼·아이콘 버튼은 손가락 화면에서 누르는 영역이 44px(`touch-target`, Primer control-minTarget-coarse).
+원본은 `design-references/primer/react/packages/react/src/<부품>/`(11/30 대조). 값은 `primitives-dist-11.10.0/css`.
+
+- `Button`: Primer Button. 종류 `primary` `default` `invisible` `danger` `link`, 크기 `medium`(32, 여백 12, 간격 8) `small`(28, 여백 8, 간격 4, 글자 12/1.625). default·invisible 글자 `control-fgColor-rest`. primary 평소 `shadow-resting-small`, 누름 `button-primary-shadow-selected`. danger 올림 `shadow-resting-small`, 누름 반투명 테두리와 `button-danger-shadow-selected`. 비활성: primary는 옅은 주 색 + 흰 글자 80%, danger는 빨간 글자 50%. link는 여백 0·모서리 0·밑줄 간격 2.
+- `IconButton`: Primer IconButton(invisible). 32, 아이콘 16, 투명 테두리 1px, 올려도 아이콘 색 muted. `label` 필수.
+- `TextInput`: Primer TextInput + FormControl. 줄 높이 20, `shadow-inset`, 검색 아이콘 16(왼쪽 8, 글자 시작 32). 필수 `*`는 라벨 색. 비활성이면 라벨·보조 글도 비활성 색. 오류 글 12/16, live 역할 없이 `aria-describedby`로 연결.
+- `Check`: Primer Checkbox 16. `radio`는 Primer Radio(원, 선택 시 4px 주 색 테두리 + 흰 가운데). 단일 선택(role=radio)에는 `radio`.
+- `Tabs`: 모양은 Primer SegmentedControl(높이 32, 트랙 `controlTrack-bgColor-*`, 선택 칸 `controlKnob-bgColor-rest` + 테두리 + 600, 칸 사이 구분선, 고르지 않은 칸은 안쪽 4px의 올림 바탕, 손가락 화면 44). 역할은 ARIA 탭(10.5).
+- `Dialog`: Primer Dialog. 폭 480(Primer large), 확인 창 320(medium). 바깥 여백 32, `shadow-floating-small`, 바탕 `overlay-bgColor`. 머리 여백 8+8/6, 아래 구분선, 제목 14/600, 설명 12. 몸통 16. 바닥 16·간격 8·줄바꿈·오른쪽 정렬, 바닥 위 구분선은 몸통이 스크롤될 때만. 바탕막은 누르기 시작과 끝이 모두 바탕막일 때만 닫음. 등장 크기 0.5→1(200), 아래쪽 판은 아래에서 올라옴. 닫기 버튼은 확인 창에도 있음.
+- `Popup`: Primer ConfirmationDialog. [취소][확인], 확인은 `default`, 되돌릴 수 없는 일은 `danger`. 설명은 몸통 14 기본 글자색.
+- `Popover`: Primer Overlay + ActionMenu. 모서리 12, 최소 폭 192, 최대 높이 100vh, `overlay-bgColor`, 등장 200. `role=menu`, 항목 `menuitem`, 위·아래·Home·End(끝에서 처음으로), Tab이면 닫힘, 바깥을 눌러 닫히면 여는 버튼으로 포커스. 여는 버튼은 `aria-haspopup="menu"`.
+- 포커스 잠금(`useFocusTrap`): Primer focus-trap처럼 맨 위 창 하나만 Escape·Tab을 받는다(겹친 창은 차례로 닫힘). 포커스가 밖으로 나가면 되돌린다. 숨은 요소·`tabindex=-1`은 건너뛴다. 닫으면 연 요소로 포커스.
+- `ListRow`: 늘 `Surface list` 안에 쓰이므로 Primer BorderBox condensed 줄(위아래 8, 좌우 16). 누르는 줄은 손가락 화면 기준 최소 44. 제목 600·설명 14는 줄 안 내용의 위계(BorderBox는 내용 글자를 정하지 않음). 줄 안 포커스 링은 상자 밖으로 잘리지 않게 안쪽 2px.
+- `PeopleRows`: Primer BorderBox(condensed). 열 머리는 상자 안 `bgColor-muted`·8/16·14/600, 줄 구분선 `borderColor-muted`.
+- `Label`: Primer Label small(20, 여백 6, 12/500, 줄 높이 1). `neutral`은 Primer default(테두리 default + 기본 글자), success 테두리 `bgColor-success-emphasis`. `CounterLabel`: 18, 투명 테두리 1px, 화면 낭독기는 " (n)"으로 읽음.
+- `Banner`: Primer Banner. `section` + 제목 연결(h2), `tabIndex=-1`, live 역할 없음. 위험 아이콘은 Octicons stop 모양. 아이콘과 글 8, 설명은 기본 글자색, 동작 사이 12. 배너 폭 500 이상이고 닫기가 없으면 동작이 오른쪽, 아니면 아래 줄.
+- `FlashBanner`: 동작의 결과로 나타나므로 Primer Banner 접근성 지침대로 위험은 배너로 포커스, 나머지는 `announce()`. 닫으면 `#main`으로 포커스.
+- `InlineMessage`: Primer InlineMessage. live 역할 없이, 나타나거나 문장이 바뀌면 `announce()`(쓸 수 없음 안내는 제외).
+- `announce()`(`ui/Announcer`): Primer live-region-element처럼 알림을 차례로(150ms 간격) 읽고, 같은 문장도 다시 읽히게 하며, 열린 대화 상자가 있으면 그 안의 알림 영역으로 옮긴다.
+- `State.Empty`·`State.Failed`: Primer Blankslate medium + border. 여백 32(칸 폭 544 이하면 20), 그림 아래 8, 제목 h2 20/600(좁으면 16), 설명 16 muted(좁으면 14), 동작 위·아래 16, 줄 균형. Failed는 muted 경고 아이콘, 문장이 제목, 다시 시도는 primary, 나타나면 `announce()`.
+- `Skeleton`: Primer SkeletonBox. 바탕 `skeletonLoader-bgColor`, 가림막 층을 1000ms에 옮기는 반짝임, 모서리 3. 1초 뒤 나타남(Primer delay long).
+- `Avatar`: 16·20·24·28·32·40·48·64, 기본 20, `borderColor-translucent` 1px 링.
+- `Page`: Primer PageLayout. 최대 폭 1280, 여백 16(1024 이상 24), 폼 폭 768(Content medium). `PageHeader`: 제목 20/600, 개수는 `CounterLabel`, 설명은 기본 글자색, 동작은 제목 줄 오른쪽(좁아서 안 들어가면 다음 줄), 뒤로 링크는 왼쪽 화살표 16·링크 색. 머리와 본문 사이 16/24. `Surface`: BorderBox spacious(모서리 6, 여백 24, 그림자 없음, 줄 구분선 muted). `SectionHead`: Heading small(h2 16/600).
+- 버튼·아이콘 버튼·탭은 손가락 화면에서 누르는 영역이 44px(`touch-target`, Primer control-minTarget-coarse).
 
 ## 10. 우리 디자인 규칙
 
@@ -290,6 +293,7 @@ Primer 위에 우리가 더한 규칙이다. 각 규칙의 근거 번호는 1절
 ### 10.1 고유 표현 (근거 3·5)
 
 - 주 색 아이리스(#404BE2). 주 버튼·링크·선택·포커스·탭 밑줄에 쓴다. Primer 주 버튼의 초록과 UnderlineNav의 주황 밑줄을 이것으로 바꾼다.
+  - Primer 초록 주 버튼 값은 같은 밝기의 아이리스로 바꾼다: 비활성 바탕(라이트 #95d8a6 → hsl(236 74% 80%), 다크 #105823 → hsl(236 60% 22%)), 누름 안쪽 그림자(#002d114d → 아이리스 9% 밝기 30%). 글자색과 그림자 모양은 원본 그대로.
 - 워크스페이스 커버 그라데이션, 홈 머리, AI Agent 화면의 밤 분위기와 오브, 빈 화면의 오브, 완료 폭죽. 이 자리의 유리 버튼·빛 효과는 Primer 부품 규격의 예외다.
 - 한글 글꼴 SUIT(근거 1).
 - 사이드바의 남색 그라데이션 떠 있는 판(성진 11/29).
@@ -330,5 +334,17 @@ Primer 위에 우리가 더한 규칙이다. 각 규칙의 근거 번호는 1절
 ### 10.5 Primer와 다른 값 (근거와 함께)
 
 - 포커스 링은 바깥 2px(Primer 버튼은 안쪽). 주 색으로 채운 버튼 위에서도 보이게 하기 위해서다(근거 4).
+- 쓰지 않는 크기·종류·상태는 만들지 않는다. Primer에 있어도 화면에서 쓰지 않는 것(Button large, IconButton small·large, TextInput 크기, Label large, CounterLabel primary, Avatar square, InlineMessage small, Banner compact·flush·upsell, Checkbox 비활성)은 필요해질 때 원본 값으로 더한다(근거 2: 범위).
+- 부품 CSS 안에 직접 적힌 전환값(Button 80ms, Checkbox clip-path 80ms, ActionList 33ms, Dialog 곡선 `cubic-bezier(0.33,1,0.68,1)`, 아래쪽 판 250ms)은 토큰이 아니므로 Primer 움직임 토큰(micro 100·short 200·medium 300, enter 곡선)으로 대신한다(2절 규칙 3).
+- 대화 상자·메뉴·배너가 사라질 때도 짧게 움직인다(Primer는 바로 사라짐). 팀 프런트 규칙 "사라지는 것도 움직인다"(근거 5).
+- `Tabs` 역할은 ARIA 탭(화살표·Home·End로 고름). Primer SegmentedControl은 보기 방식 전환용 버튼(aria-pressed)인데, 우리 Tabs는 탭 패널을 바꾼다(SegmentedControl 지침의 탭 내비게이션 안내).
+- 확인 창은 처리 중에 취소·Escape를 막는다(Primer는 막지 않음). 요청 중에 창이 닫혀 결과·오류를 잃지 않게 하기 위해서다.
+- 버튼 처리 중에는 스피너와 "~하는 중" 문구를 함께 보인다(Primer는 라벨을 숨기고 폭 유지). 10.3, 성진 11/27 승인.
+- 대화 상자에 포커스할 것이 없으면 창 자체에 포커스한다(Primer는 아무것도 하지 않음). 포커스가 창 밖에 남지 않게. `aria-describedby`는 설명이 있을 때만 붙인다.
+- 폼 제출에서 오류가 나면 첫 오류 입력칸으로 포커스(Primer forms 지침, 7.4). FormControl 부품에는 없는 동작이다. 오류 문장은 보조 글 자리를 대신한다(9.2).
+- 뒤로 링크는 모든 폭에서 보인다(Primer ParentLink는 좁은 화면만). 우리는 브레드크럼이 없다. 페이지 제목은 h1(Primer `as` 허용).
+- 아바타는 사진이 없어 사람 모양 자리표시를 쓴다. `announce()`는 polite 하나만 쓴다(assertive를 쓸 곳이 없음).
+- 스켈레톤 반짝임은 움직임 줄이기 설정에서도 켜 두고 두 배로 느리게 한다. Primer SkeletonBox 코드는 끄지만, 공식 지침(`official-docs/md/product/ui-patterns/loading.md` Motion considerations)이 코드보다 앞선다(참조 README 우선순위).
+- 목록 줄의 올림·선택 모양은 ListRow와 PeopleRows가 같다(10.2 같은 로직은 같은 UI).
 - 결정 셋(밀도·모서리·색 범위)은 모두 Primer 값으로 정해져(5절) 다른 값이 없다. 예외는 고유 표현 자리(10.1)뿐이다.
 - 화면 폭 기준점은 Tailwind 기본(4.2).

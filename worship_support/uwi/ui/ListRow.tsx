@@ -37,7 +37,7 @@ const ListRow = forwardRef<HTMLElement, Props>(function ListRow(
     </>
   );
   const classes = cx(
-    "flex min-h-row w-full items-center gap-4 border-l-2 px-4 py-3 text-left",
+    "flex min-h-touch w-full items-center gap-4 border-l-2 px-4 py-2 text-left",
     selected ? "border-l-line-accent bg-accent-muted" : "border-l-transparent",
     interactive && "transition-colors duration-(--motion-duration-micro) hover:bg-transparent-hover focus-visible:-outline-offset-2",
     flash && "row-flash",

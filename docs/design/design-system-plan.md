@@ -184,26 +184,28 @@
 - 완료 기준: 모든 차이가 "같음"으로 고쳐졌거나 design-system.md에 근거가 있다. 근거 없는 차이 0. 점검 스크립트 위반 0, 동작 점검 7개 PASS, 화면 캡처 확인. 대조하지 못한 항목은 이유와 함께 따로 적는다.
 - 우선순위: 정확성·누락 없음이 속도·토큰보다 먼저.
 
-- [ ] Button
-- [ ] IconButton
-- [ ] TextInput
-- [ ] Check
-- [ ] Tabs
-- [ ] Label·CounterLabel·AdminBadge
-- [ ] Avatar
-- [ ] Icon·Crown
-- [ ] Dialog
-- [ ] Popup
-- [ ] Popover
-- [ ] ListRow
-- [ ] PeopleRows
-- [ ] LeaveGuard·useFocusTrap
-- [ ] Banner
-- [ ] InlineMessage
-- [ ] Announcer
-- [ ] State
-- [ ] Skeleton
-- [ ] Page·PageHeader·Panel·Surface·SectionHead
+- [x] Button
+- [x] IconButton
+- [x] TextInput
+- [x] Check
+- [x] Tabs
+- [x] Label·CounterLabel·AdminBadge
+- [x] Avatar
+- [x] Icon·Crown
+- [x] Dialog
+- [x] Popup
+- [x] Popover
+- [x] ListRow
+- [x] PeopleRows
+- [x] LeaveGuard·useFocusTrap
+- [x] Banner
+- [x] InlineMessage
+- [x] Announcer
+- [x] State
+- [x] Skeleton
+- [x] Page·PageHeader·Surface·SectionHead
+- [ ] Panel(알림 판 폭, 성진 결정 대기)
+- [ ] 누름 효과 press(성진 결정 대기)
 
 ## 4. 일정 (예상)
 
@@ -252,8 +254,12 @@
 - 11/30 성진 승인: Next 16.4.4 → 16.4.6(보안 패치 7건, npm audit 0). 빌드 경고 0, 점검 스크립트 위반 0, 타입 검사·동작 점검 7개 PASS, 3030 재배포. 비교 페이지 게시 원본 uwi/.design-* 넷 삭제.
 - 11/30 Primer 로컬 원본(design-references/primer, primitives 11.10.0)과 tokens.css 전체 대조: 근거 없는 차이 둘을 고침. 움직임 곡선 3개를 CSS 기본 곡선에서 Primer 값으로(fix), 페이지 바탕을 bgColor-muted 이름에 inset 값으로 두던 것을 bgColor-inset으로(rename, 화면 값 그대로). 남은 차이는 10절 근거 셋(주 색, SUIT, 포커스 링 바깥)뿐. 대조 도구 tools/token_diff.py. 점검 스크립트 위반 0, 타입 검사·동작 점검 7개 PASS, 3030 재배포.
 
+- 11/30 9단계: 부품 원본 대조 3묶음(입력·버튼, 대화 상자·메뉴, 알림·페이지 틀)을 React 원본 CSS로 맞춤. 커밋 f4435dc·504a525·d07ef24·25b9414·9962840. Escape는 맨 위 창만, 메뉴 키보드 이동, live 영역 알림 큐, Blankslate·SegmentedControl·BorderBox·PageLayout 규격, 스켈레톤은 Primer 지침대로 움직임 줄이기에서도 은은하게. 근거 있는 차이는 design-system.md 9.2·10.5. 점검 스크립트 위반 0, 타입 검사·동작 점검 7개 PASS, 캡처 72장 stage9/(점검판 stage9-sheets/, 휴대폰 머리 줄바꿈 회귀를 찾아 고침). 성진 결정 대기 둘: 알림 판 폭, 누름 효과(비교 페이지 https://claude.ai/artifact/QukaAe4yLSY6uXyy2bvCzG). 다음 할 일: 두 결정 반영.
+
 ## 7. 나중 목록 (범위 밖에서 발견한 것)
 - 11/27 참여 링크 화면(/join) 버튼 "나중에 할게요": 구어체 조작 문구 규칙 위반. 7단계 사용 지침 대조에서 함께 판정(문구 변경은 성진 확인).
 - 11/27 알림 목록에 예전에 저장된 문구 '공간에 들어왔어요'가 남아 있음(백엔드 문구 변경 전 데이터). 시연 DB 정리 때 함께 판단.
 - 11/29 시연 DB에 점검 스크립트가 만든 로그인 기기 기록이 100개 넘게 쌓임(설정 화면 '로그인한 기기'). 시연 DB 정리 때 함께.
 - 11/29 /design-check 데스크톱 전체 캡처에서 고정 사이드바가 아래쪽에 찍힘. 긴 페이지 캡처 현상이고 화면 버그 아님.
+- 11/30 화면 파일에서 직접 짠 목록 줄이 48 최소 높이·다른 여백을 씀(features/space/Space.tsx 179행, features/settings/Settings.tsx 116행, features/friends/PersonDialog.tsx 239행). ListRow(BorderBox condensed)와 같은 모양으로 맞출지 판단.
+- 11/30 IconButton 툴팁은 title 속성뿐(Primer Tooltip 부품 없음). 새 부품이라 범위 밖.

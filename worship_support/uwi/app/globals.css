@@ -517,7 +517,9 @@ html.night-page body {
 .celebrate { animation: celebrate var(--motion-duration-medium) var(--motion-easing-enter) both; }
 
 .skeleton {
-  background-color: var(--skeletonLoader-bgColor);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
   animation: enter-fade var(--motion-duration-medium) var(--motion-easing-enter) var(--loading-delay) both;
 }
 
@@ -526,27 +528,18 @@ html.night-page body {
   to { transform: translateX(calc(200% / 3)); }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .skeleton {
-    position: relative;
-    overflow: hidden;
-    background-color: transparent;
-    isolation: isolate;
-  }
-
-  .skeleton::before {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: -200%;
-    z-index: -1;
-    width: 300%;
-    content: "";
-    background-color: var(--skeletonLoader-bgColor);
-    mask-image: var(--skeletonLoader-mask);
-    mask-size: calc(200% / 3) 100%;
-    animation: shimmer var(--motion-duration-shimmer) infinite;
-  }
+.skeleton::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -200%;
+  z-index: -1;
+  width: 300%;
+  content: "";
+  background-color: var(--skeletonLoader-bgColor);
+  mask-image: var(--skeletonLoader-mask);
+  mask-size: calc(200% / 3) 100%;
+  animation: shimmer var(--motion-duration-shimmer) infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -560,5 +553,9 @@ html.night-page body {
 
   .skeleton {
     animation: enter-fade 1ms linear var(--loading-delay) both !important;
+  }
+
+  .skeleton::before {
+    animation: shimmer calc(var(--motion-duration-shimmer) * 2) infinite !important;
   }
 }
