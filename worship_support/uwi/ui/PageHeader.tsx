@@ -24,8 +24,8 @@ export default function PageHeader({
           {back.label}
         </Link>
       ) : null}
-      <div className="flex items-start justify-between gap-2">
-        <div className="min-w-0">
+      <div className="flex flex-wrap items-start justify-between gap-x-2 gap-y-3">
+        <div className="min-w-0 grow basis-60">
           <h1 className="flex flex-wrap items-center gap-x-2 gap-y-1 text-title-medium break-words text-fg">
             <span className="min-w-0">{title}</span>
             {count !== undefined ? <CounterLabel>{count}</CounterLabel> : null}
