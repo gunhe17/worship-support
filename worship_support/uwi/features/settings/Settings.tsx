@@ -113,7 +113,7 @@ export default function Settings() {
           {data ? (
             <Surface list>
               {data.social_accounts.map((account) => (
-                <div key={account.id} className="flex min-h-row flex-col justify-center px-4 py-3">
+                <div key={account.id} className="flex min-h-touch flex-col justify-center px-4 py-2">
                   <p className="text-body-strong text-fg">{providers[account.provider] ?? account.provider}</p>
                   <p className="text-body break-all text-fg-muted">{account.email ?? "이메일 없음"}</p>
                 </div>
