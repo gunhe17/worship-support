@@ -42,7 +42,7 @@ export default function Dialog({
   const close = () => {
     if (!busy) onClose();
   };
-  useFocusTrap(open && mounted, panel, close);
+  useFocusTrap(open, panel, close, mounted);
 
   useEffect(() => {
     if (!open) return;

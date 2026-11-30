@@ -34,14 +34,13 @@ export function focusables(root: HTMLElement): HTMLElement[] {
   );
 }
 
-export default function useFocusTrap(active: boolean, root: React.RefObject<HTMLElement | null>, onEscape?: () => void) {
+export default function useFocusTrap(active: boolean, root: React.RefObject<HTMLElement | null>, onEscape?: () => void, ready = true) {
   const escape = useRef(onEscape);
   escape.current = onEscape;
 
   useEffect(() => {
-    if (!active) return;
+    if (!active || !ready) return;
     const layer = openLayer();
-    const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const start = () => {
       const element = root.current;
       if (!element || element.contains(document.activeElement)) return;
@@ -86,7 +85,14 @@ export default function useFocusTrap(active: boolean, root: React.RefObject<HTML
       closeLayer(layer);
       document.removeEventListener("keydown", key, true);
       document.removeEventListener("focusin", enter, true);
+    };
+  }, [active, ready, root]);
+
+  useEffect(() => {
+    if (!active) return;
+    const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    return () => {
       if (opener && opener.isConnected) opener.focus();
     };
-  }, [active, root]);
+  }, [active]);
 }
