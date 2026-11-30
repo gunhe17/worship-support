@@ -24,7 +24,7 @@ const IconButton = forwardRef<HTMLButtonElement, Props>(function IconButton(
   ref,
 ) {
   const classes = cx(
-    "press touch-target relative inline-flex size-icon-button shrink-0 items-center justify-center rounded-control border border-transparent transition-colors duration-(--motion-duration-micro)",
+    "touch-target relative inline-flex size-icon-button shrink-0 items-center justify-center rounded-control border border-transparent transition-colors duration-(--motion-duration-micro)",
     disabled ? "cursor-not-allowed text-fg-disabled" : "text-fg-muted hover:bg-transparent-hover active:bg-transparent-active",
     className,
   );

@@ -30,7 +30,7 @@ function Context() {
     <>
       <div className="flex min-w-0 flex-1 items-center gap-1">
         <BackButton className="lg:-ml-2" />
-        <Link href="/" className="press rounded-xs text-title-small font-semibold tracking-tight text-fg lg:hidden">
+        <Link href="/" className="rounded-xs text-title-small font-semibold tracking-tight text-fg lg:hidden">
           Worship
         </Link>
       </div>

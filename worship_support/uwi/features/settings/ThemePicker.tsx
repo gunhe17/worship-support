@@ -42,7 +42,7 @@ export default function ThemePicker({ labelledBy }: { labelledBy: string }) {
           aria-checked={theme === item.value}
           onClick={() => choose(item.value)}
           className={cx(
-            "press flex flex-col items-center gap-2 rounded-md border px-2 py-4 text-body-strong font-medium transition-[border-color,background-color] duration-(--motion-duration-micro)",
+            "flex flex-col items-center gap-2 rounded-md border px-2 py-4 text-body-strong font-medium transition-[border-color,background-color] duration-(--motion-duration-micro)",
             theme === item.value ? "border-line-accent bg-accent-muted text-fg-accent" : "border-line bg-canvas text-fg-muted hover:border-line-emphasis hover:text-fg",
           )}
         >

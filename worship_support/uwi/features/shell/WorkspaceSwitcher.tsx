@@ -68,7 +68,7 @@ export default function WorkspaceSwitcher({ id }: { id: string }) {
         aria-expanded={open}
         aria-controls="workspace-switcher"
         onClick={() => setOpen((value) => !value)}
-        className="press flex min-h-control max-w-full min-w-0 items-center gap-2 rounded-control px-3 text-left transition-colors duration-(--motion-duration-micro) hover:bg-transparent-hover"
+        className="flex min-h-control max-w-full min-w-0 items-center gap-2 rounded-control px-3 text-left transition-colors duration-(--motion-duration-micro) hover:bg-transparent-hover"
       >
         <Icon name="banner" size={20} className="shrink-0 text-fg-muted" />
         {current ? <span className="truncate text-body-strong text-fg">{current.name}</span> : <Skeleton className="h-4 w-32" />}

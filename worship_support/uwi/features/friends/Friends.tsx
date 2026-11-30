@@ -172,7 +172,7 @@ export default function Friends() {
               aria-expanded={blockedOpen}
               aria-controls="blocked-list"
               onClick={() => setBlockedOpen((value) => !value)}
-              className="press flex min-h-touch w-full items-center justify-between gap-4 rounded-sm text-left hover:bg-transparent-hover"
+              className="flex min-h-touch w-full items-center justify-between gap-4 rounded-sm text-left hover:bg-transparent-hover"
             >
               <span id="blocked-people" className="text-title-small text-fg">
                 차단한 사람 <span className="ml-2 text-body-strong font-semibold text-fg-muted">{data.blocked.length}</span>

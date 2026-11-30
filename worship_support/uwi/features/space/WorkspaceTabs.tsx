@@ -64,7 +64,7 @@ export default function WorkspaceTabs() {
                   href={tab.href}
                   aria-current={tab.active ? "page" : undefined}
                   className={cx(
-                    "press relative flex min-h-control items-center justify-center gap-2 rounded-sm px-2 text-body whitespace-nowrap transition-colors duration-(--motion-duration-micro) hover:bg-transparent-hover md:justify-start md:px-3",
+                    "relative flex min-h-control items-center justify-center gap-2 rounded-sm px-2 text-body whitespace-nowrap transition-colors duration-(--motion-duration-micro) hover:bg-transparent-hover md:justify-start md:px-3",
                     tab.active ? "font-semibold text-fg" : "text-fg",
                   )}
                 >

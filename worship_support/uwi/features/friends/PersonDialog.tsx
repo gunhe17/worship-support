@@ -236,7 +236,7 @@ export default function PersonDialog({ person, member, onClose }: { person: Pers
                         <Link
                           href={`/space?id=${space.id}`}
                           onClick={onClose}
-                          className="press group flex min-h-row items-center gap-3 rounded-md border border-line bg-canvas px-3 py-2 transition-[border-color,box-shadow] duration-(--motion-duration-micro) hover:border-line-accent hover:shadow-floating"
+                          className="group flex min-h-row items-center gap-3 rounded-md border border-line bg-canvas px-3 py-2 transition-[border-color,box-shadow] duration-(--motion-duration-micro) hover:border-line-accent hover:shadow-floating"
                         >
                           <span aria-hidden="true" className="cover size-9 shrink-0 rounded-sm" style={cover(space.id)} />
                           <span className="min-w-0 flex-1 truncate text-body-strong text-fg">{space.name}</span>

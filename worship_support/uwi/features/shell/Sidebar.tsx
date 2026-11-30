@@ -42,7 +42,7 @@ export default function Sidebar({
     <div className="sidebar-scope flex h-full w-full flex-col overflow-y-auto">
       <div className={cx("flex h-header shrink-0 items-center", collapsed ? "justify-center" : "justify-between pr-2 pl-5")}>
         {collapsed ? null : (
-          <Link href="/" className="press rounded-xs text-title-small font-semibold tracking-tight text-fg">
+          <Link href="/" className="rounded-xs text-title-small font-semibold tracking-tight text-fg">
             Worship
           </Link>
         )}

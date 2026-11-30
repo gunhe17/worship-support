@@ -160,7 +160,7 @@ export default function Workspaces() {
                 <select
                   value={order}
                   onChange={(event) => pickOrder(event.target.value as Order)}
-                  className="press min-h-control-compact cursor-pointer appearance-none rounded-control border border-line bg-canvas py-1 pr-8 pl-3 text-body-strong font-medium text-fg transition-colors duration-(--motion-duration-micro) hover:border-line-emphasis"
+                  className="min-h-control-compact cursor-pointer appearance-none rounded-control border border-line bg-canvas py-1 pr-8 pl-3 text-body-strong font-medium text-fg transition-colors duration-(--motion-duration-micro) hover:border-line-emphasis"
                 >
                   {Object.entries(orders).map(([value, label]) => (
                     <option key={value} value={value}>

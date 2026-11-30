@@ -64,7 +64,7 @@ export default function Login() {
               <button
                 type="button"
                 onClick={() => setPending("Google")}
-                className="press flex min-h-control w-full items-center justify-center gap-2.5 rounded-control border border-line bg-canvas px-5 text-body-strong text-fg transition-[border-color] duration-(--motion-duration-micro) hover:border-line-emphasis"
+                className="flex min-h-control w-full items-center justify-center gap-2.5 rounded-control border border-line bg-canvas px-5 text-body-strong text-fg transition-[border-color] duration-(--motion-duration-micro) hover:border-line-emphasis"
               >
                 <GoogleMark />
                 Google로 계속하기
@@ -72,7 +72,7 @@ export default function Login() {
               <button
                 type="button"
                 onClick={() => setPending("카카오")}
-                className="press flex min-h-control w-full items-center justify-center gap-2.5 rounded-control bg-kakao px-5 text-body-strong text-kakao-fg transition-[filter] duration-(--motion-duration-micro) hover:brightness-95"
+                className="flex min-h-control w-full items-center justify-center gap-2.5 rounded-control bg-kakao px-5 text-body-strong text-kakao-fg transition-[filter] duration-(--motion-duration-micro) hover:brightness-95"
               >
                 <KakaoMark />
                 카카오로 계속하기

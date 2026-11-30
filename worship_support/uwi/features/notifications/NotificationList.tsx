@@ -137,7 +137,7 @@ export default function NotificationList({
                   type="button"
                   aria-label={`${notice.actor.name}님 프로필 보기`}
                   onClick={() => setPerson(notice.actor)}
-                  className="press shrink-0 self-start rounded-full transition-opacity duration-(--motion-duration-micro) hover:opacity-80"
+                  className="shrink-0 self-start rounded-full transition-opacity duration-(--motion-duration-micro) hover:opacity-80"
                 >
                   <Avatar size={40} />
                 </button>
@@ -210,7 +210,7 @@ function Emphasis({ text, name, onOpen }: { text: string; name?: string; onOpen?
         <button
           type="button"
           onClick={onOpen}
-          className="press rounded-xs font-semibold text-fg underline-offset-4 hover:text-fg-accent hover:underline"
+          className="rounded-xs font-semibold text-fg underline-offset-4 hover:text-fg-accent hover:underline"
         >
           {name}
         </button>

@@ -60,7 +60,7 @@ export default function Button({
   autoFocus?: boolean;
 }) {
   const classes = cx(
-    "press touch-target inline-flex shrink-0 items-center justify-center rounded-control font-medium whitespace-nowrap transition-[color,background-color,border-color,box-shadow] duration-(--motion-duration-micro)",
+    "touch-target inline-flex shrink-0 items-center justify-center rounded-control font-medium whitespace-nowrap transition-[color,background-color,border-color,box-shadow] duration-(--motion-duration-micro)",
     variant === "link" ? "min-h-touch gap-2 px-0 text-body" : sizes[size],
     busy ? variants[variant] : disabled ? cx(off[variant], "cursor-not-allowed") : variants[variant],
     full && "w-full",

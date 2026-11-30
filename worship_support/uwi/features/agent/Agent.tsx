@@ -186,7 +186,7 @@ export default function Agent() {
               <button
                 type="button"
                 onClick={adopt}
-                className="press inline-flex min-h-control-compact items-center gap-1.5 rounded-full bg-accent-muted px-3 text-body-strong font-semibold text-fg-accent transition-colors duration-(--motion-duration-micro) hover:bg-transparent-hover"
+                className="inline-flex min-h-control-compact items-center gap-1.5 rounded-full bg-accent-muted px-3 text-body-strong font-semibold text-fg-accent transition-colors duration-(--motion-duration-micro) hover:bg-transparent-hover"
               >
                 이 예시 쓰기
                 <kbd className="hidden rounded-xs border border-current/30 px-1 font-sans text-caption md:inline">Tab</kbd>
@@ -194,7 +194,7 @@ export default function Agent() {
               <button
                 type="button"
                 onClick={() => setExample(null)}
-                className="press inline-flex min-h-control-compact items-center rounded-full px-3 text-body-strong font-medium text-fg-muted transition-colors duration-(--motion-duration-micro) hover:bg-transparent-hover hover:text-fg"
+                className="inline-flex min-h-control-compact items-center rounded-full px-3 text-body-strong font-medium text-fg-muted transition-colors duration-(--motion-duration-micro) hover:bg-transparent-hover hover:text-fg"
               >
                 예시 닫기
               </button>
@@ -216,7 +216,7 @@ export default function Agent() {
             disabled={!ready}
             onClick={send}
             className={cx(
-              "press grid size-icon-button shrink-0 place-items-center rounded-full transition-[background-color,box-shadow] duration-(--motion-duration-micro)",
+              "grid size-icon-button shrink-0 place-items-center rounded-full transition-[background-color,box-shadow] duration-(--motion-duration-micro)",
               ready ? "bg-vivid text-on-emphasis shadow-floating" : "cursor-not-allowed bg-canvas text-fg-muted",
             )}
           >
@@ -243,7 +243,7 @@ export default function Agent() {
                 {lines[line.index]}
               </span>
             ) : null}
-            <button type="button" aria-label="AI Agent에게 인사하기" onClick={poke} className="orb-button press relative grid size-20 place-items-center rounded-full">
+            <button type="button" aria-label="AI Agent에게 인사하기" onClick={poke} className="orb-button relative grid size-20 place-items-center rounded-full">
               <span ref={ring} aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-full border-2 border-line-accent opacity-0" />
               <span ref={orb} aria-hidden="true" className="orb size-20" />
             </button>
@@ -261,7 +261,7 @@ export default function Agent() {
                   aria-pressed={example === index}
                   onClick={() => show(index)}
                   className={cx(
-                    "press inline-flex min-h-control items-center gap-2 rounded-full border px-4 text-body-strong font-medium shadow-resting backdrop-blur-glass transition-[border-color,background-color,translate] duration-(--motion-duration-micro) hover:-translate-y-0.5",
+                    "inline-flex min-h-control items-center gap-2 rounded-full border px-4 text-body-strong font-medium shadow-resting backdrop-blur-glass transition-[border-color,background-color,translate] duration-(--motion-duration-micro) hover:-translate-y-0.5",
                     example === index ? "border-line-accent bg-accent-muted text-fg-accent" : "border-line bg-canvas/70 text-fg hover:border-line-accent",
                   )}
                 >

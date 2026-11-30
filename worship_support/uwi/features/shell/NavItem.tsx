@@ -48,7 +48,7 @@ export default function NavItem({
   const badge = count && count > 0 ? (count > 99 ? "99+" : String(count)) : null;
   return (
     <li>
-      <Link href={href} aria-current={active ? "page" : undefined} title={collapsed ? label : undefined} className={cx("press nav-tilt", classes)}>
+      <Link href={href} aria-current={active ? "page" : undefined} title={collapsed ? label : undefined} className={cx("nav-tilt", classes)}>
         <Icon name={icon} size={20} className="shrink-0" />
         <span className={cx("min-w-0 flex-1 truncate", collapsed && "sr-only")}>{label}</span>
         {badge ? (

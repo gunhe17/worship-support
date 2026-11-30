@@ -58,7 +58,7 @@ export default function Bell() {
       {shown}
     </span>
   ) : null;
-  const classes = "bell-ring press relative size-icon-button items-center justify-center rounded-full text-fg-muted transition-colors duration-(--motion-duration-micro) hover:bg-transparent-hover hover:text-fg";
+  const classes = "bell-ring relative size-icon-button items-center justify-center rounded-full text-fg-muted transition-colors duration-(--motion-duration-micro) hover:bg-transparent-hover hover:text-fg";
 
   return (
     <>

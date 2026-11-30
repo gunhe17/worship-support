@@ -231,15 +231,6 @@
   }
 }
 
-@layer components {
-  .press {
-    transition: transform var(--motion-duration-micro) var(--motion-easing-enter);
-  }
-
-  .press:active:not(:disabled) {
-    transform: scale(0.98);
-  }
-}
 
 .cover {
   background-image: var(--brand-cover);

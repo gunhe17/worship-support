@@ -60,7 +60,7 @@ export function PersonRow({
           type="button"
           onClick={onOpenPerson}
           aria-label={label}
-          className="press -my-1 -ml-2 flex min-w-0 flex-1 items-center gap-3 rounded-sm py-1 pl-2 text-left transition-colors duration-(--motion-duration-micro) hover:bg-transparent-hover"
+          className="-my-1 -ml-2 flex min-w-0 flex-1 items-center gap-3 rounded-sm py-1 pl-2 text-left transition-colors duration-(--motion-duration-micro) hover:bg-transparent-hover"
         >
           {person}
         </button>
@@ -80,7 +80,7 @@ export function PersonRow({
   return (
     <li>
       {onOpen ? (
-        <button type="button" onClick={onOpen} aria-label={label} aria-pressed={selected} data-row={rowKey} className={cx("press focus-visible:-outline-offset-2", classes)}>
+        <button type="button" onClick={onOpen} aria-label={label} aria-pressed={selected} data-row={rowKey} className={cx("focus-visible:-outline-offset-2", classes)}>
           {body}
         </button>
       ) : (

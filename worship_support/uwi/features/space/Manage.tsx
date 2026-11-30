@@ -190,7 +190,7 @@ export default function Manage() {
                   aria-expanded={pastOpen}
                   aria-controls="past-invite-list"
                   onClick={() => setPastOpen((open) => !open)}
-                  className="press flex min-h-touch w-full items-center justify-between gap-4 rounded-sm text-left hover:bg-transparent-hover"
+                  className="flex min-h-touch w-full items-center justify-between gap-4 rounded-sm text-left hover:bg-transparent-hover"
                 >
                   <span id="past-invites" className="text-title-small text-fg">
                     지난 초대 <span className="ml-2 text-body-strong font-semibold text-fg-muted">{data.invites.past.length}</span>

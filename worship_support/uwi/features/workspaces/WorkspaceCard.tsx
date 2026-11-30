@@ -30,7 +30,7 @@ export default function WorkspaceCard({ space, highlight }: { space: Space; high
       onPointerEnter={prepare}
       onFocus={prepare}
       className={cx(
-        "ws-card press group relative flex h-full flex-col overflow-hidden rounded-lg border border-line bg-canvas transition-[translate,border-color] duration-(--motion-duration-micro) hover:-translate-y-0.5 hover:border-line-emphasis",
+        "ws-card group relative flex h-full flex-col overflow-hidden rounded-lg border border-line bg-canvas transition-[translate,border-color] duration-(--motion-duration-micro) hover:-translate-y-0.5 hover:border-line-emphasis",
         highlight && "celebrate border-line-accent",
       )}
     >

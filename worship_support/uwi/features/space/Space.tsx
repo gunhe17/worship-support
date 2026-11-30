@@ -185,7 +185,7 @@ function Shortcut({ href, icon, label, value, disabled }: { href?: string; icon:
     );
   }
   return (
-    <Link href={href} className={`press group ${classes} transition-colors duration-(--motion-duration-micro) hover:bg-transparent-hover`}>
+    <Link href={href} className={`group ${classes} transition-colors duration-(--motion-duration-micro) hover:bg-transparent-hover`}>
       {body}
     </Link>
   );

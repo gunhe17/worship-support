@@ -48,7 +48,7 @@ export default function Tabs<T extends string>({
               move(next);
             }}
             className={cx(
-              "group press touch-target relative -my-px flex-1 rounded-control not-last:mr-px",
+              "group touch-target relative -my-px flex-1 rounded-control not-last:mr-px",
               active ? "border border-line bg-knob px-3 font-semibold text-fg" : "p-1 text-fg",
               divider && "after:absolute after:inset-y-2 after:-right-0.5 after:w-px after:bg-line",
             )}
