@@ -85,7 +85,7 @@ Primer와 다르게 할 수 있는 근거는 다섯뿐이다.
 
 - 색 이름 구조 — 따름. Primer는 역할 이름 하나에 라이트·다크 값을 둔다. 글자색(fgColor), 바탕(bgColor), 테두리(borderColor)에 기본·흐림·강조를 붙이고, accent·success·danger·attention 같은 의미 색을 둔다. 지금 이름(ink, textSecondary, line, canvas …)을 이 구조로 옮긴다.
   - 글자: ink → fg default, textSecondary·textMuted 둘 → fg muted 하나. Primer는 흐린 글자가 한 단계뿐이다.
-  - 바탕: surface → bg default, page·canvas → bg muted, inset
+  - 바탕: surface → bg default, page·canvas → bg inset(카드 뒤 오목한 바탕, 라이트 #f6f8fa·다크 #010409. Primer 다크 대시보드 바탕과 같다). 11/30 정정: 이 자리를 bg muted라는 이름에 inset 값으로 두었던 것을 원본 이름으로 바꿨다(`primitives-dist-11.10.0/css/functional/themes/dark.css`).
   - 테두리: line → border default, lineStrong → border emphasis
 - 중립색(회색) — 결정(색 범위). 지금은 회색에 주 색을 살짝 섞었다(hue 236). Primer 회색은 대비가 검증된 차가운 회색이다.
 - 의미 색 — 따름. 성공·위험·주의를 Primer 값으로 바꾼다. 지금 값과 비슷하고, Primer 쪽은 라이트·다크·색약 테마 대비가 검증돼 있다.
@@ -253,7 +253,7 @@ Primer와 다르게 할 수 있는 근거는 다섯뿐이다.
 ### 9.1 클래스
 
 - 글자색: `text-fg`, `text-fg-muted`, `text-fg-accent`, `text-fg-success`, `text-fg-danger`, `text-fg-attention`, `text-fg-disabled`, `text-on-emphasis`
-- 바탕: `bg-canvas`(판), `bg-canvas-muted`(페이지), `bg-neutral-muted`, `bg-control`(컨트롤 바탕) `bg-control-hover` `bg-control-active`, `bg-transparent-hover` `bg-transparent-active`(목록·투명 버튼 올림), `bg-accent` `bg-accent-hover` `bg-accent-active`, `bg-accent-muted`(선택됨), `bg-success-muted` `bg-danger` `bg-danger-muted` `bg-attention-muted`, `bg-disabled`, `bg-backdrop`
+- 바탕: `bg-canvas`(판), `bg-canvas-inset`(페이지), `bg-neutral-muted`, `bg-control`(컨트롤 바탕) `bg-control-hover` `bg-control-active`, `bg-transparent-hover` `bg-transparent-active`(목록·투명 버튼 올림), `bg-accent` `bg-accent-hover` `bg-accent-active`, `bg-accent-muted`(선택됨), `bg-success-muted` `bg-danger` `bg-danger-muted` `bg-attention-muted`, `bg-disabled`, `bg-backdrop`
 - 선: `border-line`(기본), `border-line-emphasis`, `border-line-accent`, `border-line-success` `border-line-attention` `border-line-danger`, `border-line-*-muted`(배너), `border-line-translucent`, `border-line-disabled`
 - 글자 단계: `text-caption`(12), `text-body`(14), `text-body-strong`(14 굵게), `text-body-large`(16), `text-title-small`(16), `text-title-medium`(20), `text-title-large`(32), `text-display`(40)
 - 그림자: 떠 있는 것만. `shadow-floating-small`(메뉴), `shadow-floating`(패널), `shadow-floating-large`(대화 상자), `shadow-button`(기본·위험 버튼의 아주 옅은 바닥 선). 놓인 판은 그림자 없이 `border-line`.

@@ -27,7 +27,7 @@
   --color-fg-attention: var(--fgColor-attention);
   --color-on-emphasis: var(--fgColor-onEmphasis);
   --color-canvas: var(--bgColor-default);
-  --color-canvas-muted: var(--bgColor-muted);
+  --color-canvas-inset: var(--bgColor-inset);
   --color-neutral-muted: var(--bgColor-neutral-muted);
   --color-accent: var(--bgColor-accent-emphasis);
   --color-accent-hover: var(--button-primary-bgColor-hover);
@@ -151,7 +151,7 @@
 @layer base {
   html {
     color-scheme: light;
-    background: var(--color-canvas-muted);
+    background: var(--color-canvas-inset);
     color: var(--color-fg);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
@@ -160,7 +160,7 @@
 
   body {
     min-height: 100dvh;
-    background: var(--color-canvas-muted);
+    background: var(--color-canvas-inset);
     font-size: var(--text-body-size-medium);
     line-height: var(--text-body-lineHeight-medium);
     word-break: keep-all;

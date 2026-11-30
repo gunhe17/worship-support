@@ -12,7 +12,7 @@
   --fgColor-attention: #9a6700;
 
   --bgColor-default: #ffffff;
-  --bgColor-muted: #f6f8fa;
+  --bgColor-inset: #f6f8fa;
   --bgColor-neutral-muted: #818b981f;
   --bgColor-accent-emphasis: hsl(var(--brand-h) var(--brand-s) var(--brand-l));
   --bgColor-accent-muted: hsl(var(--brand-h) 90% 96%);
@@ -161,7 +161,7 @@
   --fgColor-attention: #d29922;
 
   --bgColor-default: #0d1117;
-  --bgColor-muted: #010409;
+  --bgColor-inset: #010409;
   --bgColor-neutral-muted: #656c7633;
   --bgColor-accent-muted: hsl(var(--brand-h) 45% 18%);
   --bgColor-success-muted: #2ea04326;

@@ -71,9 +71,9 @@ for path, name in sources():
                 warnings.append(f"{where} computed value {value}")
 
 TEXT_PAIRS = [
-    ("--fgColor-default", "--bgColor-default"), ("--fgColor-default", "--bgColor-muted"), ("--fgColor-default", "--bgColor-neutral-muted"),
-    ("--fgColor-muted", "--bgColor-default"), ("--fgColor-muted", "--bgColor-muted"), ("--fgColor-muted", "--bgColor-neutral-muted"),
-    ("--fgColor-accent", "--bgColor-default"), ("--fgColor-accent", "--bgColor-muted"), ("--fgColor-accent", "--bgColor-accent-muted"),
+    ("--fgColor-default", "--bgColor-default"), ("--fgColor-default", "--bgColor-inset"), ("--fgColor-default", "--bgColor-neutral-muted"),
+    ("--fgColor-muted", "--bgColor-default"), ("--fgColor-muted", "--bgColor-inset"), ("--fgColor-muted", "--bgColor-neutral-muted"),
+    ("--fgColor-accent", "--bgColor-default"), ("--fgColor-accent", "--bgColor-inset"), ("--fgColor-accent", "--bgColor-accent-muted"),
     ("--fgColor-success", "--bgColor-default"), ("--fgColor-success", "--bgColor-success-muted"),
     ("--fgColor-danger", "--bgColor-default"), ("--fgColor-danger", "--bgColor-danger-muted"),
     ("--fgColor-attention", "--bgColor-default"), ("--fgColor-attention", "--bgColor-attention-muted"),
@@ -85,7 +85,7 @@ TEXT_PAIRS = [
 ]
 UI_PAIRS = [
     ("--borderColor-emphasis", "--bgColor-default", 3.0), ("--borderColor-accent-emphasis", "--bgColor-default", 3.0),
-    ("--borderColor-success-emphasis", "--bgColor-default", 3.0), ("--borderColor-attention-emphasis", "--bgColor-default", 3.0), ("--focus-outlineColor", "--bgColor-default", 3.0), ("--focus-outlineColor", "--bgColor-muted", 3.0),
+    ("--borderColor-success-emphasis", "--bgColor-default", 3.0), ("--borderColor-attention-emphasis", "--bgColor-default", 3.0), ("--focus-outlineColor", "--bgColor-default", 3.0), ("--focus-outlineColor", "--bgColor-inset", 3.0),
 ]
 LINE_MIN = {"light": 1.4, "dark": 1.85}
 SCOPE_PAIRS = [("--color-fg", "--color-canvas"), ("--color-fg-muted", "--color-canvas"), ("--color-fg-accent", "--color-canvas")]
