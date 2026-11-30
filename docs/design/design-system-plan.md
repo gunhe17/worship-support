@@ -205,7 +205,7 @@
 - [x] Skeleton
 - [x] Page·PageHeader·Surface·SectionHead
 - [x] Panel(알림 판 폭 480 = overlay-width-medium, 성진 11/30 C 선택)
-- [ ] 누름 효과 press(성진 결정 대기)
+- [x] 누름 효과 press: 지움(Primer에 없음, 성진 12/1 "넣지 마")
 
 ## 4. 일정 (예상)
 
@@ -256,10 +256,12 @@
 
 - 11/30 9단계: 부품 원본 대조 3묶음(입력·버튼, 대화 상자·메뉴, 알림·페이지 틀)을 React 원본 CSS로 맞춤. 커밋 f4435dc·504a525·d07ef24·25b9414·9962840. Escape는 맨 위 창만, 메뉴 키보드 이동, live 영역 알림 큐, Blankslate·SegmentedControl·BorderBox·PageLayout 규격, 스켈레톤은 Primer 지침대로 움직임 줄이기에서도 은은하게. 근거 있는 차이는 design-system.md 9.2·10.5. 점검 스크립트 위반 0, 타입 검사·동작 점검 7개 PASS, 캡처 72장 stage9/(점검판 stage9-sheets/, 휴대폰 머리 줄바꿈 회귀를 찾아 고침). 성진 결정 대기 둘: 알림 판 폭, 누름 효과(비교 페이지 https://claude.ai/artifact/QukaAe4yLSY6uXyy2bvCzG). 다음 할 일: 두 결정 반영.
 
+- 12/1 성진 결정 반영: 알림 판 폭 480(C), 누름 효과 삭제(클래스 30곳, 커밋 5e59bb4). 9단계 완료. 점검 스크립트 위반 0, 타입 검사·동작 점검 7개 PASS, 3030 재배포. 남은 것: IconButton 툴팁(새 부품, 7절).
+
 ## 7. 나중 목록 (범위 밖에서 발견한 것)
 - 11/27 참여 링크 화면(/join) 버튼 "나중에 할게요": 구어체 조작 문구 규칙 위반. 7단계 사용 지침 대조에서 함께 판정(문구 변경은 성진 확인).
 - 11/27 알림 목록에 예전에 저장된 문구 '공간에 들어왔어요'가 남아 있음(백엔드 문구 변경 전 데이터). 시연 DB 정리 때 함께 판단.
 - 11/29 시연 DB에 점검 스크립트가 만든 로그인 기기 기록이 100개 넘게 쌓임(설정 화면 '로그인한 기기'). 시연 DB 정리 때 함께.
 - 11/29 /design-check 데스크톱 전체 캡처에서 고정 사이드바가 아래쪽에 찍힘. 긴 페이지 캡처 현상이고 화면 버그 아님.
-- 11/30 화면 파일에서 직접 짠 목록 줄이 48 최소 높이·다른 여백을 씀(features/space/Space.tsx 179행, features/settings/Settings.tsx 116행, features/friends/PersonDialog.tsx 239행). ListRow(BorderBox condensed)와 같은 모양으로 맞출지 판단.
+- 11/30 화면 파일에서 직접 짠 목록 줄 셋 → 12/1 처리: 설정의 연결된 계정은 Surface list 안의 줄이라 BorderBox condensed로 맞춤. Space 요약 칸(md 이상 가로 3칸)과 PersonDialog 워크스페이스 카드 링크는 목록 줄이 아니라 그대로.
 - 11/30 IconButton 툴팁은 title 속성뿐(Primer Tooltip 부품 없음). 새 부품이라 범위 밖.
