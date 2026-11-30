@@ -15,7 +15,7 @@ export default function SectionHead({
   className?: string;
 }) {
   return (
-    <div className={cx("flex min-h-touch items-center justify-between gap-4", className)}>
+    <div className={cx("flex items-center justify-between gap-4", className)}>
       <h2 id={id} className="text-title-small text-fg">
         {title}
         {count !== undefined ? <CounterLabel className="ml-2 align-middle">{count}</CounterLabel> : null}

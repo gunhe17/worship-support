@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import Icon from "@/ui/Icon";
+import { CounterLabel } from "@/ui/Label";
 
 export default function PageHeader({
   title,
@@ -16,25 +17,22 @@ export default function PageHeader({
   back?: { href: string; label: string };
 }) {
   return (
-    <header className="mb-8">
+    <header className="mb-4 lg:mb-6">
       {back ? (
-        <Link
-          href={back.href}
-          className="press -ml-2 mb-3 inline-flex min-h-touch items-center gap-1 rounded-control px-2 text-body-strong font-semibold text-fg-muted hover:bg-transparent-hover hover:text-fg"
-        >
-          <Icon name="chevronLeft" size={20} />
+        <Link href={back.href} className="mb-2 inline-flex min-h-touch items-center gap-2 text-body text-fg-accent hover:underline underline-offset-2">
+          <Icon name="arrowLeft" size={16} />
           {back.label}
         </Link>
       ) : null}
-      <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+      <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
-          <h1 className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-title-medium tracking-tight break-words text-fg">
+          <h1 className="flex flex-wrap items-center gap-x-2 gap-y-1 text-title-medium break-words text-fg">
             <span className="min-w-0">{title}</span>
-            {count !== undefined ? <span className="text-title-small font-semibold text-fg-muted">{count}</span> : null}
+            {count !== undefined ? <CounterLabel>{count}</CounterLabel> : null}
           </h1>
-          {description ? <div className="mt-2 text-body text-fg-muted">{description}</div> : null}
+          {description ? <div className="mt-2 text-body text-fg">{description}</div> : null}
         </div>
-        {actions ? <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div> : null}
+        {actions ? <div className="flex min-h-8 shrink-0 flex-wrap items-center justify-end gap-2">{actions}</div> : null}
       </div>
     </header>
   );

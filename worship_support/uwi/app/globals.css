@@ -158,6 +158,8 @@
   --container-dialog: var(--overlay-width-medium);
   --container-dialog-small: var(--overlay-width-small);
   --container-overlay-xsmall: var(--overlay-width-xsmall);
+  --container-banner: var(--banner-width-wide);
+  --container-blankslate: var(--blankslate-width-narrow);
   --container-panel: var(--layout-panel);
 
   --breakpoint-*: initial;
@@ -515,18 +517,35 @@ html.night-page body {
 .celebrate { animation: celebrate var(--motion-duration-medium) var(--motion-easing-enter) both; }
 
 .skeleton {
-  background: linear-gradient(100deg, var(--skeleton-base, var(--color-neutral-muted)) 30%, var(--skeleton-shine) 50%, var(--skeleton-base, var(--color-neutral-muted)) 70%) 0 0 / 250% 100%;
-  animation:
-    enter-fade var(--motion-duration-medium) var(--motion-easing-enter) var(--loading-delay) both,
-    skeleton-wave 1.4s ease-in-out var(--loading-delay) infinite;
+  background-color: var(--skeletonLoader-bgColor);
+  animation: enter-fade var(--motion-duration-medium) var(--motion-easing-enter) var(--loading-delay) both;
 }
 
-@keyframes skeleton-wave {
-  from {
-    background-position: 100% 0;
+@keyframes shimmer {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(200% / 3)); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .skeleton {
+    position: relative;
+    overflow: hidden;
+    background-color: transparent;
+    isolation: isolate;
   }
-  to {
-    background-position: 0 0;
+
+  .skeleton::before {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -200%;
+    z-index: -1;
+    width: 300%;
+    content: "";
+    background-color: var(--skeletonLoader-bgColor);
+    mask-image: var(--skeletonLoader-mask);
+    mask-size: calc(200% / 3) 100%;
+    animation: shimmer var(--motion-duration-shimmer) infinite;
   }
 }
 
@@ -540,6 +559,6 @@ html.night-page body {
   }
 
   .skeleton {
-    animation: enter-fade 1ms linear var(--loading-delay) both, skeleton-wave 2.8s ease-in-out var(--loading-delay) infinite !important;
+    animation: enter-fade 1ms linear var(--loading-delay) both !important;
   }
 }

@@ -45,7 +45,7 @@ export default function Invitations() {
   const count = data?.length ?? 0;
   return (
     <Page>
-      <PageHeader title="받은 초대" count={data ? `${count}건` : undefined} />
+      <PageHeader title="받은 초대" count={data ? count : undefined} />
       {loading && !data ? <RowSkeleton rows={3} /> : null}
       {error && !data ? <Failed message={error} onRetry={reload} /> : null}
       {data && count === 0 ? <Empty text="지금 답할 초대가 없어요" /> : null}

@@ -14,7 +14,7 @@ export default function Surface({
   return (
     <div
       aria-labelledby={labelledBy}
-      className={cx("overflow-hidden rounded-md border border-line bg-canvas", list ? "divide-y divide-line" : "p-6", className)}
+      className={cx("overflow-hidden rounded-md border border-line bg-canvas", list ? "divide-y divide-line-muted" : "p-6", className)}
     >
       {children}
     </div>

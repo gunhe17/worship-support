@@ -77,6 +77,7 @@ export default function Dialog({
         ref={panel}
         role={alert ? "alertdialog" : "dialog"}
         aria-modal="true"
+        data-leaving={leaving || undefined}
         aria-labelledby={titleId}
         aria-describedby={description ? descriptionId : undefined}
         tabIndex={-1}

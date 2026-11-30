@@ -1,32 +1,63 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 
-let push: ((text: string) => void) | null = null;
+const gap = 150;
+const queue: string[] = [];
+let region: HTMLElement | null = null;
+let speaking = false;
+
+function host(): HTMLElement {
+  const modals = document.querySelectorAll<HTMLElement>("[aria-modal='true']:not([data-leaving])");
+  return modals[modals.length - 1] ?? document.body;
+}
+
+function speak(text: string) {
+  if (!region) {
+    speaking = false;
+    return;
+  }
+  const target = host();
+  if (region.parentElement !== target) {
+    region.textContent = "";
+    target.appendChild(region);
+    window.setTimeout(() => speak(text), gap);
+    return;
+  }
+  region.textContent = region.textContent === text ? `${text}\u00a0` : text;
+  window.setTimeout(() => {
+    speaking = false;
+    next();
+  }, gap);
+}
+
+function next() {
+  if (speaking || !region) return;
+  const text = queue.shift();
+  if (text === undefined) return;
+  speaking = true;
+  speak(text);
+}
 
 export function announce(text: string) {
-  push?.(text);
+  queue.push(text);
+  next();
 }
 
 export default function Announcer() {
-  const [text, setText] = useState("");
-
   useEffect(() => {
-    let timer = 0;
-    push = (next) => {
-      setText("");
-      window.clearTimeout(timer);
-      timer = window.setTimeout(() => setText(next), 50);
-    };
+    const element = document.createElement("div");
+    element.setAttribute("aria-live", "polite");
+    element.setAttribute("aria-atomic", "true");
+    element.className = "sr-only";
+    document.body.appendChild(element);
+    region = element;
+    next();
     return () => {
-      push = null;
-      window.clearTimeout(timer);
+      element.remove();
+      region = null;
     };
   }, []);
 
-  return (
-    <div role="status" aria-live="polite" className="sr-only">
-      {text}
-    </div>
-  );
+  return null;
 }

@@ -51,7 +51,7 @@ export default function WorkspaceTabs() {
   ];
 
   return (
-    <div className="mx-auto w-full max-w-page px-4 pt-4 md:px-6 lg:px-10">
+    <div className="mx-auto w-full max-w-page px-4 pt-4 lg:px-6 lg:pt-6">
       <div className="-mx-1 mb-3 w-fit max-w-full">
         <WorkspaceSwitcher id={id} />
       </div>

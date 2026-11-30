@@ -208,6 +208,13 @@ const paths: Record<string, React.ReactNode> = {
       <path d="M12 11v5M12 8v.01" />
     </>
   ),
+  stop: (
+    <>
+      <path d="M8 2.75h8L21.25 8v8L16 21.25H8L2.75 16V8z" />
+      <path d="M12 7.5v5" />
+      <path d="M12 16.25h.01" />
+    </>
+  ),
   ban: (
     <>
       <circle cx="12" cy="12" r="8.5" />
