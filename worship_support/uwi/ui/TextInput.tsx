@@ -70,17 +70,17 @@ const TextInput = forwardRef<HTMLInputElement, Props>(function TextInput(
     if (field && document.activeElement !== field) field.focus();
   }, [error, id]);
   const field = cx(
-    "w-full rounded-sm border bg-canvas px-3 text-body text-fg transition-[border-color,box-shadow] duration-(--motion-duration-micro) placeholder:text-fg-muted focus-visible:outline-none focus:ring-1 focus:ring-inset",
+    "w-full rounded-sm border bg-canvas px-3 text-body leading-5 text-fg shadow-inset transition-[border-color,box-shadow] duration-(--motion-duration-micro) placeholder:text-fg-muted focus-visible:outline-none focus:ring-1 focus:ring-inset",
     error ? "border-line-danger focus:ring-line-danger" : "border-line focus:border-line-accent focus:ring-line-accent",
     disabled && "cursor-not-allowed border-line-disabled bg-disabled text-fg-disabled",
   );
   return (
     <div>
       {label ? (
-        <label htmlFor={id} className={cx("mb-1 block text-body-strong text-fg", labelHidden && "sr-only")}>
+        <label htmlFor={id} className={cx("mb-1 block text-body-strong", disabled ? "text-fg-disabled" : "text-fg", labelHidden && "sr-only")}>
           {label}
           {required ? (
-            <span aria-hidden="true" className="ml-1 text-fg-danger">
+            <span aria-hidden="true" className="ml-1">
               *
             </span>
           ) : null}
@@ -103,7 +103,7 @@ const TextInput = forwardRef<HTMLInputElement, Props>(function TextInput(
         />
       ) : (
         <span className="relative block">
-          {search ? <Icon name="search" size={20} className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-fg-muted" /> : null}
+          {search ? <Icon name="search" size={16} className="pointer-events-none absolute top-1/2 left-2 -translate-y-1/2 text-fg-muted" /> : null}
           <input
             ref={ref}
             id={id}
@@ -133,17 +133,17 @@ const TextInput = forwardRef<HTMLInputElement, Props>(function TextInput(
                 onEnter();
               }
             }}
-            className={cx(field, "min-h-control", search && "pl-10", code && "text-center text-title-medium tracking-widest")}
+            className={cx(field, "min-h-control", search && "pl-8", code && "text-center text-title-medium tracking-widest")}
           />
         </span>
       )}
       {error ? (
-        <p id={messageId} role="alert" className="mt-1 flex items-start gap-1 text-caption font-semibold text-fg-danger">
+        <p id={messageId} className="mt-1 flex items-start gap-1 text-caption leading-4 font-semibold text-fg-danger">
           <Icon name="alert" size={12} className="mt-0.5 shrink-0" />
           {error}
         </p>
       ) : hint ? (
-        <p id={messageId} className="mt-1 text-caption text-fg-muted">
+        <p id={messageId} className={cx("mt-1 text-caption", disabled ? "text-fg-disabled" : "text-fg-muted")}>
           {hint}
         </p>
       ) : null}

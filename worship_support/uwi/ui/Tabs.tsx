@@ -24,9 +24,10 @@ export default function Tabs<T extends string>({
     buttons.current[next]?.focus();
   };
   return (
-    <div role="tablist" aria-label={label} className="flex gap-1 rounded-control border border-line bg-control p-0.5">
+    <div role="tablist" aria-label={label} className="flex h-control rounded-control border border-line bg-track text-body">
       {tabs.map((tab, index) => {
         const active = tab.value === value;
+        const divider = index < tabs.length - 1 && !active && tabs[index + 1].value !== value;
         return (
           <button
             key={tab.value}
@@ -41,20 +42,24 @@ export default function Tabs<T extends string>({
             tabIndex={active ? 0 : -1}
             onClick={() => onChange(tab.value)}
             onKeyDown={(event) => {
-              if (event.key === "ArrowRight") {
-                event.preventDefault();
-                move(index + 1);
-              } else if (event.key === "ArrowLeft") {
-                event.preventDefault();
-                move(index - 1);
-              }
+              const next = { ArrowRight: index + 1, ArrowLeft: index - 1, Home: 0, End: tabs.length - 1 }[event.key];
+              if (next === undefined) return;
+              event.preventDefault();
+              move(next);
             }}
             className={cx(
-              "press min-h-control-compact flex-1 rounded-control px-3 text-body font-medium transition-colors duration-(--motion-duration-micro)",
-              active ? "border border-line-emphasis bg-canvas text-fg shadow-button" : "border border-transparent text-fg-muted hover:bg-transparent-hover hover:text-fg",
+              "group press touch-target relative -my-px flex-1 rounded-control not-last:mr-px",
+              active ? "border border-line bg-knob px-3 font-semibold text-fg" : "p-1 text-fg",
+              divider && "after:absolute after:inset-y-2 after:-right-0.5 after:w-px after:bg-line",
             )}
           >
-            {tab.label}
+            {active ? (
+              tab.label
+            ) : (
+              <span className="flex h-full items-center justify-center rounded-segment px-2 transition-colors duration-(--motion-duration-short) ease-(--motion-easing-move) group-hover:bg-track-hover group-active:bg-track-active">
+                {tab.label}
+              </span>
+            )}
           </button>
         );
       })}

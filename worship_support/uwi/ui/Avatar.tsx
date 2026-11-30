@@ -2,11 +2,11 @@ import { cx } from "@/lib/cx";
 
 type Size = 16 | 20 | 24 | 28 | 32 | 40 | 48 | 64;
 
-export default function Avatar({ size = 40, className }: { size?: Size; className?: string }) {
+export default function Avatar({ size = 20, className }: { size?: Size; className?: string }) {
   return (
     <span
       aria-hidden="true"
-      className={cx("block shrink-0 overflow-hidden rounded-full bg-line-emphasis text-canvas", className)}
+      className={cx("block shrink-0 overflow-hidden rounded-full bg-line-emphasis text-canvas ring-1 ring-line-translucent", className)}
       style={{ width: size, height: size }}
     >
       <svg viewBox="0 0 24 24" width={size} height={size} fill="currentColor">

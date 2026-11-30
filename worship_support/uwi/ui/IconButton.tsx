@@ -24,14 +24,14 @@ const IconButton = forwardRef<HTMLButtonElement, Props>(function IconButton(
   ref,
 ) {
   const classes = cx(
-    "press touch-target relative inline-flex size-icon-button shrink-0 items-center justify-center rounded-control text-fg-muted transition-colors duration-(--motion-duration-micro) hover:bg-transparent-hover hover:text-fg active:bg-transparent-active",
-    disabled && "cursor-not-allowed text-fg-disabled hover:bg-transparent",
+    "press touch-target relative inline-flex size-icon-button shrink-0 items-center justify-center rounded-control border border-transparent transition-colors duration-(--motion-duration-micro)",
+    disabled ? "cursor-not-allowed text-fg-disabled" : "text-fg-muted hover:bg-transparent-hover active:bg-transparent-active",
     className,
   );
   if (href) {
     return (
       <Link href={href} aria-label={label} title={label} className={classes}>
-        <Icon name={icon} />
+        <Icon name={icon} size={16} />
         {children}
       </Link>
     );
@@ -49,7 +49,7 @@ const IconButton = forwardRef<HTMLButtonElement, Props>(function IconButton(
       onClick={onClick}
       className={classes}
     >
-      <Icon name={icon} />
+      <Icon name={icon} size={16} />
       {children}
     </button>
   );

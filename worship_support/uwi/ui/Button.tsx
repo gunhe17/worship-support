@@ -8,23 +8,23 @@ export type Variant = "primary" | "default" | "invisible" | "danger" | "link";
 type Size = "medium" | "small";
 
 const variants: Record<Variant, string> = {
-  primary: "border border-line-translucent bg-accent text-on-emphasis hover:bg-accent-hover active:bg-accent-active",
-  default: "border border-line bg-control text-fg shadow-button hover:bg-control-hover active:bg-control-active",
-  invisible: "border border-transparent bg-transparent text-fg hover:bg-transparent-hover active:bg-transparent-active",
-  danger: "border border-line bg-control text-danger-button shadow-button hover:border-line-translucent hover:bg-danger-hover hover:text-on-emphasis active:bg-danger-active active:text-on-emphasis",
-  link: "bg-transparent text-fg-accent hover:underline underline-offset-4",
+  primary: "border border-line-translucent bg-accent text-on-emphasis shadow-resting hover:bg-accent-hover active:bg-accent-active active:shadow-primary-selected",
+  default: "border border-line bg-control text-fg-control shadow-button hover:bg-control-hover active:bg-control-active",
+  invisible: "border border-transparent bg-transparent text-fg-control hover:bg-transparent-hover active:bg-transparent-active",
+  danger: "border border-line bg-control text-danger-button shadow-button hover:border-line-translucent hover:bg-danger-hover hover:text-on-emphasis hover:shadow-resting active:border-line-translucent active:bg-danger-active active:text-on-emphasis active:shadow-danger-selected",
+  link: "rounded-none bg-transparent text-fg-accent hover:underline underline-offset-2",
 };
 
 const sizes: Record<Size, string> = {
-  medium: "min-h-control px-(--density-control-padding) text-body",
-  small: "min-h-control-compact px-(--density-compact-padding) text-(length:--density-compact-text)",
+  medium: "min-h-control gap-2 px-(--control-medium-paddingInline-normal) text-body",
+  small: "min-h-control-compact gap-1 px-(--control-small-paddingInline-condensed) text-(length:--text-body-size-small) leading-(--text-body-lineHeight-small)",
 };
 
 const off: Record<Variant, string> = {
-  primary: "border border-line-disabled bg-disabled text-fg-disabled",
+  primary: "border border-primary-disabled bg-primary-disabled text-primary-fg-disabled",
   default: "border border-line-disabled bg-disabled text-fg-disabled",
   invisible: "border border-transparent bg-transparent text-fg-disabled",
-  danger: "border border-line-disabled bg-disabled text-fg-disabled",
+  danger: "border border-line-disabled bg-disabled text-danger-button-disabled",
   link: "bg-transparent text-fg-disabled",
 };
 
@@ -60,9 +60,9 @@ export default function Button({
   autoFocus?: boolean;
 }) {
   const classes = cx(
-    "press touch-target inline-flex shrink-0 items-center justify-center gap-2 rounded-control font-medium whitespace-nowrap transition-[color,background-color,border-color,box-shadow] duration-(--motion-duration-micro)",
-    variant === "link" ? "min-h-touch px-1 text-body" : sizes[size],
-    busy ? cx(variants[variant], "cursor-progress") : disabled ? cx(off[variant], "cursor-not-allowed") : variants[variant],
+    "press touch-target inline-flex shrink-0 items-center justify-center rounded-control font-medium whitespace-nowrap transition-[color,background-color,border-color,box-shadow] duration-(--motion-duration-micro)",
+    variant === "link" ? "min-h-touch gap-2 px-0 text-body" : sizes[size],
+    busy ? variants[variant] : disabled ? cx(off[variant], "cursor-not-allowed") : variants[variant],
     full && "w-full",
     className,
   );

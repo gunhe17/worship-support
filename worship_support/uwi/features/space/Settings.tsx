@@ -348,7 +348,7 @@ export default function Settings() {
                   <span className="flex min-w-0 flex-1 items-center gap-2 text-body text-fg">
                     <Name name={member.person?.name ?? ""} email={member.person?.email} duplicate={dup.has(member.person?.name ?? "")} />
                   </span>
-                  <Check checked={successor?.id === member.id} />
+                  <Check radio checked={successor?.id === member.id} />
                 </button>
               </li>
             ))}

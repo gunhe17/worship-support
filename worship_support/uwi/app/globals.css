@@ -56,6 +56,15 @@
   --color-line-danger: var(--borderColor-danger-emphasis);
   --color-danger-hover: var(--button-danger-bgColor-hover);
   --color-danger-button: var(--button-danger-fgColor-rest);
+  --color-danger-button-disabled: var(--button-danger-fgColor-disabled);
+  --color-fg-control: var(--control-fgColor-rest);
+  --color-track: var(--controlTrack-bgColor-rest);
+  --color-success-emphasis: var(--bgColor-success-emphasis);
+  --color-track-hover: var(--controlTrack-bgColor-hover);
+  --color-track-active: var(--controlTrack-bgColor-active);
+  --color-knob: var(--controlKnob-bgColor-rest);
+  --color-primary-disabled: var(--button-primary-bgColor-disabled);
+  --color-primary-fg-disabled: var(--button-primary-fgColor-disabled);
   --color-line-accent-muted: var(--borderColor-accent-muted);
   --color-line-success-muted: var(--borderColor-success-muted);
   --color-line-danger-muted: var(--borderColor-danger-muted);
@@ -102,17 +111,21 @@
   --text-display--font-weight: var(--base-text-weight-medium);
 
   --radius-*: initial;
-  --radius-xs: var(--shape-xs);
-  --radius-sm: var(--shape-sm);
-  --radius-md: var(--shape-md);
-  --radius-lg: var(--shape-lg);
-  --radius-xl: var(--shape-xl);
-  --radius-control: var(--shape-control);
+  --radius-xs: var(--borderRadius-small);
+  --radius-sm: var(--borderRadius-medium);
+  --radius-md: var(--borderRadius-medium);
+  --radius-lg: var(--borderRadius-large);
+  --radius-xl: var(--borderRadius-large);
+  --radius-control: var(--borderRadius-medium);
   --radius-small: var(--borderRadius-small);
+  --radius-segment: calc(var(--borderRadius-medium) - 2px);
 
   --shadow-*: initial;
   --shadow-resting: var(--shadow-resting-small);
   --shadow-button: var(--button-default-shadow-resting);
+  --shadow-inset: var(--shadow-inset);
+  --shadow-primary-selected: var(--button-primary-shadow-selected);
+  --shadow-danger-selected: var(--button-danger-shadow-selected);
   --shadow-floating-small: var(--shadow-floating-small);
   --shadow-floating: var(--shadow-floating-medium);
   --shadow-floating-large: var(--shadow-floating-large);
@@ -124,10 +137,10 @@
   --animate-*: initial;
 
   --spacing: var(--base-size-4);
-  --spacing-control: var(--density-control);
-  --spacing-control-compact: var(--density-control-compact);
-  --spacing-icon-button: var(--density-icon-button);
-  --spacing-row: var(--density-row);
+  --spacing-control: var(--control-medium-size);
+  --spacing-control-compact: var(--control-small-size);
+  --spacing-icon-button: var(--control-medium-size);
+  --spacing-row: var(--control-xlarge-size);
   --spacing-header: var(--layout-header);
   --spacing-sidebar: var(--layout-sidebar);
   --spacing-sidebar-collapsed: var(--layout-sidebar-collapsed);

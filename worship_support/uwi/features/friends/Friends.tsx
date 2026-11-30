@@ -96,7 +96,7 @@ export default function Friends() {
                   key={row.pair_id}
                   onOpenPerson={() => open(row.user_id, row.person)}
                   label={`${row.person?.name ?? ""} 프로필 보기`}
-                  avatar={<Avatar />}
+                  avatar={<Avatar size={40} />}
                   name={<span className="truncate">{row.person?.name ?? ""}</span>}
                   sub={row.person?.email}
                   detail={<Spaces row={row} />}
@@ -130,7 +130,7 @@ export default function Friends() {
                     rowKey={row.pair_id}
                     onOpen={() => open(row.user_id, row.person)}
                     label={`${row.person?.name ?? ""} 프로필 보기`}
-                    avatar={<Avatar />}
+                    avatar={<Avatar size={40} />}
                     name={<span className="truncate">{row.person?.name ?? ""}</span>}
                     sub={row.person?.email}
                     detail={<Spaces row={row} />}
@@ -150,7 +150,7 @@ export default function Friends() {
                   key={row.pair_id}
                   onOpenPerson={() => open(row.user_id, row.person)}
                   label={`${row.person?.name ?? ""} 프로필 보기`}
-                  avatar={<Avatar />}
+                  avatar={<Avatar size={40} />}
                   name={<span className="truncate">{row.person?.name ?? ""}</span>}
                   sub={row.person?.email}
                   detail={<Spaces row={row} />}
@@ -187,7 +187,7 @@ export default function Friends() {
                       key={row.id}
                       onOpenPerson={() => open(row.user_id, row.person)}
                       label={`${row.person?.name ?? ""} 프로필 보기`}
-                      avatar={<Avatar />}
+                      avatar={<Avatar size={40} />}
                       name={row.person?.name ?? ""}
                       actions={
                         <Button variant="invisible" size="small" onClick={() => unblock(row)}>

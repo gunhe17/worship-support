@@ -177,6 +177,34 @@
 - 산출물: `~/Downloads/Worship_DesignSystem/after/`(캡처 72장), 최종 점검 기록(6절)
 - 완료 기준: 0절 여덟 개 모두 참.
 
+### 9단계. 부품 원본 대조 (11/30 성진 요청)
+
+- 범위: `ui/` 부품 전부와 그 부품이 쓰는 토큰. 원본은 `design-references/primer/react/packages/react/src/<부품>/`(`*.module.css`, `*.tsx`, `*.docs.json`), 값은 `primitives-dist-11.10.0/css`.
+- 대조 항목: 크기·간격·글자·모서리·테두리, 상태(평소·올림·누름·포커스·비활성·처리 중·오류)별 색, 역할·aria·키보드 동작.
+- 완료 기준: 모든 차이가 "같음"으로 고쳐졌거나 design-system.md에 근거가 있다. 근거 없는 차이 0. 점검 스크립트 위반 0, 동작 점검 7개 PASS, 화면 캡처 확인. 대조하지 못한 항목은 이유와 함께 따로 적는다.
+- 우선순위: 정확성·누락 없음이 속도·토큰보다 먼저.
+
+- [ ] Button
+- [ ] IconButton
+- [ ] TextInput
+- [ ] Check
+- [ ] Tabs
+- [ ] Label·CounterLabel·AdminBadge
+- [ ] Avatar
+- [ ] Icon·Crown
+- [ ] Dialog
+- [ ] Popup
+- [ ] Popover
+- [ ] ListRow
+- [ ] PeopleRows
+- [ ] LeaveGuard·useFocusTrap
+- [ ] Banner
+- [ ] InlineMessage
+- [ ] Announcer
+- [ ] State
+- [ ] Skeleton
+- [ ] Page·PageHeader·Panel·Surface·SectionHead
+
 ## 4. 일정 (예상)
 
 - 11/27(금): 1·2단계

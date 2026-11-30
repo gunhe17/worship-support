@@ -262,7 +262,7 @@ function MemberRow({ member, onSelect }: { member: Member; onSelect: (member: Me
       onOpen={() => onSelect(member)}
       rowKey={member.id}
       label={`${name}${member.role === "MANAGER" ? ", 관리자" : ""}${member.me ? ", 나" : ""} 프로필 보기`}
-      avatar={<Avatar />}
+      avatar={<Avatar size={40} />}
       name={
         <>
           <span className="truncate">{name}</span>

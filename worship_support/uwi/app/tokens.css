@@ -17,6 +17,7 @@
   --bgColor-accent-emphasis: hsl(var(--brand-h) var(--brand-s) var(--brand-l));
   --bgColor-accent-muted: hsl(var(--brand-h) 90% 96%);
   --bgColor-success-muted: #dafbe1;
+  --bgColor-success-emphasis: #1f883d;
   --bgColor-danger-emphasis: #cf222e;
   --bgColor-danger-muted: #ffebe9;
   --bgColor-attention-muted: #fff8c5;
@@ -45,6 +46,17 @@
   --borderColor-danger-muted: #ff818266;
   --borderColor-attention-muted: #d4a72c66;
   --button-default-shadow-resting: 0 1px 0 0 #1f23280a;
+  --control-fgColor-rest: #25292e;
+  --shadow-inset: inset 0 1px 0 0 #1f23280a;
+  --controlTrack-bgColor-rest: #e6eaef;
+  --controlTrack-bgColor-hover: #e0e6eb;
+  --controlTrack-bgColor-active: #dae0e7;
+  --controlKnob-bgColor-rest: #ffffff;
+  --button-primary-shadow-selected: inset 0 1px 0 0 hsl(var(--brand-h) 100% 9% / 0.3);
+  --button-primary-bgColor-disabled: hsl(var(--brand-h) 74% 80%);
+  --button-primary-fgColor-disabled: #ffffffcc;
+  --button-danger-shadow-selected: inset 0 1px 0 0 #4c001433;
+  --button-danger-fgColor-disabled: #d1242f80;
   --button-danger-bgColor-hover: #cf222e;
   --button-danger-fgColor-rest: var(--fgColor-danger);
   --button-danger-bgColor-active: #a40e26;
@@ -85,24 +97,16 @@
   --control-xlarge-size: 48px;
   --control-minTarget-coarse: 44px;
 
-  --density-control: var(--control-medium-size);
-  --density-control-compact: var(--control-small-size);
-  --density-icon-button: var(--control-medium-size);
-  --density-row: var(--control-xlarge-size);
-  --density-control-padding: 12px;
-  --density-compact-padding: 8px;
-  --density-compact-text: 12px;
+  --control-medium-paddingInline-normal: 12px;
+  --control-small-paddingInline-condensed: 8px;
+  --control-small-gap: 4px;
+  --text-body-size-small: 12px;
+  --text-body-lineHeight-small: 1.625;
 
   --borderRadius-small: 3px;
   --borderRadius-medium: 6px;
   --borderRadius-large: 12px;
   --borderRadius-full: 9999px;
-  --shape-xs: var(--borderRadius-small);
-  --shape-sm: var(--borderRadius-medium);
-  --shape-md: var(--borderRadius-medium);
-  --shape-lg: var(--borderRadius-large);
-  --shape-xl: var(--borderRadius-large);
-  --shape-control: var(--borderRadius-medium);
 
   --motion-duration-micro: 100ms;
   --motion-duration-short: 200ms;
@@ -165,6 +169,7 @@
   --bgColor-neutral-muted: #656c7633;
   --bgColor-accent-muted: hsl(var(--brand-h) 45% 18%);
   --bgColor-success-muted: #2ea04326;
+  --bgColor-success-emphasis: #238636;
   --bgColor-danger-emphasis: #da3633;
   --bgColor-danger-muted: #f851491a;
   --bgColor-attention-muted: #bb800926;
@@ -193,6 +198,17 @@
   --borderColor-danger-muted: #f8514966;
   --borderColor-attention-muted: #bb800966;
   --button-default-shadow-resting: 0 0 0 0 #00000000;
+  --control-fgColor-rest: var(--fgColor-default);
+  --shadow-inset: inset 0 1px 0 0 #0104093d;
+  --controlTrack-bgColor-rest: #010409;
+  --controlTrack-bgColor-hover: #2a313c;
+  --controlTrack-bgColor-active: #2f3742;
+  --controlKnob-bgColor-rest: #262c36;
+  --button-primary-shadow-selected: 0 0 0 0 #00000000;
+  --button-primary-bgColor-disabled: hsl(var(--brand-h) 60% 22%);
+  --button-primary-fgColor-disabled: #ffffff66;
+  --button-danger-shadow-selected: 0 0 0 0 #00000000;
+  --button-danger-fgColor-disabled: #f8514980;
   --button-danger-bgColor-hover: #b62324;
   --button-danger-fgColor-rest: #fa5e55;
   --button-danger-bgColor-active: #da3633;
