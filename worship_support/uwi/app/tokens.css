@@ -108,9 +108,9 @@
   --motion-duration-short: 200ms;
   --motion-duration-medium: 300ms;
   --motion-duration-long: 500ms;
-  --motion-easing-enter: cubic-bezier(0, 0, 0.58, 1);
-  --motion-easing-exit: cubic-bezier(0.42, 0, 1, 1);
-  --motion-easing-move: cubic-bezier(0.42, 0, 0.58, 1);
+  --motion-easing-enter: cubic-bezier(0.3, 0.8, 0.6, 1);
+  --motion-easing-exit: cubic-bezier(0.7, 0.1, 0.75, 0.9);
+  --motion-easing-move: cubic-bezier(0.6, 0, 0.2, 1);
   --loading-delay: 1000ms;
 
   --layout-header: 64px;

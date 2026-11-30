@@ -93,8 +93,8 @@ Primer와 다르게 할 수 있는 근거는 다섯뿐이다.
 
 ### 4.5 움직임
 
-- 길이 — 따름. Primer는 100(올림)·200(상태 바뀜·나감)·300(들어옴)·500이다. 지금 100·160·220을 맞춘다.
-- 곡선 — 따름. 들어올 때 ease-out, 나갈 때 ease-in, 자리 이동은 ease-in-out.
+- 길이 — 따름. Primer 값 그대로 100(올림)·200(상태 바뀜·나감)·300(들어옴)·500.
+- 곡선 — 따름. Primer 값 그대로 들어옴 easeOut `cubic-bezier(0.3, 0.8, 0.6, 1)`, 나감 easeIn `cubic-bezier(0.7, 0.1, 0.75, 0.9)`, 이동 easeInOut `cubic-bezier(0.6, 0, 0.2, 1)`. 출처 `design-references/primer/primitives-dist-11.10.0/css/base/motion/motion.css`. 11/30 정정: 그 전 값은 Primer가 아니라 CSS 기본 곡선이었다.
 
 ### 4.6 부품과 패턴
 
