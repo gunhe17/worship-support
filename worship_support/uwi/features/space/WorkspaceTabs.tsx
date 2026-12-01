@@ -45,6 +45,7 @@ export default function WorkspaceTabs() {
     { href: `/space/documents?id=${id}`, icon: "doc", label: "문서", active: path === "/space/documents" },
     { href: null, icon: "blocks", label: "블록", active: false },
     { href: `/space/manage?id=${id}`, icon: "members", label: "구성원", count: detail?.member_count, active: path === "/space/manage" },
+    { href: `/space/positions?id=${id}`, icon: "people", label: "직분", active: path === "/space/positions" },
     manager
       ? { href: `/space/settings?id=${id}`, icon: "settings", label: "설정", active: path === "/space/settings" || path === "/space/participation" }
       : { href: `/space/participation?id=${id}`, icon: "userCheck", label: "내 참여", active: path === "/space/participation" },
@@ -56,7 +57,7 @@ export default function WorkspaceTabs() {
         <WorkspaceSwitcher id={id} />
       </div>
       <nav aria-label="워크스페이스 메뉴" className="-mx-1 border-b border-line">
-        <ul className="grid grid-cols-4 gap-1 px-1 md:flex md:w-max">
+        <ul className="grid grid-cols-5 gap-1 px-1 md:flex md:w-max">
           {tabs.map((tab) => (
             <li key={tab.label}>
               {tab.href ? (

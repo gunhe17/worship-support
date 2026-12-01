@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 
 import DocumentRow from "@/features/space/DocumentRow";
 import NewDocumentDialog from "@/features/space/NewDocumentDialog";
+import ShareDialog from "@/features/space/ShareDialog";
 import Unavailable from "@/features/space/Unavailable";
 import { api, type Doc, type SpaceDetail } from "@/lib/api";
 import { on } from "@/lib/events";
@@ -24,6 +25,7 @@ export default function Documents() {
   const params = useSearchParams();
   const id = params.get("id") ?? "";
   const [creating, setCreating] = useState(false);
+  const [sharing, setSharing] = useState<Doc | null>(null);
   const { data, error, loading, reload } = useLoad<Data>(async () => {
     const [space, docs] = await Promise.all([api.workspace(id), api.documents(id)]);
     return { space, docs };
@@ -62,10 +64,11 @@ export default function Documents() {
       {data && docs.length > 0 ? (
         <Surface list className="enter-fade">
           {docs.map((doc) => (
-            <DocumentRow key={doc.id} doc={doc} />
+            <DocumentRow key={doc.id} doc={doc} onShare={() => setSharing(doc)} />
           ))}
         </Surface>
       ) : null}
+      <ShareDialog open={sharing !== null} onClose={() => setSharing(null)} doc={sharing} workspaceId={id} />
       {data ? (
         <NewDocumentDialog open={creating} onClose={() => setCreating(false)} workspace={{ id, name: data.space.name }} onCreated={() => void reload()} />
       ) : null}

@@ -14,7 +14,7 @@ import { api, warm, type Me } from "@/lib/api";
 import { cx } from "@/lib/cx";
 import { on } from "@/lib/events";
 
-const bare = ["/login"];
+const bare = ["/login", "/signup"];
 const COLLAPSED_KEY = "worship:sidebar-collapsed";
 
 export default function Shell({ children }: { children: React.ReactNode }) {
@@ -23,7 +23,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const handler = () => {
-      if (window.location.pathname.startsWith("/login")) return;
+      if (["/login", "/signup"].some((prefix) => window.location.pathname.startsWith(prefix))) return;
       const next = encodeURIComponent(window.location.pathname + window.location.search);
       router.replace(`/login?next=${next}`);
     };

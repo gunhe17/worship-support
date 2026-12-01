@@ -19,7 +19,6 @@ export default function Login() {
   const [name, setName] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const [pending, setPending] = useState<string | null>(null);
 
   useEffect(() => {
     api.developAvailable().then(setDevelop);
@@ -58,12 +57,12 @@ export default function Login() {
           <p className="text-login-brand tracking-tight text-fg lg:hidden">Worship</p>
           <div className="mt-6 rounded-login border border-line bg-canvas p-6 shadow-login md:p-8 lg:mt-0">
             <h1 className="text-login-title tracking-tight text-fg">시작하기</h1>
-            <p className="mt-1.5 text-body text-fg-muted">Google 또는 카카오 계정으로 바로 시작해요</p>
+            <p className="mt-1.5 text-body text-fg-muted">Google·카카오·Apple 계정으로 바로 시작해요</p>
 
             <div className="mt-7 flex flex-col gap-2.5">
               <button
                 type="button"
-                onClick={() => setPending("Google")}
+                onClick={() => window.location.assign("/signup?provider=Google")}
                 className="flex min-h-login-control w-full items-center justify-center gap-2.5 rounded-full border border-line bg-canvas px-5 text-body-strong text-fg shadow-login transition-[border-color] duration-(--motion-duration-micro) hover:border-line-emphasis"
               >
                 <GoogleMark />
@@ -71,20 +70,22 @@ export default function Login() {
               </button>
               <button
                 type="button"
-                onClick={() => setPending("카카오")}
+                onClick={() => window.location.assign("/signup?provider=카카오")}
                 className="flex min-h-login-control w-full items-center justify-center gap-2.5 rounded-full bg-kakao px-5 text-body-strong text-kakao-fg transition-[filter] duration-(--motion-duration-micro) hover:brightness-95"
               >
                 <KakaoMark />
                 카카오로 계속하기
               </button>
+              <button
+                type="button"
+                onClick={() => window.location.assign("/signup?provider=Apple")}
+                className="flex min-h-login-control w-full items-center justify-center gap-2.5 rounded-full bg-fg px-5 text-body-strong text-canvas transition-[filter] duration-(--motion-duration-micro) hover:brightness-125"
+              >
+                <AppleMark />
+                Apple로 계속하기
+              </button>
             </div>
 
-            {pending ? (
-              <p role="status" className="enter-fade mt-4 flex items-start gap-2 rounded-sm bg-canvas-inset px-3.5 py-3 text-login-label font-normal text-fg-muted">
-                <Icon name="info" size={18} className="mt-px shrink-0 text-fg-accent" />
-                {pending} 로그인은 준비 중이에요.{develop ? " 지금은 아래 개발용 로그인을 써 주세요." : ""}
-              </p>
-            ) : null}
 
             {develop ? (
               <details className="group mt-7 border-t border-line pt-5">
@@ -133,6 +134,14 @@ function KakaoMark() {
   return (
     <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
       <path fill="currentColor" d="M12 3C6.48 3 2 6.5 2 10.82c0 2.8 1.88 5.25 4.7 6.63-.2.76-.74 2.75-.85 3.18-.13.53.2.52.41.38.17-.11 2.67-1.81 3.75-2.55.65.1 1.31.15 1.99.15 5.52 0 10-3.5 10-7.79S17.52 3 12 3z" />
+    </svg>
+  );
+}
+
+function AppleMark() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+      <path fill="currentColor" d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.19-1.73-1.36-.14-2.65.8-3.34.8-.69 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.19-1.54 2.67-.39 6.62 1.11 8.79.73 1.06 1.6 2.25 2.75 2.21 1.1-.04 1.52-.71 2.85-.71 1.33 0 1.71.71 2.88.69 1.19-.02 1.94-1.08 2.67-2.15.84-1.23 1.19-2.42 1.21-2.48-.03-.01-2.32-.89-2.33-3.54zM14.17 6.13c.61-.74 1.02-1.76.91-2.78-.88.04-1.94.59-2.57 1.32-.56.65-1.06 1.69-.93 2.69.98.08 1.98-.5 2.59-1.23z" />
     </svg>
   );
 }
