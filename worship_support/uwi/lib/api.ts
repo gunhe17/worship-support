@@ -97,7 +97,10 @@ export type Preview = {
   already_member: boolean;
 };
 
-export type Doc = { id: string; name: string; visibility: "OPEN" | "RESTRICTED"; my_role: string | null; owner_name: string | null; updated_at: string; locked: boolean };
+export type Doc =
+  | { id: string; name: string; locked: true }
+  | { id: string; name: string; visibility: "OPEN" | "RESTRICTED"; my_role: string | null; owner_name: string | null; updated_at: string; locked: false };
+export type PreservedAccess = { removed: boolean; documents: Array<{ name: string; role: "EDITOR" | "VIEWER" }>; groups: string[] };
 
 export type Group = { id: string; name: string; member_count: number };
 
@@ -201,7 +204,7 @@ export const api = {
   transfer: (id: string, member_id: string) => call<object>("POST", `/workspaces/${id}/transfer`, { member_id }),
   leave: (id: string) => call<object>("POST", `/workspaces/${id}/leave`),
   members: (id: string) => call<Member[]>("GET", `/workspaces/${id}/members`),
-  restoreMember: (member_id: string) => call<{ groups: number; grants: number }>("POST", "/members/restore", { member_id }),
+  memberAccess: (workspace: string, user_id: string) => call<PreservedAccess>("GET", `/workspaces/${workspace}/members/access?user_id=${encodeURIComponent(user_id)}`),
   removeMember: (id: string, member_id: string) => call<object>("POST", `/workspaces/${id}/members/remove`, { member_id }),
   documents: (id: string) => call<Doc[]>("GET", `/workspaces/${id}/documents`),
   createDocument: (id: string, name: string) => call<{ id: string; name: string }>("POST", `/workspaces/${id}/documents`, { name }),

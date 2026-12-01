@@ -53,7 +53,7 @@ server.router(
     Router(path="/api/account/withdraw", methods=["POST"], endpoint=account.post_withdraw)
 )
 server.router(
-    Router(path="/api/members/restore", methods=["POST"], endpoint=workspace.post_restore_member)
+    Router(path="/api/workspaces/{workspace_id}/members/access", methods=["GET"], endpoint=workspace.get_member_access)
 )
 server.router(
     Router(path="/api/workspaces", methods=["GET"], endpoint=workspace.get_search)

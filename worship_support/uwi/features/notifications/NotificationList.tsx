@@ -54,7 +54,6 @@ export default function NotificationList({
   compact?: boolean;
 }) {
   const [busy, setBusy] = useState<string | null>(null);
-  const [restored, setRestored] = useState<Set<string>>(new Set());
   const [confirm, setConfirm] = useState<Confirm | null>(null);
   const [invites, setInvites] = useState<Map<string, string>>(new Map());
   const [person, setPerson] = useState<Person | null>(null);
@@ -117,13 +116,6 @@ export default function NotificationList({
     });
   };
 
-  const restore = (notice: Notice) =>
-    act(notice, async () => {
-      const found = await api.restoreMember(notice.target_id!);
-      setRestored((current) => new Set(current).add(notice.id));
-      flash(`이전 권한을 되살렸어요 · 그룹 ${found.groups}개 · 문서 ${found.grants}개`);
-    });
-
   return (
     <>
       <ul className={cx("divide-y divide-line", compact ? "" : "overflow-hidden rounded-md border border-line bg-canvas")}>
@@ -171,18 +163,6 @@ export default function NotificationList({
                     <Button variant="primary" size="small" onClick={() => invite(notice, "accept")}>
                       참여하기
                     </Button>
-                  </div>
-                ) : null}
-                {notice.kind === "MEMBER_RETURNED" && !restored.has(notice.id) ? (
-                  <div className="mt-3">
-                    <Button variant="default" size="small" busy={busy === notice.id} busyLabel="되살리는 중" onClick={() => restore(notice)}>
-                      이전 권한 되살리기
-                    </Button>
-                  </div>
-                ) : null}
-                {restored.has(notice.id) ? (
-                  <div className="mt-2">
-                    <Label tone="success">권한 되살림</Label>
                   </div>
                 ) : null}
                 {done ? (

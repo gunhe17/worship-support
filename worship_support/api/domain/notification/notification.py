@@ -76,8 +76,8 @@ class Notification(CoreEntity):
 
     @classmethod
     @typecheck
-    def member_returned(cls, *, recipient_user_id: UUID, actor_user_id: UUID, actor_name: str, workspace_name: str, member_id: UUID) -> "Notification":
-        return cls._of(recipient_user_id, "MEMBER_RETURNED", actor_user_id, "workspace_member", member_id, f"{actor_name}님이 {workspace_name} 워크스페이스에 다시 들어왔어요")
+    def member_returned(cls, *, recipient_user_id: UUID, actor_user_id: UUID, actor_name: str, workspace_name: str, member_id: UUID, access: dict) -> "Notification":
+        return cls._of(recipient_user_id, "MEMBER_RETURNED", actor_user_id, "workspace_member", member_id, _returned_text(actor_name=actor_name, workspace_name=workspace_name, access=access))
 
     @classmethod
     @typecheck
@@ -148,3 +148,21 @@ class Notification(CoreEntity):
                 self.read_at.to_datetime() if self.read_at else None
             ),
         }
+
+
+# #
+# text
+
+def _returned_text(*, actor_name: str, workspace_name: str, access: dict) -> str:
+    head = f"{actor_name}님이 {workspace_name} 워크스페이스에 다시 들어왔어요"
+    labels = {"EDITOR": "편집", "VIEWER": "보기"}
+    items = [f"문서 '{document['name']}' {labels[document['role']]}" for document in access["documents"]] + [f"그룹 '{group}'" for group in access["groups"]]
+    if not items:
+        return head
+    text = f"{head}. 이전 권한이 다시 살아났어요: "
+    for index, item in enumerate(items):
+        piece = item if index == 0 else f", {item}"
+        if len(text) + len(piece) + len(f" 외 {len(items) - index}개") > 500:
+            return f"{text} 외 {len(items) - index}개"
+        text += piece
+    return text

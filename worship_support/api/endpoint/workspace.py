@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from uuid import UUID
+
 from fastapi import Depends
 from starlette.responses import JSONResponse
 
@@ -9,7 +11,7 @@ from worship_support.api.usecase import document_search
 from worship_support.api.usecase import group_create
 from worship_support.api.usecase import group_search
 from worship_support.api.usecase import member_remove
-from worship_support.api.usecase import member_restore
+from worship_support.api.usecase import member_get_only_access
 from worship_support.api.usecase import member_search
 from worship_support.api.usecase import workspace_close
 from worship_support.api.usecase import workspace_create
@@ -126,6 +128,10 @@ async def post_document(body: document_create.Input, *, scope=Depends(behavior.r
     return JSONResponse(status_code=200, content=created.to_dict())
 
 
-async def post_restore_member(body: member_restore.Input, *, scope=Depends(behavior.request(AuthenticateAccount()))) -> JSONResponse:
-    restored = await member_restore.restore(session=scope.session, input=body, user_id=scope.user_id)
-    return JSONResponse(status_code=200, content=restored.to_dict())
+async def get_member_access(user_id: UUID, *, scope=Depends(behavior.request_workspace(AuthorizeManager()))) -> JSONResponse:
+    found = await member_get_only_access.get_only_access(
+        session=scope.session,
+        input=member_get_only_access.Input(user_id=user_id),
+        workspace_id=scope.workspace_id,
+    )
+    return JSONResponse(status_code=200, content=found.to_dict())

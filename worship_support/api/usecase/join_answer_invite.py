@@ -62,6 +62,7 @@ async def answer(*, session, input: Input, user_id: UUID) -> Output:
             user_id=user_id,
             path="invite",
             now=now,
+            issued_at=invite.created_at,
         )
         answered = invite.expire(at=Moment.from_datetime(now)) if already else invite.accept(at=Moment.from_datetime(now))
     else:

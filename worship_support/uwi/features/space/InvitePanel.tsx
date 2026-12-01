@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 
-import { api, type Friends, type InviteRow, type Member } from "@/lib/api";
+import { api, type Friends, type InviteRow, type Member, type PreservedAccess } from "@/lib/api";
 import { copy } from "@/lib/clipboard";
 import { cx } from "@/lib/cx";
 import { emit } from "@/lib/events";
@@ -19,7 +19,9 @@ import TextInput from "@/ui/TextInput";
 import InlineMessage, { type InlineTone } from "@/ui/InlineMessage";
 
 type Tab = "friend" | "email" | "link";
-type Pending = { title: string; detail?: string; action: string; danger?: boolean; run: () => Promise<void> };
+type Pending = { title: string; detail?: string; note?: string; returning?: Array<{ name: string; access: PreservedAccess }>; action: string; danger?: boolean; run: () => Promise<void> };
+
+const roleLabel = { EDITOR: "편집", VIEWER: "보기" } as const;
 
 export default function InvitePanel({
   workspace,
@@ -88,15 +90,24 @@ export default function InvitePanel({
     }
   };
 
-  const inviteFriends = () => {
+  const inviteFriends = async () => {
     if (picked.size === 0) {
       setMessage({ place: "friend", tone: "critical", text: "초대할 친구를 골라 주세요" });
       return;
     }
-    const names = candidates.filter((friend) => picked.has(friend.user_id)).map((friend) => friend.person!.name);
+    const chosen = candidates.filter((friend) => picked.has(friend.user_id));
+    let returning: Pending["returning"];
+    try {
+      const found = await Promise.all(chosen.map((friend) => api.memberAccess(workspace.id, friend.user_id)));
+      returning = chosen.flatMap((friend, index) => (found[index].removed ? [{ name: friend.person!.name, access: found[index] }] : []));
+    } catch (failure) {
+      setMessage({ place: "friend", tone: "critical", text: say(failure) });
+      return;
+    }
     ask({
       title: `${picked.size}명에게 초대를 보낼까요?`,
-      detail: names.join(", "),
+      detail: chosen.map((friend) => friend.person!.name).join(", "),
+      returning,
       action: "초대 보내기",
       run: async () => {
         await api.inviteFriends(workspace.id, [...picked]);
@@ -116,6 +127,7 @@ export default function InvitePanel({
     ask({
       title: `${value}에 초대 메일을 보낼까요?`,
       detail: `‘${workspace.name}’ 워크스페이스 초대 코드가 함께 가요`,
+      note: "이 워크스페이스에서 내보낸 사람이 이 초대로 돌아오면 이전 문서 권한과 그룹이 다시 살아나요. 어떤 권한이 살아났는지는 알림으로 알려 드려요.",
       action: "메일 보내기",
       run: async () => {
         await api.inviteEmails(workspace.id, [value]);
@@ -155,7 +167,32 @@ export default function InvitePanel({
         <div>
           <p className="text-title-small text-fg">{pending.title}</p>
           {pending.detail ? <p className="mt-2 text-body break-words text-fg-muted">{pending.detail}</p> : null}
+          {pending.note ? <p className="mt-2 text-body break-words text-fg-muted">{pending.note}</p> : null}
         </div>
+        {pending.returning && pending.returning.length > 0 ? (
+          <div className="flex flex-col gap-3 rounded-md border border-line-attention-muted bg-attention-muted p-4">
+            <p className="text-body-strong text-fg">내보낸 사람이 있어요. 초대를 받으면 이전 권한이 다시 살아나요</p>
+            {pending.returning.map((person) => (
+              <div key={person.name} className="text-body text-fg">
+                <p className="text-body-strong">{person.name}</p>
+                {person.access.documents.length === 0 && person.access.groups.length === 0 ? (
+                  <p className="text-fg-muted">다시 살아날 권한이 없어요</p>
+                ) : (
+                  <ul className="mt-1 flex flex-col gap-0.5">
+                    {person.access.documents.map((document) => (
+                      <li key={`document-${document.name}`}>
+                        문서 ‘{document.name}’ · {roleLabel[document.role]}
+                      </li>
+                    ))}
+                    {person.access.groups.map((group) => (
+                      <li key={`group-${group}`}>그룹 ‘{group}’</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            ))}
+          </div>
+        ) : null}
         {actionError ? (
           <p role="alert" className="flex items-start gap-2 text-body text-fg-danger">
             <Icon name="alert" size={20} className="shrink-0" />

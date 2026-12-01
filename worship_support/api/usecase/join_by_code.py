@@ -59,6 +59,7 @@ async def join(*, session, input: Input, user_id: UUID) -> Output:
         user_id=user_id,
         path="code",
         now=now,
+        issued_at=invite.created_at,
     )
 
     # persist

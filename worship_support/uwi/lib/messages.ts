@@ -4,6 +4,7 @@ const messages: Record<string, string> = {
   code_mismatch: "코드가 맞지 않아요. 초대 메일을 다시 확인해 주세요",
   invalid_format: "형식이 맞지 않아요. 다시 확인해 주세요",
   removed_member: "관리자에게 초대를 받아야 들어갈 수 있어요",
+  invite_before_removal: "내보내지기 전에 받은 초대라 쓸 수 없어요. 관리자에게 새 초대를 받아 주세요",
   link_unusable: "쓸 수 없는 링크예요. 관리자에게 새 링크를 받아 주세요",
   workspace_closed: "삭제된 워크스페이스예요",
   already_member: "이미 참여한 워크스페이스예요",

@@ -83,6 +83,10 @@ _CATALOG = {
         Locale.KO: "관리자에게 초대를 받아야 합니다",
         Locale.EN: "you need an invitation from the manager",
     },
+    "invite_before_removal": {
+        Locale.KO: "내보내지기 전에 받은 초대는 쓸 수 없습니다",
+        Locale.EN: "an invitation sent before removal can no longer be used",
+    },
     "invite_closed": {
         Locale.KO: "이미 답했거나 기한이 지난 초대입니다",
         Locale.EN: "the invitation was already answered or has expired",
