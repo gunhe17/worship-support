@@ -41,9 +41,9 @@ export default function Login() {
   return (
     <main className="grid min-h-dvh lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
       <section aria-hidden="true" className="night-scope brand-night relative hidden overflow-hidden p-12 lg:flex lg:flex-col lg:justify-between">
-        <p className="text-title-small font-semibold tracking-tight text-fg">Worship</p>
+        <p className="text-login-brand tracking-tight text-fg">Worship</p>
         <div className="max-w-md">
-          <p className="text-title-large font-semibold tracking-tight text-fg">
+          <p className="text-login-hero tracking-tight text-fg">
             매주 예배 준비를
             <br />
             한곳에서 함께
@@ -53,18 +53,18 @@ export default function Login() {
         <span />
       </section>
 
-      <section className="flex items-center justify-center px-4 py-16">
+      <section className="flex items-center justify-center bg-login-glow px-4 py-16">
         <div className="w-full max-w-100">
-          <p className="text-title-small font-semibold tracking-tight text-fg lg:hidden">Worship</p>
-          <div className="mt-6 rounded-lg border border-line bg-canvas p-6 md:p-8 lg:mt-0">
-            <h1 className="text-title-medium tracking-tight text-fg">시작하기</h1>
+          <p className="text-login-brand tracking-tight text-fg lg:hidden">Worship</p>
+          <div className="mt-6 rounded-login border border-line bg-canvas p-6 shadow-login md:p-8 lg:mt-0">
+            <h1 className="text-login-title tracking-tight text-fg">시작하기</h1>
             <p className="mt-1.5 text-body text-fg-muted">Google 또는 카카오 계정으로 바로 시작해요</p>
 
             <div className="mt-7 flex flex-col gap-2.5">
               <button
                 type="button"
                 onClick={() => setPending("Google")}
-                className="flex min-h-control w-full items-center justify-center gap-2.5 rounded-control border border-line bg-canvas px-5 text-body-strong text-fg transition-[border-color] duration-(--motion-duration-micro) hover:border-line-emphasis"
+                className="flex min-h-login-control w-full items-center justify-center gap-2.5 rounded-full border border-line bg-canvas px-5 text-body-strong text-fg shadow-login transition-[border-color] duration-(--motion-duration-micro) hover:border-line-emphasis"
               >
                 <GoogleMark />
                 Google로 계속하기
@@ -72,7 +72,7 @@ export default function Login() {
               <button
                 type="button"
                 onClick={() => setPending("카카오")}
-                className="flex min-h-control w-full items-center justify-center gap-2.5 rounded-control bg-kakao px-5 text-body-strong text-kakao-fg transition-[filter] duration-(--motion-duration-micro) hover:brightness-95"
+                className="flex min-h-login-control w-full items-center justify-center gap-2.5 rounded-full bg-kakao px-5 text-body-strong text-kakao-fg transition-[filter] duration-(--motion-duration-micro) hover:brightness-95"
               >
                 <KakaoMark />
                 카카오로 계속하기
@@ -80,7 +80,7 @@ export default function Login() {
             </div>
 
             {pending ? (
-              <p role="status" className="enter-fade mt-4 flex items-start gap-2 rounded-sm bg-neutral-muted px-3.5 py-3 text-body text-fg-muted">
+              <p role="status" className="enter-fade mt-4 flex items-start gap-2 rounded-sm bg-canvas-inset px-3.5 py-3 text-login-label font-normal text-fg-muted">
                 <Icon name="info" size={18} className="mt-px shrink-0 text-fg-accent" />
                 {pending} 로그인은 준비 중이에요.{develop ? " 지금은 아래 개발용 로그인을 써 주세요." : ""}
               </p>
@@ -88,7 +88,7 @@ export default function Login() {
 
             {develop ? (
               <details className="group mt-7 border-t border-line pt-5">
-                <summary className="flex min-h-touch list-none items-center justify-between text-body-strong text-fg-muted [&::-webkit-details-marker]:hidden">
+                <summary className="flex min-h-touch list-none items-center justify-between text-login-label font-normal text-fg-muted [&::-webkit-details-marker]:hidden">
                   개발용 로그인
                   <Icon name="chevronDown" size={18} className="transition-transform duration-(--motion-duration-micro) group-open:rotate-180" />
                 </summary>

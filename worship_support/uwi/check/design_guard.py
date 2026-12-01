@@ -26,8 +26,8 @@ ARBITRARY = re.compile(r"(?<![\w-])(?:[a-z0-9\-\[\]&>:*]+:)*[a-z][a-z0-9-]*-\[[^
 TEXT_SIZE = re.compile(r"(?<![\w-])(?:[a-z-]+:)*text-(xs|sm|base|lg|xl|[2-9]xl)(?![\w-])")
 ROUNDED = re.compile(r"(?<![\w-])(?:[a-z-]+:)*rounded(?:-[trblse]{1,2})?-([a-z0-9]+)(?![\w-])")
 SHADOW = re.compile(r"(?<![\w-])(?:[a-z-]+:)*shadow-([a-z0-9-]+)(?![\w/-])")
-ROUNDED_OK = {"xs", "sm", "md", "lg", "xl", "control", "small", "segment", "full", "none", "inherit"}
-SHADOW_OK = {"resting", "floating", "floating-small", "floating-large", "button", "inset", "primary-selected", "danger-selected", "none"}
+ROUNDED_OK = {"xs", "sm", "md", "lg", "xl", "control", "small", "segment", "login", "full", "none", "inherit"}
+SHADOW_OK = {"resting", "floating", "floating-small", "floating-large", "button", "inset", "primary-selected", "danger-selected", "login", "none"}
 
 problems: list[str] = []
 warnings: list[str] = []

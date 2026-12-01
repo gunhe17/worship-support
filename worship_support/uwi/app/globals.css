@@ -109,6 +109,19 @@
   --text-title-large: var(--text-title-size-large);
   --text-title-large--line-height: var(--text-title-lineHeight-large);
   --text-title-large--font-weight: var(--base-text-weight-semibold);
+  --text-login-hero: var(--login-hero-size);
+  --text-login-hero--line-height: var(--login-hero-lineHeight);
+  --text-login-hero--font-weight: var(--base-text-weight-bold);
+  --text-login-title: var(--login-title-size);
+  --text-login-title--line-height: var(--login-title-lineHeight);
+  --text-login-title--font-weight: var(--base-text-weight-bold);
+  --text-login-brand: var(--login-brand-size);
+  --text-login-brand--line-height: var(--login-brand-lineHeight);
+  --text-login-brand--font-weight: var(--base-text-weight-bold);
+  --text-login-label: var(--login-label-size);
+  --text-login-label--line-height: var(--login-label-lineHeight);
+  --text-login-label--font-weight: var(--base-text-weight-semibold);
+  --spacing-login-control: var(--login-control);
   --text-display: var(--text-display-size);
   --text-display--line-height: var(--text-display-lineHeight);
   --text-display--font-weight: var(--base-text-weight-medium);
@@ -122,11 +135,13 @@
   --radius-control: var(--borderRadius-medium);
   --radius-small: var(--borderRadius-small);
   --radius-segment: calc(var(--borderRadius-medium) - 2px);
+  --radius-login: var(--login-radius);
 
   --shadow-*: initial;
   --shadow-resting: var(--shadow-resting-small);
   --shadow-button: var(--button-default-shadow-resting);
   --shadow-inset: var(--shadow-inset);
+  --shadow-login: var(--login-shadow);
   --shadow-primary-selected: var(--button-primary-shadow-selected);
   --shadow-danger-selected: var(--button-danger-shadow-selected);
   --shadow-floating-small: var(--shadow-floating-small);
@@ -205,6 +220,10 @@
 
 @utility enter-sheet {
   animation: enter-sheet var(--motion-duration-medium) var(--motion-easing-enter) both;
+}
+
+@utility bg-login-glow {
+  background-image: var(--login-glow);
 }
 
 @utility bg-wash {
